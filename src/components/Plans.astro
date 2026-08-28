@@ -1,132 +1,51 @@
 ---
-import { CONTACT } from '../consts';
 import { plans } from '../data/plans';
-import Icon from './Icon.astro';
+import PlanCard from './PlanCard.astro';
 
-const waLink = (text: string) =>
-  `${CONTACT.whatsappLink}?text=${encodeURIComponent(text)}`;
+interface Props {
+  /** mostra só um plano (card avulso) em vez dos três */
+  only?: 'Standard' | 'Pro' | 'Premium';
+}
+const { only } = Astro.props;
+const list = only ? plans.filter((p) => p.name === only) : plans;
 ---
-<div class="plans mt-10 grid gap-px border border-linha bg-linha lg:grid-cols-3">
-  {
-    plans.map((plan) => (
-      <div class="plan bg-papel p-8">
-        <div>
-          <p class="ref text-mare">{plan.name}</p>
-          <p class="mt-1 text-[15px] text-concreto">{plan.summary}</p>
-        </div>
-
-        <div class="plan-price">
-          <p class="font-display text-[34px] font-extrabold leading-none">{plan.priceSetup}</p>
-          <p class="mt-1.5 font-mono text-[13px] text-concreto">
-            criação, uma vez · + {plan.priceMonthly}
-          </p>
-          <p class="mt-1 font-mono text-[12px] uppercase tracking-ref text-concreto">
-            pronto em {plan.timeframe}
-          </p>
-        </div>
-
-        <p class="ref plan-label">Entrega</p>
-        <ul class="plan-list">
-          {plan.delivers.map((d) => (
-            <li class="flex gap-2.5">
-              <span class="mt-0.5 shrink-0 text-mare">
-                <Icon name="check" size={16} />
-              </span>
-              <span>{d}</span>
-            </li>
-          ))}
-        </ul>
-
-        <p class="ref plan-label plan-label--divider">A mensalidade cobre</p>
-        <ul class="plan-list plan-list--muted">
-          {plan.monthly.map((m) => (
-            <li class="flex gap-2.5">
-              <span class="mt-0.5 shrink-0 text-concreto">
-                <Icon name="check" size={16} />
-              </span>
-              <span>{m}</span>
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href={waLink(plan.whatsappText)}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="plan-cta"
-        >
-          <Icon name="whatsapp" size={18} />
-          Quero o {plan.name}
-        </a>
-      </div>
-    ))
-  }
-</div>
+{
+  only ? (
+    <div class="mt-8 max-w-[440px]">
+      {list.map((plan) => (
+        <PlanCard plan={plan} bordered />
+      ))}
+    </div>
+  ) : (
+    <div class="plans mt-10 grid gap-px border border-linha bg-linha lg:grid-cols-3">
+      {list.map((plan) => (
+        <PlanCard plan={plan} />
+      ))}
+    </div>
+  )
+}
 <p class="ref mt-6">
   Não sabe qual escolher? Manda o que você precisa no WhatsApp que a gente indica.
 </p>
 
-<style>
-  .plan {
-    display: flex;
-    flex-direction: column;
-  }
-  .plan-price {
-    margin-top: 1.5rem;
-  }
-  .plan-label {
-    margin-top: 1.75rem;
-  }
-  .plan-label--divider {
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--linha);
-    padding-top: 1.5rem;
-  }
-  .plan-list {
-    margin-top: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    font-size: 14.5px;
-  }
-  .plan-list--muted {
-    color: var(--concreto);
-  }
-  .plan-cta {
-    margin-top: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-    border: 1px solid var(--mare);
-    background: var(--mare);
-    color: #fff;
-    padding: 0.875rem 1.25rem;
-    font-size: 15px;
-    font-weight: 600;
-    transition: background-color 0.15s;
-  }
-  .plan-cta:hover {
-    background: var(--mare-forte);
-  }
-
+<style is:global>
   /* No desktop, alinha as mesmas linhas nos 3 cards com subgrid:
-     a "Entrega", o divisor "A mensalidade cobre" e o botão ficam
-     na mesma altura, mesmo com listas de tamanhos diferentes. */
+     "Entrega", o divisor "A mensalidade cobre" e o botão ficam na
+     mesma altura, mesmo com listas de tamanhos diferentes. */
   @media (min-width: 1024px) {
     .plans {
       grid-template-rows: repeat(7, auto);
     }
-    .plan {
+    .plans > .plan-card {
       display: grid;
       grid-row: span 7;
       grid-template-rows: subgrid;
       row-gap: 1.25rem;
     }
-    .plan > * {
+    .plans > .plan-card > * {
       margin-top: 0;
     }
-    .plan-label--divider {
+    .plans > .plan-card > .plan-divider {
       padding-top: 1.25rem;
     }
   }

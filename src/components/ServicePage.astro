@@ -51,9 +51,9 @@ const serviceSchema = {
     <div class="mt-8 flex flex-col gap-4 sm:flex-row">
       <Button href={whatsappHref} icon="whatsapp" external>Pedir um orçamento no WhatsApp</Button>
       {
-        service.showPlans ? (
+        service.showPlans || service.planFocus ? (
           <Button href="#planos" variant="ghost" icon="arrow-right" iconAfter>
-            Ver os planos
+            {service.showPlans ? 'Ver os planos' : 'Ver o plano'}
           </Button>
         ) : (
           <Button href="#processo" variant="ghost" icon="arrow-right" iconAfter>
@@ -74,6 +74,15 @@ const serviceSchema = {
         e cobre alterações e suporte.
       </p>
       <Plans />
+    </Section>
+  ) : service.planFocus ? (
+    <Section refLabel="Plano" id="planos">
+      <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">O plano e o preço</h2>
+      <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
+        Este serviço entra no plano {service.planFocus}: um valor de criação, pago uma vez, mais uma
+        mensalidade que mantém a página no ar e cobre alteração e suporte.
+      </p>
+      <Plans only={service.planFocus} />
     </Section>
   ) : (
     <Section refLabel="Escopo padrão">

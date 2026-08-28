@@ -33,8 +33,10 @@ export type Service = {
   faq: ServiceFaq[];
   /** slugs de artigos do blog relacionados */
   relatedPosts: string[];
-  /** troca a seção "O que está incluso" pela seção de planos (só Criação de Sites) */
+  /** troca a seção "O que está incluso" pela seção com os 3 planos (Criação de Sites) */
   showPlans?: boolean;
+  /** troca a seção "O que está incluso" pelo card de um plano específico */
+  planFocus?: 'Standard' | 'Pro' | 'Premium';
 };
 
 const criacaoDeSites: Service = {
@@ -198,9 +200,9 @@ const landingPages: Service = {
     },
     {
       n: '02',
-      title: 'Estrutura e copy',
-      desc: 'Rascunho do texto na ordem da página: promessa, prova, objeções, chamada para ação.',
-      youBring: 'Revisão do texto e dados de prova, se já existirem.',
+      title: 'Estrutura e conteúdo',
+      desc: 'Montamos a ordem da página (promessa, prova, objeções, chamada para ação) e você preenche cada bloco com o texto.',
+      youBring: 'O texto de cada bloco e os dados de prova, se já existirem.',
     },
     {
       n: '03',
@@ -221,6 +223,7 @@ const landingPages: Service = {
       youBring: 'Nada. A partir daqui é acompanhar o resultado.',
     },
   ],
+  planFocus: 'Standard',
   faq: [
     {
       q: 'Qual a diferença entre landing page e site?',
