@@ -216,31 +216,35 @@ const landingPages: Service = {
     },
     {
       n: '05',
-      title: 'No ar e ajuste',
-      desc: 'Publicação e 15 dias de ajustes pequenos com base nos primeiros dados.',
+      title: 'No ar e acompanhamento',
+      desc: 'Publicação da página. A partir daí, os ajustes com base nos primeiros dados entram na alteração mensal do plano.',
       youBring: 'Nada. A partir daqui é acompanhar o resultado.',
     },
   ],
   faq: [
     {
       q: 'Qual a diferença entre landing page e site?',
-      a: 'A landing page tem uma página e um objetivo. O site institucional tem várias páginas e precisa dar conta de tudo o ano inteiro. Campanha paga costuma pedir landing page; presença permanente pede site.',
+      a: 'A landing page tem uma página e um objetivo, normalmente para campanha paga. O site institucional tem várias páginas e sustenta a presença o ano inteiro. Se você quer uma landing junto de um site completo, isso é o plano Premium.',
     },
     {
-      q: 'Quanto tempo leva?',
-      a: 'Cerca de 2 semanas, contando a rodada de revisão de texto e o desenho da página.',
+      q: 'Quanto custa uma landing page?',
+      a: 'É o plano Standard: R$ 1.490 de criação, uma vez, mais R$ 49,90/mês. A mensalidade mantém a página no ar (hospedagem e domínio por 1 ano), dá 1 alteração por mês e suporte pelo WhatsApp.',
+    },
+    {
+      q: 'Quanto tempo leva para ficar pronta?',
+      a: 'De 5 a 7 dias úteis, contando a rodada de revisão do texto e o desenho da página. O prazo começa a contar quando o conteúdo está com a gente.',
     },
     {
       q: 'A página serve para anúncio no Google e no Instagram?',
-      a: 'Serve. A gente entrega com os eventos de clique e de envio configurados para a sua conta de anúncios medir conversão.',
+      a: 'Serve. Ela é feita para carregar rápido e levar a uma ação. A configuração do pixel do Meta e do Google Analytics para medir conversão a gente alinha na conversa, conforme a campanha.',
     },
     {
       q: 'Preciso ter depoimento e número para funcionar?',
-      a: 'Ajuda, mas não trava. A página é construída com um espaço reservado para prova social, que fica visível como pendência até você ter o dado real.',
+      a: 'Ajuda, mas não trava. A página é construída com um espaço reservado para prova social, marcado como pendência até você ter o dado real.',
     },
     {
       q: 'Consigo trocar o texto depois?',
-      a: 'Sim, pelo mesmo painel simples das outras páginas. Ajuste de estrutura a gente faz para você.',
+      a: 'As alterações entram na mensalidade: 1 por mês, você pede pelo WhatsApp e a gente faz. Painel para editar sozinho só no plano Premium.',
     },
   ],
   relatedPosts: [
