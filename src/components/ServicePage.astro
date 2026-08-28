@@ -9,6 +9,7 @@ import Icon from './Icon.astro';
 import Faq from './Faq.astro';
 import CtaBand from './CtaBand.astro';
 import SplashMark from './SplashMark.astro';
+import Plans from './Plans.astro';
 import JsonLd from './JsonLd.astro';
 
 interface Props {
@@ -49,29 +50,49 @@ const serviceSchema = {
     <p class="mt-6 max-w-[62ch] text-[20px] leading-snug">{service.intro}</p>
     <div class="mt-8 flex flex-col gap-4 sm:flex-row">
       <Button href={whatsappHref} icon="whatsapp" external>Pedir um orçamento no WhatsApp</Button>
-      <Button href="#processo" variant="ghost" icon="arrow-right" iconAfter>Ver o processo</Button>
+      {
+        service.showPlans ? (
+          <Button href="#planos" variant="ghost" icon="arrow-right" iconAfter>
+            Ver os planos
+          </Button>
+        ) : (
+          <Button href="#processo" variant="ghost" icon="arrow-right" iconAfter>
+            Ver o processo
+          </Button>
+        )
+      }
     </div>
   </div>
 </section>
 
-<!-- O QUE ESTÁ INCLUSO -->
-<Section refLabel="Escopo padrão">
-  <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">{service.includedTitle}</h2>
-  <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
-    Este é o ponto de partida. O escopo final é escrito junto com você antes de começar.
-  </p>
-  <div class="mt-10 grid gap-px border border-linha bg-linha sm:grid-cols-2">
-    {
-      service.included.map((it) => (
-        <div class="bg-papel p-8">
-          <h3 class="text-[17px] font-bold">{it.label}</h3>
-          <p class="mt-2 text-[15px] text-concreto">{it.desc}</p>
-        </div>
-      ))
-    }
-  </div>
-  {service.includedNote && <p class="ref mt-6">{service.includedNote}</p>}
-</Section>
+{
+  service.showPlans ? (
+    <Section refLabel="Planos" id="planos">
+      <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">Três planos, preço na mesa</h2>
+      <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
+        Cada plano tem um valor de criação, pago uma vez, e uma mensalidade que mantém o site no ar
+        e cobre alterações e suporte.
+      </p>
+      <Plans />
+    </Section>
+  ) : (
+    <Section refLabel="Escopo padrão">
+      <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">{service.includedTitle}</h2>
+      <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
+        Este é o ponto de partida. O escopo final é escrito junto com você antes de começar.
+      </p>
+      <div class="mt-10 grid gap-px border border-linha bg-linha sm:grid-cols-2">
+        {service.included.map((it) => (
+          <div class="bg-papel p-8">
+            <h3 class="text-[17px] font-bold">{it.label}</h3>
+            <p class="mt-2 text-[15px] text-concreto">{it.desc}</p>
+          </div>
+        ))}
+      </div>
+      {service.includedNote && <p class="ref mt-6">{service.includedNote}</p>}
+    </Section>
+  )
+}
 
 <!-- PROCESSO (sequência real) -->
 <Section refLabel={`Processo · ${service.process.length} etapas`} id="processo">

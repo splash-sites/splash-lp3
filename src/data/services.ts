@@ -33,6 +33,8 @@ export type Service = {
   faq: ServiceFaq[];
   /** slugs de artigos do blog relacionados */
   relatedPosts: string[];
+  /** troca a seção "O que está incluso" pela seção de planos (só Criação de Sites) */
+  showPlans?: boolean;
 };
 
 const criacaoDeSites: Service = {
@@ -103,35 +105,40 @@ const criacaoDeSites: Service = {
     },
     {
       n: '05',
-      title: 'No ar e ajuste fino',
-      desc: 'Publicação, treino de uso e 15 dias de ajustes pequenos sem custo.',
-      youBring: 'Nada. A partir daqui é com você.',
+      title: 'No ar e acompanhamento',
+      desc: 'Publicação e treino de uso. A partir daqui, os ajustes entram na cota mensal do seu plano e o suporte é pelo WhatsApp.',
+      youBring: 'Nada. A partir daqui é acompanhar e pedir os ajustes quando precisar.',
     },
   ],
+  showPlans: true,
   faq: [
     {
-      q: 'Quanto tempo leva para criar o site?',
-      a: 'Uma página de campanha fica pronta em cerca de 2 semanas; um site institucional de 5 a 7 páginas, de 4 a 6 semanas. O prazo exato sai no escopo e depende de quão rápido o conteúdo volta revisado.',
+      q: 'Por que tem um valor de criação e uma mensalidade?',
+      a: 'O valor de criação paga o projeto e a construção do site, uma vez. A mensalidade mantém o site no ar (hospedagem e domínio) e dá direito a alterações e suporte todo mês. Assim você não fica sem manutenção depois que o site entra no ar.',
     },
     {
-      q: 'Quanto custa?',
-      a: 'O valor é por projeto, fechado antes de começar, sem cobrança por hora. Você recebe o número junto com o escopo, sem "a partir de".',
+      q: 'Quanto tempo leva para o site ficar pronto?',
+      a: 'A landing page do Standard fica pronta em 5 a 7 dias úteis. O site do Pro e o do Premium, em 10 a 14 dias úteis. O prazo começa a contar quando os textos e as imagens estão com a gente.',
+    },
+    {
+      q: 'O que a mensalidade cobre?',
+      a: 'Ela mantém o site no ar (hospedagem e domínio) e dá direito a alterações e suporte todo mês pelo WhatsApp: 1 alteração/mês no Standard, 2 no Pro e 5 no Premium. O Premium ainda inclui suporte prioritário, uma reunião mensal de acompanhamento e otimizações contínuas de SEO.',
     },
     {
       q: 'Quem escreve os textos?',
-      a: 'A gente escreve o rascunho a partir de uma conversa e você ajusta. Se preferir escrever tudo, o valor cai um pouco.',
+      a: 'No Pro e no Premium, a gente escreve e ajusta os textos com foco em conversão — no Premium com direção estratégica. No Standard, o texto é seu e a gente organiza na página.',
     },
     {
       q: 'Consigo mexer no site depois, sozinho?',
-      a: 'Sim. Textos, imagens, horários e preços ficam num painel simples. Mudança de estrutura ou de layout a gente faz para você, orçada à parte.',
+      a: 'No Premium, sim: ele vem com um painel (CMS) para você editar textos, imagens e páginas por conta própria. No Standard e no Pro, as alterações do dia a dia entram na mensalidade — você pede pelo WhatsApp e a gente faz.',
+    },
+    {
+      q: 'Quantas rodadas de ajuste tenho durante o desenvolvimento?',
+      a: 'Até 2 rodadas no Standard e até 3 no Pro, antes de o site entrar no ar. Depois da publicação, os ajustes passam a entrar na cota mensal do plano.',
     },
     {
       q: 'E se eu já tenho um site?',
-      a: 'A gente migra o conteúdo que ainda serve, mantém as URLs que têm tráfego e redireciona o resto para não perder posição no Google.',
-    },
-    {
-      q: 'O site é meu de verdade?',
-      a: 'É. Você fica com o código, o domínio e o acesso à hospedagem. Se um dia quiser levar para outra pessoa, leva.',
+      a: 'A gente aproveita o conteúdo que ainda serve e mantém os redirecionamentos das páginas que têm tráfego, para o novo site não perder posição no Google.',
     },
   ],
   relatedPosts: [
