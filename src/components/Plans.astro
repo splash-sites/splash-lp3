@@ -6,23 +6,27 @@ import Icon from './Icon.astro';
 const waLink = (text: string) =>
   `${CONTACT.whatsappLink}?text=${encodeURIComponent(text)}`;
 ---
-<div class="mt-10 grid gap-px border border-linha bg-linha lg:grid-cols-3">
+<div class="plans mt-10 grid gap-px border border-linha bg-linha lg:grid-cols-3">
   {
     plans.map((plan) => (
-      <div class="flex flex-col bg-papel p-8">
-        <p class="ref text-mare">{plan.name}</p>
-        <p class="mt-1 text-[15px] text-concreto">{plan.summary}</p>
+      <div class="plan bg-papel p-8">
+        <div>
+          <p class="ref text-mare">{plan.name}</p>
+          <p class="mt-1 text-[15px] text-concreto">{plan.summary}</p>
+        </div>
 
-        <p class="mt-6 font-display text-[34px] font-extrabold leading-none">{plan.priceSetup}</p>
-        <p class="mt-1.5 font-mono text-[13px] text-concreto">
-          criação, uma vez · + {plan.priceMonthly}
-        </p>
-        <p class="mt-1 font-mono text-[12px] uppercase tracking-ref text-concreto">
-          pronto em {plan.timeframe}
-        </p>
+        <div class="plan-price">
+          <p class="font-display text-[34px] font-extrabold leading-none">{plan.priceSetup}</p>
+          <p class="mt-1.5 font-mono text-[13px] text-concreto">
+            criação, uma vez · + {plan.priceMonthly}
+          </p>
+          <p class="mt-1 font-mono text-[12px] uppercase tracking-ref text-concreto">
+            pronto em {plan.timeframe}
+          </p>
+        </div>
 
-        <p class="ref mt-7">Entrega</p>
-        <ul class="mt-3 flex flex-col gap-2.5 text-[14.5px]">
+        <p class="ref plan-label">Entrega</p>
+        <ul class="plan-list">
           {plan.delivers.map((d) => (
             <li class="flex gap-2.5">
               <span class="mt-0.5 shrink-0 text-mare">
@@ -33,8 +37,8 @@ const waLink = (text: string) =>
           ))}
         </ul>
 
-        <p class="ref mt-6 border-t border-linha pt-6">A mensalidade cobre</p>
-        <ul class="mt-3 flex flex-col gap-2.5 text-[14.5px] text-concreto">
+        <p class="ref plan-label plan-label--divider">A mensalidade cobre</p>
+        <ul class="plan-list plan-list--muted">
           {plan.monthly.map((m) => (
             <li class="flex gap-2.5">
               <span class="mt-0.5 shrink-0 text-concreto">
@@ -49,7 +53,7 @@ const waLink = (text: string) =>
           href={waLink(plan.whatsappText)}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-8 inline-flex items-center justify-center gap-2.5 border border-mare bg-mare px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-mare-forte"
+          class="plan-cta"
         >
           <Icon name="whatsapp" size={18} />
           Quero o {plan.name}
@@ -61,3 +65,69 @@ const waLink = (text: string) =>
 <p class="ref mt-6">
   Não sabe qual escolher? Manda o que você precisa no WhatsApp que a gente indica.
 </p>
+
+<style>
+  .plan {
+    display: flex;
+    flex-direction: column;
+  }
+  .plan-price {
+    margin-top: 1.5rem;
+  }
+  .plan-label {
+    margin-top: 1.75rem;
+  }
+  .plan-label--divider {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--linha);
+    padding-top: 1.5rem;
+  }
+  .plan-list {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    font-size: 14.5px;
+  }
+  .plan-list--muted {
+    color: var(--concreto);
+  }
+  .plan-cta {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid var(--mare);
+    background: var(--mare);
+    color: #fff;
+    padding: 0.875rem 1.25rem;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.15s;
+  }
+  .plan-cta:hover {
+    background: var(--mare-forte);
+  }
+
+  /* No desktop, alinha as mesmas linhas nos 3 cards com subgrid:
+     a "Entrega", o divisor "A mensalidade cobre" e o botão ficam
+     na mesma altura, mesmo com listas de tamanhos diferentes. */
+  @media (min-width: 1024px) {
+    .plans {
+      grid-template-rows: repeat(7, auto);
+    }
+    .plan {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 1.25rem;
+    }
+    .plan > * {
+      margin-top: 0;
+    }
+    .plan-label--divider {
+      padding-top: 1.25rem;
+    }
+  }
+</style>
