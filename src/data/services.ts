@@ -261,7 +261,7 @@ const sitesInstitucionais: Service = {
   shortLabel: 'Sites Institucionais',
   title: 'Site institucional profissional sob medida | Splash',
   metaDescription:
-    'Site institucional que passa confiança, explica o que a empresa faz e aparece no Google. Código próprio e painel para editar sozinho.',
+    'Site institucional que passa confiança, explica o que a empresa faz e aparece no Google. Com copywriting de conversão e SEO on-page.',
   targetKeyword: 'site institucional',
   serviceType: 'Criação de sites institucionais',
   kicker: 'Presença permanente da empresa',
@@ -324,31 +324,40 @@ const sitesInstitucionais: Service = {
     },
     {
       n: '05',
-      title: 'No ar e ajuste fino',
-      desc: 'Publicação, treino de uso e 15 dias de ajustes pequenos sem custo.',
-      youBring: 'Nada. A partir daqui é com você.',
+      title: 'No ar e acompanhamento',
+      desc: 'Publicação e treino de uso. A partir daqui, os ajustes entram na cota mensal do plano e o suporte é pelo WhatsApp.',
+      youBring: 'Nada. A partir daqui é acompanhar e pedir os ajustes quando precisar.',
     },
   ],
+  planFocus: 'Pro',
   faq: [
     {
-      q: 'Quantas páginas um site institucional precisa ter?',
-      a: 'Na maioria dos casos, entre 4 e 7: início, sobre, uma página por serviço principal e contato. A gente define o número no escopo, a partir do que o seu cliente procura.',
+      q: 'Quantas páginas o site tem?',
+      a: 'Até 5 a 6 páginas no plano Pro, normalmente Home, Sobre, Serviços, Depoimentos e Contato. Se você precisa de mais páginas, blog ou uma landing page de campanha, isso é o plano Premium.',
     },
     {
-      q: 'Quanto tempo leva?',
-      a: 'De 4 a 6 semanas para um site de 5 a 7 páginas, contando as rodadas de revisão de conteúdo.',
+      q: 'Quanto custa?',
+      a: 'É o plano Pro: R$ 2.490 de criação, uma vez, mais R$ 49,90/mês. A mensalidade mantém o site no ar (hospedagem e domínio por 1 ano), dá 2 alterações por mês e suporte pelo WhatsApp.',
+    },
+    {
+      q: 'Quanto tempo leva para ficar pronto?',
+      a: 'De 10 a 14 dias úteis, contando as rodadas de revisão de conteúdo. O prazo começa a contar quando os textos e as imagens estão com a gente.',
+    },
+    {
+      q: 'Quem escreve os textos?',
+      a: 'No Pro, a gente escreve e ajusta os textos com foco em conversão, a partir de uma conversa. Você revisa e aprova antes de virar tela.',
     },
     {
       q: 'O site vai aparecer no Google?',
-      a: 'A estrutura é feita para isso: marcação correta, dados de empresa local e velocidade. Aparecer para o nome da empresa é rápido; para termos concorridos depende de conteúdo e tempo.',
+      a: 'A estrutura é feita para isso: títulos e hierarquia corretos, dados estruturados de empresa local, sitemap e Google Analytics já configurados. Aparecer pelo nome da empresa é rápido; para termos concorridos, depende de conteúdo e tempo.',
     },
     {
       q: 'Consigo atualizar a equipe e os serviços sozinho?',
-      a: 'Sim, pelo painel de edição. Mudança de layout ou de estrutura a gente faz para você.',
+      a: 'No Pro, as alterações entram na mensalidade: até 2 por mês, você pede pelo WhatsApp e a gente faz. Painel (CMS) para editar sozinho só no plano Premium.',
     },
     {
-      q: 'Vocês fazem a hospedagem?',
-      a: 'A gente configura domínio e hospedagem no seu nome e explica o custo antes. O site é seu e pode sair quando você quiser.',
+      q: 'Vocês cuidam da hospedagem?',
+      a: 'Sim. A hospedagem e o domínio (por 1 ano) estão na mensalidade — a gente configura e mantém o site no ar.',
     },
   ],
   relatedPosts: [
