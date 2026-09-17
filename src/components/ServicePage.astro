@@ -85,10 +85,11 @@ const serviceSchema = {
       <Plans only={service.planFocus} />
     </Section>
   ) : (
-    <Section refLabel="Escopo padrão">
+    <Section refLabel="Método">
       <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">{service.includedTitle}</h2>
       <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
-        Este é o ponto de partida. O escopo final é escrito junto com você antes de começar.
+        Não tem pacote fechado. O escopo, o prazo e o valor saem da conversa, a partir do seu
+        processo real.
       </p>
       <div class="mt-10 grid gap-px border border-linha bg-linha sm:grid-cols-2">
         {service.included.map((it) => (
@@ -125,9 +126,13 @@ const serviceSchema = {
 </Section>
 
 <!-- FAQ -->
-<Section refLabel="Perguntas frequentes">
-  <Faq items={service.faq} />
-</Section>
+{
+  service.faq.length > 0 && (
+    <Section refLabel="Perguntas frequentes">
+      <Faq items={service.faq} />
+    </Section>
+  )
+}
 
 <!-- RELACIONADOS -->
 {

@@ -54,6 +54,9 @@ $RECYCLE.BIN/
 *.swo
 *~
 
+# ---------- Claude Code (config local da ferramenta) ----------
+.claude/
+
 # ---------- canvas de design ----------
 # mantém os .dc.html e o canvas.json como referência de design;
 # ignora só o payload do editor (~2,6 MB, arquivo gerado).

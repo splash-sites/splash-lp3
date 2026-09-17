@@ -379,10 +379,10 @@ const sistemasSobMedida: Service = {
   h1: 'Sistema sob medida para o processo real da sua empresa',
   intro:
     'Software feito a partir de como você já trabalha (ordens de serviço, agenda, estoque, orçamento, relatórios) e nada além disso. Entregue em partes, cada uma já usável no dia a dia.',
-  includedTitle: 'O que está incluso',
+  includedTitle: 'Como a gente trabalha',
   included: [
     {
-      label: 'Mapa do processo',
+      label: 'Mapa do processo primeiro',
       desc: 'Antes de qualquer linha de código, a gente desenha com você o fluxo que o sistema vai cobrir.',
     },
     {
@@ -398,16 +398,14 @@ const sistemasSobMedida: Service = {
       desc: 'O número que você refaz na mão toda semana passa a estar pronto quando você abre.',
     },
     {
-      label: 'Acesso ao código e aos dados',
-      desc: 'Repositório e banco no seu nome. O sistema é seu, com ou sem a gente.',
+      label: 'Feito com quem opera',
+      desc: 'Cada módulo é validado com quem vai usar no dia a dia antes de programar.',
     },
     {
-      label: 'Treino e acompanhamento',
-      desc: 'Treinamento da equipe e suporte combinado depois que sobe.',
+      label: 'Treino da equipe',
+      desc: 'Quando o módulo entra em uso, a equipe é treinada para tocar sem depender da gente para o básico.',
     },
   ],
-  includedNote:
-    'Integração com sistemas de terceiros (nota fiscal, ERP, meios de pagamento) entra como módulo, orçada à parte.',
   process: [
     {
       n: '01',
@@ -440,36 +438,10 @@ const sistemasSobMedida: Service = {
       youBring: 'A próxima prioridade.',
     },
   ],
-  faq: [
-    {
-      q: 'Qual a diferença entre sistema sob medida e sistema pronto?',
-      a: 'O sistema pronto é mais barato no começo e serve se o seu processo é padrão. O sob medida encaixa no seu jeito de trabalhar e não cobra por usuário nem por função extra. Costuma compensar quando o processo é o seu diferencial.',
-    },
-    {
-      q: 'Quanto tempo até eu começar a usar?',
-      a: 'O primeiro módulo costuma ficar utilizável em 4 a 8 semanas. A ideia é você não esperar meses para ver algo funcionando.',
-    },
-    {
-      q: 'Como é cobrado?',
-      a: 'Por módulo, com escopo e preço fechados antes de cada etapa. Sem cobrança por hora e sem mensalidade por usuário.',
-    },
-    {
-      q: 'Os dados são meus?',
-      a: 'São. Você tem acesso ao banco de dados e ao código-fonte desde a primeira entrega.',
-    },
-    {
-      q: 'Dá para integrar com o que já uso?',
-      a: 'Na maioria dos casos sim: nota fiscal, meios de pagamento, ERP, planilhas. A integração é orçada como módulo à parte, depois de conferir a documentação de quem vai integrar.',
-    },
-    {
-      q: 'E se eu precisar de mudança depois de pronto?',
-      a: 'Mudança pequena entra no acompanhamento combinado; mudança grande vira um novo módulo, com escopo próprio.',
-    },
-  ],
-  relatedPosts: [
-    'o-que-e-sistema-sob-medida',
-    'quanto-custa-criar-um-site-para-empresa-em-2026',
-  ],
+  // Sem FAQ: escopo, prazo e valor de software sob medida são caso a caso e
+  // vão para a conversa no WhatsApp, não para a página.
+  faq: [],
+  relatedPosts: ['o-que-e-sistema-sob-medida', 'template-pronto-vs-site-sob-medida'],
 };
 
 export const services: Service[] = [
