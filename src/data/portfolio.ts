@@ -57,7 +57,7 @@ export const portfolio: PortfolioCase[] = [
       'Construímos um site institucional minimalista e profissional, com copy direta que ataca de frente a principal objeção do nicho: "seu problema jurídico resolvido — sem juridiquês". A estrutura apresenta as três áreas de atuação (Empresarial, Cível, Trabalhista), uma seção sobre o escritório destacando os 18 anos de experiência e os diferenciais (atendimento próximo, resposta rápida, honorários transparentes), depoimentos de clientes nomeados com foto, e uma seção de contato com formulário completo (nome, telefone, email, mensagem) além de botões de WhatsApp distribuídos pela página. Isso criou dois canais de conversão — formulário e WhatsApp — para captar tanto quem prefere escrever um resumo do caso quanto quem quer falar direto.',
     result:
       'Mais contatos gerados pelo site (formulário e WhatsApp combinados), com aumento em relação à ausência de canal digital anterior. Melhora na taxa de conversão de contato para consulta agendada.',
-    link: '',
+    link: 'https://exemplo-plano-standard.vercel.app/',
   },
   {
     slug: 'vila-horizonte',
@@ -82,7 +82,7 @@ export const portfolio: PortfolioCase[] = [
       'Desenvolvemos um site institucional com tom acolhedor e tranquilizador, estruturado para guiar a família do primeiro contato até o agendamento de uma visita. O hero traz a proposta central ("Cuidado e dignidade para quem você ama, todos os dias"), seguido por quatro pilares de benefícios (equipe médica 24h, estrutura premium, vida social ativa, localização), depoimentos reais de familiares de residentes e um CTA final direto para agendamento de visita. Imagens de jardins e ambientes foram usadas para transmitir conforto visualmente, com botões de "Agende uma visita" e WhatsApp distribuídos ao longo da página para captar o lead no momento certo de decisão.',
     result:
       'Mais visitas agendadas por mês via site, com aumento consistente em relação ao período anterior. Melhora na taxa de conversão de visita agendada para admissão. Redução no tempo de decisão das famílias, que chegam à visita com dúvidas já esclarecidas pelo site.',
-    link: '',
+    link: 'https://exemplo-plano-pro.vercel.app/',
   },
   {
     slug: 'eclat-estetica',
@@ -107,7 +107,7 @@ export const portfolio: PortfolioCase[] = [
       'Criamos um site institucional focado em gerar confiança e converter em agendamentos de avaliação. A estrutura foi pensada em funil: hero com proposta de valor clara ("Realce a sua beleza natural, no seu tempo") e CTA imediato; seção de serviços detalhando os quatro procedimentos principais (botox, preenchimento labial, limpeza de pele, depilação a laser); galeria de antes e depois para prova visual; depoimentos nominais de pacientes; e uma seção de campanha promocional para gerar urgência. O WhatsApp foi integrado em múltiplos pontos da página, reduzindo a fricção entre o interesse e o primeiro contato. A copy reforça critério médico e naturalidade, atacando diretamente a objeção mais comum do nicho (medo de resultado artificial).',
     result:
       'Aumento nos agendamentos de avaliação via WhatsApp desde o lançamento do site. Tempo médio de resposta a leads caiu, porque as dúvidas mais comuns já são respondidas no próprio site. Crescimento nas visitas ao site, com a seção de antes e depois como página mais acessada.',
-    link: '',
+    link: 'https://exemplo-plano-premium.vercel.app/',
   },
 ];
 

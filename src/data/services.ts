@@ -44,13 +44,13 @@ const criacaoDeSites: Service = {
   shortLabel: 'Criação de Sites',
   title: 'Criação de sites profissionais sob medida | Splash',
   metaDescription:
-    'Criação de sites com código próprio, rápidos e prontos para o Google. Escopo e preço fechados antes de começar. Fale no WhatsApp.',
+    'Desenvolvimento e criação de site para sua empresa: código próprio, pronto pro Google. Escopo e preço fechados antes de começar. Fale no WhatsApp.',
   targetKeyword: 'criação de sites',
   serviceType: 'Criação de sites',
   kicker: 'Criação de sites & páginas de conversão',
   h1: 'Criação de sites feitos à mão, rápidos e achados no Google',
   intro:
-    'Site institucional ou página de campanha com código próprio, estrutura pronta para busca e um painel simples para você editar sozinho. Sem construtor, sem tema comprado.',
+    'Desenvolvimento de site sob medida para sua empresa, com código próprio, estrutura pronta para busca e um painel simples para você editar sozinho. Sem construtor, sem tema comprado.',
   includedTitle: 'O que está incluso',
   included: [
     {
