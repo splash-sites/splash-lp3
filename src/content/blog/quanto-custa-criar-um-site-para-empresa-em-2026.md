@@ -7,6 +7,8 @@ author: 'Bernardo Dornelles'
 category: 'Custos'
 readingMinutes: 6
 relatedService: '/criacao-de-sites'
+image: './quanto-custa-criar-um-site-para-empresa-em-2026.jpg'
+imageAlt: 'Planejamento de orçamento com gráficos e calculadora, representando custo de um site'
 ---
 
 Toda semana alguém pergunta quanto custa fazer um site, e a resposta honesta é

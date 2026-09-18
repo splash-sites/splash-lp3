@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import PlanThumb from '../../components/PlanThumb.astro';
+import { Image } from 'astro:assets';
 import { portfolio } from '../../data/portfolio';
 import { whatsappHref } from '../../consts';
 
@@ -13,9 +13,17 @@ export function getStaticPaths() {
 
 const { c } = Astro.props;
 const title = `${c.title} | Portfólio Splash Sistemas`;
-const description = c.summary.slice(0, 150);
+const description = c.metaDescription;
 ---
-<BaseLayout title={title} description={description} path={`/portfolio/${c.slug}`}>
+<BaseLayout
+  title={title}
+  description={description}
+  path={`/portfolio/${c.slug}`}
+  ogImage={c.image.src}
+  ogImageWidth={c.image.width}
+  ogImageHeight={c.image.height}
+  ogImageAlt={c.imageAlt}
+>
   <Breadcrumbs
     items={[{ label: 'Portfólio', href: '/portfolio' }, { label: c.title }]}
   />
@@ -37,7 +45,16 @@ const description = c.summary.slice(0, 150);
       <a class="text-mare" href={c.serviceHref}>{c.service}</a>
     </p>
 
-    <PlanThumb kind={c.thumbKind} label={c.thumbLabel} class="mt-8 max-w-[560px]" />
+    <div class="relative mt-8 max-w-[720px] border border-linha bg-bruma">
+      <Image
+        src={c.image}
+        alt={c.imageAlt}
+        width={960}
+        loading="lazy"
+        class="h-auto w-full"
+      />
+      <span class="ref absolute bottom-3 left-3 bg-bruma px-1">{c.thumbLabel}</span>
+    </div>
 
     <div class="prose mt-12">
       <h2>O problema</h2>

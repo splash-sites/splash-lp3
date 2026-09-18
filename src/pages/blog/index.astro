@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
@@ -38,44 +39,69 @@ const [featured, ...rest] = posts;
     </p>
 
     <div class="mt-9 flex flex-wrap items-center gap-4">
-      <form
-        action="https://www.google.com/search"
-        method="get"
+      <div
         role="search"
         class="flex max-w-[420px] flex-1 items-center gap-2.5 border border-linha bg-papel px-4 py-3"
       >
-        <label class="sr-only" for="busca">Buscar no blog</label>
+        <label class="sr-only" for="busca-blog">Buscar no blog</label>
         <span class="text-concreto"><Icon name="search" size={20} /></span>
         <input
-          id="busca"
-          name="q"
+          id="busca-blog"
           type="search"
           placeholder="Buscar por assunto…"
           class="w-full bg-transparent text-[15px] text-tinta outline-none placeholder:text-concreto"
         />
-        <input type="hidden" name="as_sitesearch" value="splashsistemas.com.br" />
-      </form>
-      <span class="ref">{posts.length} artigos</span>
+      </div>
+      <span id="contagem-posts" class="ref">{posts.length} artigos</span>
     </div>
 
     <ul class="mt-5 flex flex-wrap gap-2.5">
-      <li class="ref border border-mare px-3.5 py-2 text-mare">Todos</li>
+      <li>
+        <button
+          type="button"
+          data-category-filter=""
+          aria-pressed="true"
+          class="ref border border-mare px-3.5 py-2 text-mare"
+        >
+          Todos
+        </button>
+      </li>
       {
         categories.map((c) => (
-          <li class="ref border border-linha px-3.5 py-2">{c}</li>
+          <li>
+            <button
+              type="button"
+              data-category-filter={c}
+              aria-pressed="false"
+              class="ref border border-linha px-3.5 py-2 text-concreto"
+            >
+              {c}
+            </button>
+          </li>
         ))
       }
     </ul>
   </div>
 
   <!-- DESTAQUE -->
-  <div class="mx-auto max-w-wrap px-6 pb-11 md:pl-[88px] md:pr-10">
+  <div id="destaque" class="mx-auto max-w-wrap px-6 pb-11 md:pl-[88px] md:pr-10">
     <a
       href={`/blog/${featured.slug}`}
       class="grid border border-linha bg-papel md:grid-cols-2"
     >
-      <div class="flex min-h-[280px] items-end bg-bruma p-6">
-        <span class="ref">{featured.data.category}</span>
+      <div class="relative flex min-h-[280px] items-end bg-bruma p-6">
+        {
+          featured.data.image && (
+            <Image
+              src={featured.data.image}
+              alt={featured.data.imageAlt ?? featured.data.title}
+              width={680}
+              loading="eager"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          )
+        }
+        <span class="ref relative bg-bruma px-1">{featured.data.category}</span>
       </div>
       <div class="flex flex-col justify-center p-8 md:p-10">
         <p class="ref text-mare">
@@ -96,8 +122,15 @@ const [featured, ...rest] = posts;
   <div class="mx-auto max-w-wrap px-6 pb-24 md:pl-[88px] md:pr-10">
     <ul class="border-t border-linha-forte">
       {
-        rest.map((p) => (
-          <li>
+        posts.map((p) => (
+          <li
+            data-post
+            data-featured={p.slug === featured.slug ? 'true' : undefined}
+            data-title={p.data.title}
+            data-description={p.data.description}
+            data-category={p.data.category}
+            hidden={p.slug === featured.slug}
+          >
             <a
               href={`/blog/${p.slug}`}
               class="grid gap-2 border-b border-linha py-7 md:grid-cols-[170px_1fr_120px] md:gap-8"
@@ -115,5 +148,65 @@ const [featured, ...rest] = posts;
         ))
       }
     </ul>
+    <p id="sem-resultados" class="py-10 text-center text-concreto" hidden>
+      Nenhum artigo encontrado. Tenta outro termo ou categoria.
+    </p>
   </div>
+
+  <script>
+    const searchInput = document.getElementById('busca-blog') as HTMLInputElement | null;
+    const pills = document.querySelectorAll<HTMLButtonElement>('[data-category-filter]');
+    const items = document.querySelectorAll<HTMLLIElement>('[data-post]');
+    const featured = document.getElementById('destaque');
+    const empty = document.getElementById('sem-resultados');
+    const countEl = document.getElementById('contagem-posts');
+
+    let activeCategory = '';
+
+    const normalize = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase();
+
+    function apply() {
+      const q = normalize(searchInput?.value.trim() ?? '');
+      const filtering = q !== '' || activeCategory !== '';
+      let visible = 0;
+
+      items.forEach((el) => {
+        const title = normalize(el.dataset.title ?? '');
+        const description = normalize(el.dataset.description ?? '');
+        const category = el.dataset.category ?? '';
+        const isFeaturedItem = el.dataset.featured === 'true';
+        const matches =
+          (!q || title.includes(q) || description.includes(q)) &&
+          (!activeCategory || category === activeCategory);
+        const show = filtering ? matches : !isFeaturedItem;
+        el.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (featured) featured.hidden = filtering;
+      if (empty) empty.hidden = visible > 0;
+      if (countEl) countEl.textContent = `${visible} artigo${visible === 1 ? '' : 's'}`;
+    }
+
+    searchInput?.addEventListener('input', apply);
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.categoryFilter ?? '';
+        pills.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('border-mare', active);
+          b.classList.toggle('text-mare', active);
+          b.classList.toggle('border-linha', !active);
+          b.classList.toggle('text-concreto', !active);
+        });
+        apply();
+      });
+    });
+  </script>
 </BaseLayout>

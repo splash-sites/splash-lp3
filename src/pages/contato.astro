@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import { CONTACT } from '../consts';
+import { CONTACT, SITE } from '../consts';
 
 const title = 'Contato | Splash Sistemas';
 const description =
@@ -22,6 +22,7 @@ const description =
     class="mx-auto grid max-w-wrap gap-14 px-6 pb-24 md:grid-cols-2 md:pl-[88px] md:pr-10"
   >
     <!-- CANAIS -->
+    <div class="flex flex-col">
     <div class="flex flex-col gap-px border border-linha bg-linha">
       <a
         href={CONTACT.whatsappLink}
@@ -69,19 +70,34 @@ const description =
       </div>
     </div>
 
+    <iframe
+      title={`Mapa da região central de ${CONTACT.addressLocality}, ${CONTACT.addressRegion}`}
+      class="mt-6 h-full min-h-[220px] w-full border border-linha"
+      src="https://maps.google.com/maps?q=Centro,+Torres+-+RS,+Brasil&z=14&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+    </div>
+
     <!-- FORMULÁRIO -->
     <form
+      id="form-contato"
       class="border border-linha bg-papel p-9"
       name="contato"
       method="POST"
-      action="/contato"
+      action="https://formspree.io/f/xzezbolr"
     >
-      {/* TODO: ligar o envio a um endpoint real (Formspree, Netlify Forms, função serverless, etc.). */}
       <h2 class="text-[22px] font-bold">Ou deixa os dados aqui</h2>
       <p class="mt-2 text-[14px] text-concreto">
         Três campos. A gente volta para você pelo canal que preferir.
       </p>
       <div class="mt-7 flex flex-col gap-5">
+        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="_subject" value="Novo contato pelo site Splash" />
+        <input type="hidden" name="_next" value={`${SITE.url}/contato/obrigado`} />
+        <p id="form-erro" class="hidden text-[14px] text-mare" role="alert">
+          Não deu pra enviar agora. Tenta de novo ou chama no WhatsApp.
+        </p>
         <p class="flex flex-col gap-2">
           <label class="ref" for="nome">Seu nome</label>
           <input
@@ -139,4 +155,29 @@ const description =
       </div>
     </form>
   </div>
+
+  <script>
+    const form = document.getElementById('form-contato') as HTMLFormElement | null;
+    const erro = document.getElementById('form-erro');
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      erro?.classList.add('hidden');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          window.location.href = '/contato/obrigado';
+        } else {
+          erro?.classList.remove('hidden');
+        }
+      } catch {
+        erro?.classList.remove('hidden');
+      }
+    });
+  </script>
 </BaseLayout>

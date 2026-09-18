@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import { whatsappHref } from '../../consts';
+---
+<BaseLayout
+  title="Mensagem enviada | Splash Sistemas"
+  description="Recebemos sua mensagem. A Splash responde no mesmo dia útil."
+  path="/contato/obrigado"
+  noindex
+>
+  <section class="mx-auto max-w-wrap px-6 py-28 md:pl-[88px] md:pr-10">
+    <p class="ref text-mare">Mensagem enviada</p>
+    <h1 class="mt-3 max-w-[24ch] text-[40px] font-extrabold leading-[1.05] md:text-[56px]">
+      Recebemos o seu e-mail, a gente retornará para você o mais rápido possível.
+    </h1>
+    <p class="mt-5 max-w-[52ch] text-[19px] text-concreto">
+      Se for algo mais urgente, chama direto no WhatsApp.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <Button href={whatsappHref} icon="whatsapp" external>Chamar no WhatsApp</Button>
+      <Button href="/" variant="ghost" icon="arrow-right" iconAfter>Voltar para o início</Button>
+    </div>
+  </section>
+</BaseLayout>

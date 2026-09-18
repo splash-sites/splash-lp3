@@ -31,7 +31,7 @@ npm run preview      # serve o dist/ para conferência
 
 | Rota | `<title>` (nº car.) | Meta description (nº car.) | Termo-alvo |
 |---|---|---|---|
-| `/` | Criação de sites e sistemas sob medida — Splash Sistemas (60) | Estúdio que desenha cada site e cada sistema do zero para o processo real da sua empresa. Sem template, sem gambiarra. Fale no WhatsApp. (138) | criação de sites · sistema sob medida |
+| `/` | Criação de sites e sistemas sob medida — Splash Sistemas (60) | Estúdio que desenha cada site e cada sistema do zero, do jeito que sua empresa precisa. Sem template, sem gambiarra. Fale no WhatsApp. (135) | criação de sites · sistema sob medida |
 | `/criacao-de-sites` | Criação de sites profissionais sob medida — Splash (54) | Criação de sites com código próprio, rápidos e prontos para o Google. Escopo e preço fechados antes de começar. Fale no WhatsApp. (137) | criação de sites · desenvolvimento de sites |
 | `/landing-pages` | Landing page que converte, feita sob medida — Splash (52) | Landing page feita para uma única ação: uma oferta, um botão, texto que responde a dúvida real de quem chega. Peça um orçamento no WhatsApp. (140) | landing page · página de vendas que converte |
 | `/sites-institucionais` | Site institucional profissional sob medida — Splash (52) | Site institucional que passa confiança, explica o que a empresa faz e aparece no Google. Código próprio e painel para editar sozinho. (133) | site institucional |
@@ -90,9 +90,10 @@ nos títulos/headings visíveis.
 
 Procure por `TODO:` e pelos marcadores entre colchetes.
 
-- **`[CASES REAIS]`** — `src/data/portfolio.ts`. As 3 entradas têm `placeholder: true`;
-  a UI mostra "[ ESPAÇO PARA CASE REAL ]". Preencher nome, cliente, link, problema,
-  solução e resultado, trocar as imagens em `src/assets/portfolio/` e remover a flag.
+- **Cases** — `src/data/portfolio.ts`. Problema, o que foi feito e resultado já
+  preenchidos para os 3 (Bastos & Ferreira, Vila Horizonte, Éclat Estética). Falta
+  a URL de cada projeto no ar (campo `link`) e imagens reais em `src/assets/portfolio/`
+  (hoje o card usa só o wireframe do `PlanThumb`).
 - **`[DEPOIMENTOS REAIS]`** — bloco na Home (`src/pages/index.astro`) e espaço na
   página de Landing Pages. Marcado como pendência até haver fala autorizada.
 - **`[NÚMEROS]`** — `src/pages/sobre.astro` (ano de início, quantidade de projetos).

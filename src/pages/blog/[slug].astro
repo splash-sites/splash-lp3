@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Button from '../../components/Button.astro';
@@ -38,6 +39,8 @@ const fmt = (d: Date) =>
 
 const toc = headings.filter((h) => h.depth === 2);
 
+const ogImage = post.data.image ? post.data.image.src : SITE.ogImage;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -48,7 +51,7 @@ const jsonLd = {
   author: { '@type': 'Person', name: post.data.author },
   publisher: { '@id': `${SITE.url}/#org` },
   mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
-  image: `${SITE.url}${SITE.ogImage}`,
+  image: `${SITE.url}${ogImage}`,
   inLanguage: 'pt-BR',
   keywords: post.data.targetKeyword,
 };
@@ -58,6 +61,10 @@ const jsonLd = {
   description={post.data.description}
   path={`/blog/${post.slug}`}
   ogType="article"
+  ogImage={ogImage}
+  ogImageWidth={post.data.image?.width ?? 1200}
+  ogImageHeight={post.data.image?.height ?? 630}
+  ogImageAlt={post.data.imageAlt ?? post.data.title}
   publishedTime={published.toISOString()}
   modifiedTime={modified.toISOString()}
 >
@@ -73,8 +80,21 @@ const jsonLd = {
     <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[13px] uppercase tracking-ref text-concreto">
       <span>{fmt(published)}</span>
       <span>{post.data.readingMinutes} min de leitura</span>
-      <span>por {post.data.author}</span>
+      <span>
+        por <a class="text-mare" href="/sobre">{post.data.author}</a>
+      </span>
     </p>
+    {
+      post.data.image && (
+        <Image
+          src={post.data.image}
+          alt={post.data.imageAlt ?? post.data.title}
+          width={1200}
+          loading="eager"
+          class="mt-8 h-auto w-full border border-linha"
+        />
+      )
+    }
   </div>
 
   <div

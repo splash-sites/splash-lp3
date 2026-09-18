@@ -7,6 +7,8 @@ author: 'Selso Pacheco'
 category: 'Estratégia'
 readingMinutes: 6
 relatedService: '/landing-pages'
+image: './site-institucional-ou-landing-page.jpg'
+imageAlt: 'Comparação visual entre dois layouts de página, representando a escolha entre site institucional e landing page'
 ---
 
 "Preciso de um site" e "preciso de uma landing page" parecem o mesmo pedido, mas

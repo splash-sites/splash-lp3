@@ -6,7 +6,7 @@ export const SITE = {
   shortName: 'Splash',
   // Descrição padrão usada quando a página não define a sua.
   description:
-    'Estúdio de criação de sites e sistemas sob medida. Cada projeto desenhado do zero para o processo real da sua empresa.',
+    'Estúdio de criação de sites e sistemas sob medida. Cada projeto desenhado do zero, do jeito que sua empresa precisa.',
   locale: 'pt_BR',
   lang: 'pt-BR',
   ogImage: '/og-image.png',

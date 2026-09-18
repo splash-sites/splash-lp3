@@ -7,6 +7,8 @@ author: 'Bernardo Dornelles'
 category: 'Sistemas'
 readingMinutes: 7
 relatedService: '/sistemas-sob-medida'
+image: './o-que-e-sistema-sob-medida.jpg'
+imageAlt: 'Diagrama técnico representando a arquitetura de um sistema sob medida'
 ---
 
 Sistema sob medida é software construído a partir do processo de uma empresa

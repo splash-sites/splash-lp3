@@ -4,14 +4,14 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Stars from '../../components/Stars.astro';
-import PlanThumb from '../../components/PlanThumb.astro';
+import { Image } from 'astro:assets';
 import { portfolio } from '../../data/portfolio';
 import { reviews, reviewStats } from '../../data/reviews';
 import { CONTACT } from '../../consts';
 
 const title = 'Portfólio de sites e sistemas | Splash Sistemas';
 const description =
-  'Projetos de criação de sites, landing pages e sistemas sob medida feitos pela Splash. Cases reais em breve.';
+  'Projetos de criação de sites, landing pages e sistemas sob medida feitos pela Splash. Cases reais, com problema, solução e resultado.';
 ---
 <BaseLayout title={title} description={description} path="/portfolio">
   <Breadcrumbs items={[{ label: 'Portfólio' }]} />
@@ -22,23 +22,30 @@ const description =
       Projetos de sites e sistemas feitos pela Splash
     </h1>
     <p class="mt-5 max-w-[60ch] text-[19px] text-concreto">
-      Três projetos, um por faixa de plano. O estudo de caso detalhado de cada um está sendo
-      escrito.
+      Três projetos, um por faixa de plano: Standard, Pro e Premium.
     </p>
   </div>
 
   <div class="mx-auto max-w-wrap px-6 pb-24 md:pl-[88px] md:pr-10">
-    <div class="grid gap-px border border-linha bg-linha md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-3">
       {
         portfolio.map((c) => (
           <a
             href={`/portfolio/${c.slug}`}
-            class="group flex flex-col bg-papel transition-colors hover:bg-bruma"
+            class="group flex flex-col border border-linha bg-papel transition-colors hover:bg-bruma"
           >
-            <div class="p-4">
-              <PlanThumb kind={c.thumbKind} label={c.thumbLabel} />
+            <div class="relative aspect-[4/3] overflow-hidden border-b border-linha">
+              <Image
+                src={c.image}
+                alt={c.imageAlt}
+                width={480}
+                height={360}
+                loading="lazy"
+                class="h-full w-full object-cover object-top"
+              />
+              <span class="ref absolute bottom-3 left-3 bg-bruma px-1">{c.thumbLabel}</span>
             </div>
-            <div class="px-6 pb-6">
+            <div class="px-6 pb-6 pt-5">
               <p class="ref">Plano {c.plan} · {c.service}</p>
               <h2 class="mt-2 text-[18px] font-bold text-tinta">{c.title}</h2>
               <p class="mt-2 text-[14.5px] text-concreto">{c.summary}</p>
@@ -54,14 +61,14 @@ const description =
     <div class="mt-16 border-t border-linha pt-12">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
         <span class="font-display text-[44px] font-extrabold leading-none">{reviewStats.average}</span>
-        <Stars size={20} />
+        <Stars rating={Number(reviewStats.average.replace(',', '.'))} size={20} />
         <span class="ref">{reviewStats.total} avaliações no Google</span>
       </div>
       <div class="mt-8 grid gap-px border border-linha bg-linha md:grid-cols-3">
         {
           reviews.map((r) => (
             <figure class="flex flex-col bg-papel p-6">
-              <Stars size={14} />
+              <Stars rating={r.rating} size={14} />
               <blockquote class="mt-3 flex-1 text-[15px] leading-relaxed text-tinta">
                 {r.text}
               </blockquote>

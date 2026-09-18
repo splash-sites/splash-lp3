@@ -7,6 +7,8 @@ author: 'Bernardo Dornelles'
 category: 'SEO'
 readingMinutes: 7
 relatedService: '/criacao-de-sites'
+image: './por-que-meu-site-nao-aparece-no-google.jpg'
+imageAlt: 'Lupa sobre resultados de busca, representando visibilidade no Google'
 ---
 
 "Fiz o site e ele não aparece no Google." É uma das frases que a gente mais ouve.

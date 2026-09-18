@@ -7,6 +7,8 @@ author: 'Selso Pacheco'
 category: 'Comparações'
 readingMinutes: 6
 relatedService: '/criacao-de-sites'
+image: './template-pronto-vs-site-sob-medida.jpg'
+imageAlt: 'Contraste entre algo padronizado e algo feito sob medida, representando template pronto vs. site sob medida'
 ---
 
 No dia da entrega, um site de template pronto e um site sob medida podem parecer

@@ -5,7 +5,9 @@
 
 export type Review = {
   author: string;
-  rating: 5;
+  /** 1 a 5. Fixo em 5 aqui porque as avaliações reais transcritas são todas 5;
+   *  as vindas ao vivo da API (src/lib/google-reviews.ts) podem ser menores. */
+  rating: number;
   text: string;
 };
 

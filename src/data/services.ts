@@ -376,7 +376,7 @@ const sistemasSobMedida: Service = {
   targetKeyword: 'sistema sob medida',
   serviceType: 'Desenvolvimento de software sob medida',
   kicker: 'Software interno para a sua operação',
-  h1: 'Sistema sob medida para o processo real da sua empresa',
+  h1: 'Sistema sob medida, do jeito que sua empresa precisa',
   intro:
     'Software feito a partir de como você já trabalha (ordens de serviço, agenda, estoque, orçamento, relatórios) e nada além disso. Entregue em partes, cada uma já usável no dia a dia.',
   includedTitle: 'Como a gente trabalha',
