@@ -1,0 +1,86 @@
+---
+// Aviso de cookies (LGPD). Google Analytics só carrega depois do "Aceitar" —
+// a escolha fica em localStorage, então não pergunta de novo na próxima visita.
+import { SITE } from '../consts';
+---
+<div
+  id="cookie-consent"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-linha bg-papel p-5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:flex md:items-center md:justify-between md:gap-8"
+  style="display: none"
+>
+  <p class="text-[14px] text-concreto">
+    Usamos cookies do Google Analytics para entender como o site é usado. Nenhum dado é
+    compartilhado com terceiros além disso. <a class="text-mare underline" href="/privacidade">Saiba mais</a>.
+  </p>
+  <div class="mt-3 flex shrink-0 gap-3 md:mt-0">
+    <button
+      id="cookie-recusar"
+      type="button"
+      class="border border-linha bg-papel px-4 py-2 text-[14px] font-semibold text-tinta"
+    >
+      Recusar
+    </button>
+    <button
+      id="cookie-aceitar"
+      type="button"
+      class="border border-mare bg-mare px-4 py-2 text-[14px] font-semibold text-white"
+    >
+      Aceitar
+    </button>
+  </div>
+</div>
+
+<script define:vars={{ gaId: SITE.gaMeasurementId }}>
+  const STORAGE_KEY = 'cookie-consent';
+
+  function loadGoogleAnalytics() {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.appendChild(script);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', gaId);
+  }
+
+  function getConsent() {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function setConsent(value) {
+    try {
+      localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      /* localStorage indisponível (modo privado, etc.) — só não lembra na próxima visita */
+    }
+  }
+
+  const banner = document.getElementById('cookie-consent');
+  const consent = getConsent();
+
+  if (consent === 'accepted') {
+    loadGoogleAnalytics();
+  } else if (consent !== 'declined' && banner) {
+    banner.style.display = '';
+  }
+
+  document.getElementById('cookie-aceitar')?.addEventListener('click', () => {
+    setConsent('accepted');
+    loadGoogleAnalytics();
+    if (banner) banner.style.display = 'none';
+  });
+
+  document.getElementById('cookie-recusar')?.addEventListener('click', () => {
+    setConsent('declined');
+    if (banner) banner.style.display = 'none';
+  });
+</script>

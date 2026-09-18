@@ -11,6 +11,8 @@ export const SITE = {
   lang: 'pt-BR',
   ogImage: '/og-image.png',
   themeColor: '#0E1420',
+  // Google Analytics 4. Só carrega depois do aceite no aviso de cookies (LGPD).
+  gaMeasurementId: 'G-ENMHCBZ3Q2',
 } as const;
 
 export const CONTACT = {

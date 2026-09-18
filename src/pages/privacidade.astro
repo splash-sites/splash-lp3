@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CONTACT } from '../consts';
+
+const title = 'Política de Privacidade | Splash Sistemas';
+const description =
+  'O que este site coleta, para quê, e como pedir a remoção dos seus dados.';
+---
+<BaseLayout title={title} description={description} path="/privacidade">
+  <Breadcrumbs items={[{ label: 'Privacidade' }]} />
+
+  <article class="prose mx-auto max-w-wrap px-6 py-12 md:pl-[88px] md:pr-10">
+    <h1>Política de Privacidade</h1>
+    <p>
+      Este site é da Splash Sistemas. Aqui vai, de forma direta, o que a gente coleta quando
+      você visita ou entra em contato.
+    </p>
+
+    <h2>Cookies e Google Analytics</h2>
+    <p>
+      Só usamos cookies depois que você aceita o aviso que aparece na primeira visita. Se
+      aceitar, o <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Analytics</a>{' '}
+      passa a registrar dados de navegação (páginas vistas, tempo no site, de onde você veio) para
+      entendermos como o site é usado. Esse dado é agregado e não identifica você diretamente.
+      Se recusar, nenhum cookie de rastreamento é carregado. Dá para mudar de ideia limpando os
+      dados de navegação do seu navegador para este site — o aviso volta a aparecer.
+    </p>
+
+    <h2>Formulário de contato</h2>
+    <p>
+      Os dados que você digita no formulário de contato (nome, WhatsApp ou e-mail, mensagem) vão
+      para o serviço <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a>{' '}
+      e caem direto na caixa de entrada da Splash. Usamos só para responder o seu contato — não
+      compartilhamos com terceiros nem usamos para outra finalidade.
+    </p>
+
+    <h2>Seus direitos</h2>
+    <p>
+      Pela LGPD, você pode pedir para saber quais dados temos sobre você, corrigi-los ou pedir a
+      exclusão. Escreve para{' '}
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> que a gente resolve.
+    </p>
+  </article>
+</BaseLayout>

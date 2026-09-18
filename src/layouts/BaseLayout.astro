@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE, CONTACT } from '../consts';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title: string;
@@ -167,5 +168,6 @@ const baseGraph = {
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
   </body>
 </html>
