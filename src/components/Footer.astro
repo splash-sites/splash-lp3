@@ -1,27 +1,30 @@
 ---
 import { CONTACT, FOOTER_LINKS, SITE } from '../consts';
 const year = new Date().getFullYear();
+const link = 'text-white/75 hover:text-white';
 ---
-<footer class="border-t border-linha-forte bg-areia">
+<footer class="bg-tinta text-white">
   <div class="mx-auto max-w-wrap px-6 py-16 md:px-10">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
       <div>
-        <span class="font-display text-[22px] font-extrabold tracking-[-0.03em] text-tinta"
-          >Splash Sistemas</span
-        >
-        <p class="mt-3 max-w-[32ch] text-[14.5px] text-concreto">
+        <span class="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" width="19" height="30" class="h-[30px] w-auto" />
+          <span class="text-[21px] font-extrabold tracking-[-0.03em]">Splash</span>
+          <span class="text-[15px] font-medium text-white/60">Sistemas</span>
+        </span>
+        <p class="mt-4 max-w-[32ch] text-[14.5px] leading-relaxed text-white/60">
           Criação de sites e sistemas sob medida. Atendimento direto com quem programa,
           presencial combinado ou remoto.
         </p>
       </div>
 
       <nav aria-label="Serviços">
-        <p class="ref">Serviços</p>
+        <p class="text-[13px] font-semibold text-respingo">Serviços</p>
         <ul class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
           {
             FOOTER_LINKS.servicos.map((l) => (
               <li>
-                <a class="text-tinta hover:text-mare" href={l.href}>
+                <a class={link} href={l.href}>
                   {l.label}
                 </a>
               </li>
@@ -31,12 +34,12 @@ const year = new Date().getFullYear();
       </nav>
 
       <nav aria-label="Conteúdo">
-        <p class="ref">Conteúdo</p>
+        <p class="text-[13px] font-semibold text-respingo">Conteúdo</p>
         <ul class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
           {
             FOOTER_LINKS.conteudo.map((l) => (
               <li>
-                <a class="text-tinta hover:text-mare" href={l.href}>
+                <a class={link} href={l.href}>
                   {l.label}
                 </a>
               </li>
@@ -46,29 +49,29 @@ const year = new Date().getFullYear();
       </nav>
 
       <div>
-        <p class="ref">Contato</p>
+        <p class="text-[13px] font-semibold text-respingo">Contato</p>
         <ul class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
           <li>
-            <a class="text-tinta hover:text-mare" href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer"
+            <a class={link} href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer"
               >WhatsApp {CONTACT.whatsappDisplay}</a
             >
           </li>
           <li>
-            <a class="text-tinta hover:text-mare" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a class={link} href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </li>
           <li>
-            <a class="text-tinta hover:text-mare" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer"
+            <a class={link} href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer"
               >Instagram {CONTACT.instagramHandle}</a
             >
           </li>
-          <li class="ref">{CONTACT.addressLocality} · {CONTACT.addressRegion}</li>
+          <li class="text-white/50">{CONTACT.addressLocality} · {CONTACT.addressRegion}</li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-linha pt-5 text-[13px] text-concreto">
+    <div class="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-6 text-[13px] text-white/50">
       <span>© {year} {SITE.name}</span>
-      <a class="hover:text-mare" href="/privacidade">Privacidade</a>
+      <a class="text-white/50 hover:text-white" href="/privacidade">Privacidade</a>
     </div>
   </div>
 </footer>

@@ -17,7 +17,7 @@ const list = only ? plans.filter((p) => p.name === only) : plans;
       ))}
     </div>
   ) : (
-    <div class="plans mt-10 grid gap-px border border-linha bg-linha lg:grid-cols-3">
+    <div class="plans mt-10 grid gap-4 lg:grid-cols-3">
       {list.map((plan) => (
         <PlanCard plan={plan} />
       ))}

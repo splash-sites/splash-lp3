@@ -3,7 +3,7 @@ title: 'Por que meu site não aparece no Google (e como mudar isso)'
 description: 'As causas mais comuns de um site invisível na busca, da mais simples à mais estrutural, e o que fazer em cada caso.'
 targetKeyword: 'meu site não aparece no google'
 publishedAt: 2026-07-28
-author: 'Bernardo Dornelles'
+author: 'Selso Pacheco'
 category: 'SEO'
 readingMinutes: 7
 relatedService: '/criacao-de-sites'

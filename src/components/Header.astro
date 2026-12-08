@@ -5,48 +5,54 @@ import Icon from './Icon.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+const navLink =
+  'rounded-[10px] px-3 py-2 text-[15px] font-medium text-tinta transition-colors hover:bg-papel hover:text-tinta aria-[current=page]:text-mare';
 ---
-<header class="sticky top-0 z-50 border-b border-linha bg-areia/90 backdrop-blur">
+<header
+  class="sticky top-0 z-50 border-b border-transparent bg-areia/80 backdrop-blur-md transition-[border-color,box-shadow] [&.is-scrolled]:border-linha [&.is-scrolled]:shadow-[0_8px_24px_-18px_rgba(14,20,32,0.35)]"
+  data-header
+>
   <div class="mx-auto flex max-w-wrap items-center justify-between gap-8 px-6 py-4 md:px-10">
-    <a href="/" class="flex items-baseline gap-3" aria-label="Splash Sistemas, página inicial">
-      <span class="font-display text-[22px] font-extrabold tracking-[-0.03em] text-tinta">Splash</span>
-      <span class="ref">Sistemas</span>
+    <a href="/" class="flex items-center gap-2.5 text-tinta hover:text-tinta" aria-label="Splash Sistemas, página inicial">
+      <img src="/favicon.svg" alt="" width="19" height="30" class="h-[30px] w-auto" />
+      <span class="text-[21px] font-extrabold tracking-[-0.03em]">Splash</span>
+      <span class="hidden text-[15px] font-medium text-concreto sm:inline">Sistemas</span>
     </a>
 
     <!-- Navegação desktop -->
-    <nav class="hidden items-center gap-7 md:flex" aria-label="Navegação principal">
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
       {
         NAV.map((item) =>
           item.children ? (
             <div class="group relative">
               <a
                 href={item.href}
-                class="flex items-center gap-1 py-2 text-[15px] font-medium text-tinta"
+                class={`flex items-center gap-1 ${navLink}`}
                 aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 {item.label}
                 <Icon name="chevron-down" size={16} />
               </a>
-              <ul
-                class="invisible absolute left-0 top-full min-w-[240px] border border-linha bg-papel opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
-              >
-                {item.children.map((c) => (
-                  <li>
-                    <a
-                      href={c.href}
-                      class="block px-4 py-3 text-[14px] text-tinta hover:bg-bruma"
-                      aria-current={isActive(c.href) ? 'page' : undefined}
-                    >
-                      {c.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <div class="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <ul class="min-w-[250px] rounded-2xl border border-linha bg-areia p-2 shadow-[0_24px_48px_-20px_rgba(14,20,32,0.3)]">
+                  {item.children.map((c) => (
+                    <li>
+                      <a
+                        href={c.href}
+                        class="block rounded-[10px] px-3.5 py-2.5 text-[14.5px] font-medium text-tinta hover:bg-bruma hover:text-mare-forte"
+                        aria-current={isActive(c.href) ? 'page' : undefined}
+                      >
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ) : (
             <a
               href={item.href}
-              class="py-2 text-[15px] font-medium text-tinta"
+              class={navLink}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {item.label}
@@ -58,7 +64,7 @@ const isActive = (href: string) =>
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 border border-mare bg-mare px-4 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-mare-forte"
+        class="ml-3 inline-flex items-center gap-2 rounded-btn bg-tinta px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-mare hover:text-white"
       >
         <Icon name="whatsapp" size={18} />
         Falar no WhatsApp
@@ -68,13 +74,13 @@ const isActive = (href: string) =>
     <!-- Navegação mobile: <details> nativo, sem JavaScript -->
     <details class="group relative md:hidden">
       <summary
-        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center border border-linha bg-papel [&::-webkit-details-marker]:hidden"
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl bg-papel [&::-webkit-details-marker]:hidden"
         aria-label="Abrir menu"
       >
         <Icon name="menu" size={22} />
       </summary>
       <nav
-        class="absolute right-0 top-[calc(100%+8px)] w-[280px] border border-linha bg-papel p-2 shadow-xl"
+        class="absolute right-0 top-[calc(100%+10px)] w-[290px] rounded-2xl border border-linha bg-areia p-2 shadow-[0_24px_48px_-20px_rgba(14,20,32,0.35)]"
         aria-label="Navegação principal"
       >
         {
@@ -82,17 +88,17 @@ const isActive = (href: string) =>
             <>
               <a
                 href={item.href}
-                class="flex min-h-[44px] items-center px-3 text-[15px] font-medium text-tinta hover:bg-bruma"
+                class="flex min-h-[44px] items-center rounded-[10px] px-3 text-[15px] font-semibold text-tinta hover:bg-bruma"
                 aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>
               {item.children && (
-                <div class="mb-1 ml-3 border-l border-linha pl-3">
+                <div class="mb-1 ml-3 border-l border-linha pl-2">
                   {item.children.map((c) => (
                     <a
                       href={c.href}
-                      class="flex min-h-[44px] items-center px-3 text-[14px] text-concreto hover:bg-bruma"
+                      class="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] text-concreto hover:bg-bruma"
                       aria-current={isActive(c.href) ? 'page' : undefined}
                     >
                       {c.label}
@@ -107,7 +113,7 @@ const isActive = (href: string) =>
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-2 flex min-h-[48px] items-center justify-center gap-2 border border-mare bg-mare px-4 font-semibold text-white"
+          class="mt-2 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-mare px-4 font-semibold text-white hover:text-white"
         >
           <Icon name="whatsapp" size={18} />
           Falar no WhatsApp

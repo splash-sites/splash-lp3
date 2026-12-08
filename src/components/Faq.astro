@@ -20,11 +20,11 @@ const jsonLd = {
   })),
 };
 ---
-<h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">{heading}</h2>
-<div class="mt-9 border-t border-linha">
+<h2 class="text-[32px] font-extrabold leading-[1.1] md:text-[44px]">{heading}</h2>
+<div class="mt-9 grid gap-3">
   {
     items.map((it) => (
-      <details class="group border-b border-linha">
+      <details class="group rounded-2xl bg-papel px-6 open:bg-bruma">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[17px] font-bold text-tinta [&::-webkit-details-marker]:hidden">
           {it.q}
           <span class="shrink-0 text-concreto transition-transform group-open:rotate-180">

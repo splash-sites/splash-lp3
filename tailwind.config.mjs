@@ -1,19 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
-  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
-      // Cores do sistema de tokens do canvas. Todas resolvem para custom properties
-      // definidas em src/styles/global.css (tema claro + escuro), nunca presas a @media.
+      // Cores do sistema de tokens. Resolvem para custom properties definidas em
+      // src/styles/global.css. As que têm canal RGB aceitam opacidade (ex.: text-areia/60).
       colors: {
-        tinta: 'var(--tinta)',
-        mare: 'var(--mare)',
+        tinta: 'rgb(var(--tinta-rgb) / <alpha-value>)',
+        mare: 'rgb(var(--mare-rgb) / <alpha-value>)',
         'mare-forte': 'var(--mare-forte)',
-        respingo: 'var(--respingo)',
+        respingo: 'rgb(var(--respingo-rgb) / <alpha-value>)',
         concreto: 'var(--concreto)',
         bruma: 'var(--bruma)',
-        areia: 'var(--areia)',
+        areia: 'rgb(var(--areia-rgb) / <alpha-value>)',
         papel: 'var(--papel)',
         linha: 'var(--linha)',
         'linha-forte': 'var(--linha-forte)',
@@ -21,9 +20,13 @@ export default {
       borderColor: {
         DEFAULT: 'var(--linha)',
       },
+      borderRadius: {
+        card: '22px',
+        btn: '14px',
+      },
       fontFamily: {
-        sans: ['Archivo', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        display: ['Bricolage Grotesque', 'Archivo', 'Helvetica Neue', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Helvetica Neue', 'Arial', 'sans-serif'],
         mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {

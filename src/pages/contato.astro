@@ -11,7 +11,7 @@ const description =
 <BaseLayout title={title} description={description} path="/contato">
   <Breadcrumbs items={[{ label: 'Contato' }]} />
 
-  <div class="mx-auto max-w-wrap px-6 pb-10 pt-8 md:pl-[88px] md:pr-10">
+  <div class="mx-auto max-w-wrap px-6 pb-10 pt-8 md:px-10">
     <p class="ref mb-4 text-mare">Fale com a Splash</p>
     <h1 class="max-w-[20ch] text-[36px] font-extrabold leading-[1.06] md:text-[50px]">
       O jeito mais rápido é o WhatsApp. A gente costuma responder no mesmo dia.
@@ -19,11 +19,11 @@ const description =
   </div>
 
   <div
-    class="mx-auto grid max-w-wrap gap-14 px-6 pb-24 md:grid-cols-2 md:pl-[88px] md:pr-10"
+    class="mx-auto grid max-w-wrap gap-14 px-6 pb-24 md:grid-cols-2 md:px-10"
   >
     <!-- CANAIS -->
     <div class="flex flex-col">
-    <div class="flex flex-col gap-px border border-linha bg-linha">
+    <div class="flex flex-col gap-4">
       <a
         href={CONTACT.whatsappLink}
         target="_blank"
@@ -38,7 +38,7 @@ const description =
       </a>
       <a
         href={`mailto:${CONTACT.email}`}
-        class="flex items-center gap-5 bg-papel p-7 text-tinta"
+        class="flex items-center gap-5 rounded-card bg-papel p-7 text-tinta"
       >
         <span class="text-mare"><Icon name="mail" size={22} /></span>
         <span>
@@ -50,7 +50,7 @@ const description =
         href={CONTACT.instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center gap-5 bg-papel p-7 text-tinta"
+        class="flex items-center gap-5 rounded-card bg-papel p-7 text-tinta"
       >
         <span class="text-mare"><Icon name="instagram" size={22} /></span>
         <span>
@@ -58,7 +58,7 @@ const description =
           <span class="ref">Projetos recentes e bastidores</span>
         </span>
       </a>
-      <div class="flex items-start gap-5 bg-papel p-7">
+      <div class="flex items-start gap-5 rounded-card bg-papel p-7">
         <span class="text-mare"><Icon name="clock" size={22} /></span>
         <div>
           <p class="font-semibold">{CONTACT.hours}</p>
@@ -72,7 +72,7 @@ const description =
 
     <iframe
       title={`Mapa da região central de ${CONTACT.addressLocality}, ${CONTACT.addressRegion}`}
-      class="mt-6 h-full min-h-[220px] w-full border border-linha"
+      class="mt-6 h-full min-h-[220px] w-full rounded-card"
       src="https://maps.google.com/maps?q=Centro,+Torres+-+RS,+Brasil&z=14&output=embed"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
@@ -82,7 +82,7 @@ const description =
     <!-- FORMULÁRIO -->
     <form
       id="form-contato"
-      class="border border-linha bg-papel p-9"
+      class="rounded-card bg-papel p-9"
       name="contato"
       method="POST"
       action="https://formspree.io/f/xzezbolr"
@@ -106,7 +106,7 @@ const description =
             type="text"
             autocomplete="name"
             required
-            class="border border-linha bg-papel px-3.5 py-3 text-[15px] text-tinta"
+            class="rounded-xl border border-linha bg-areia px-3.5 py-3 text-[15px] text-tinta"
             placeholder="Como podemos te chamar"
           />
         </p>
@@ -117,7 +117,7 @@ const description =
             name="contato"
             type="text"
             required
-            class="border border-linha bg-papel px-3.5 py-3 text-[15px] text-tinta"
+            class="rounded-xl border border-linha bg-areia px-3.5 py-3 text-[15px] text-tinta"
             placeholder="(51) 9…  ·  nome@empresa.com.br"
           />
         </p>
@@ -126,7 +126,7 @@ const description =
           <select
             id="tipo"
             name="tipo"
-            class="border border-linha bg-papel px-3.5 py-3 text-[15px] text-tinta"
+            class="rounded-xl border border-linha bg-areia px-3.5 py-3 text-[15px] text-tinta"
           >
             <option>Ainda não sei, quero conversar</option>
             <option>Site institucional</option>
@@ -141,13 +141,13 @@ const description =
             id="mensagem"
             name="mensagem"
             rows="4"
-            class="border border-linha bg-papel px-3.5 py-3 text-[15px] text-tinta"
+            class="rounded-xl border border-linha bg-areia px-3.5 py-3 text-[15px] text-tinta"
             placeholder="Conta em duas linhas o que a sua empresa faz e o que está travando."
           ></textarea>
         </p>
         <button
           type="submit"
-          class="inline-flex items-center justify-center gap-2.5 border border-mare bg-mare px-4 py-4 font-sans text-[16px] font-semibold text-white"
+          class="inline-flex items-center justify-center gap-2.5 btn-glow rounded-btn bg-mare px-4 py-4 font-sans text-[16px] font-semibold text-white"
         >
           Enviar mensagem <Icon name="arrow-right" size={20} />
         </button>

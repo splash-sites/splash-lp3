@@ -5,53 +5,32 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ *
- * Sistema de tokens do canvas — tema claro e escuro.
- * Nenhuma cor fica presa apenas dentro de @media: o bloco :root define
- * a paleta clara completa; @media e [data-theme] apenas redefinem os
- * mesmos tokens.
+ * Sistema de tokens — direção "clean premium" na paleta da marca.
+ * Página branca, cards em cinza-azulado claro, azul do logo (#1A6FE1)
+ * como cor de ação e azul-noite (#0E1420) para texto e blocos escuros.
+ * Tema único (claro).
  * ------------------------------------------------------------------ */
 :root {
   --tinta: #0e1420;
-  --mare: oklch(56% 0.19 258);
-  --mare-forte: oklch(46% 0.19 258);
-  --respingo: oklch(72% 0.15 252);
+  --mare: #1a6fe1;
+  --mare-forte: #1257b8;
+  --respingo: #8ec1ff;
   --concreto: #5a6070;
-  --bruma: #dfe3ec;
-  --areia: #f2f4f8;
-  --papel: #ffffff;
-  --linha: rgba(14, 20, 32, 0.14);
-  --linha-forte: rgba(14, 20, 32, 0.32);
-  --foco: oklch(56% 0.19 258);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --tinta: #e9ecf4;
-    --mare: oklch(72% 0.15 258);
-    --mare-forte: oklch(80% 0.13 258);
-    --respingo: oklch(78% 0.13 252);
-    --concreto: #8a92a6;
-    --bruma: #1e2636;
-    --areia: #0e1420;
-    --papel: #171e2c;
-    --linha: rgba(233, 236, 244, 0.16);
-    --linha-forte: rgba(233, 236, 244, 0.34);
-    --foco: oklch(78% 0.13 252);
-  }
-}
-
-:root[data-theme='dark'] {
-  --tinta: #e9ecf4;
-  --mare: oklch(72% 0.15 258);
-  --mare-forte: oklch(80% 0.13 258);
-  --respingo: oklch(78% 0.13 252);
-  --concreto: #8a92a6;
-  --bruma: #1e2636;
-  --areia: #0e1420;
-  --papel: #171e2c;
-  --linha: rgba(233, 236, 244, 0.16);
-  --linha-forte: rgba(233, 236, 244, 0.34);
-  --foco: oklch(78% 0.13 252);
+  /* hover de card e fundo de etiqueta */
+  --bruma: #eaf2ff;
+  /* fundo da página */
+  --areia: #ffffff;
+  /* fundo de card */
+  --papel: #f2f4f8;
+  --linha: rgba(14, 20, 32, 0.09);
+  --linha-forte: rgba(14, 20, 32, 0.18);
+  --foco: #1a6fe1;
+  /* Canais RGB para o Tailwind aplicar opacidade. */
+  --tinta-rgb: 14 20 32;
+  --mare-rgb: 26 111 225;
+  --respingo-rgb: 142 193 255;
+  --areia-rgb: 255 255 255;
+  color-scheme: light;
 }
 
 * {
@@ -66,7 +45,7 @@ body {
   margin: 0;
   background: var(--areia);
   color: var(--tinta);
-  font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -77,11 +56,23 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: 'Bricolage Grotesque', 'Archivo', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--tinta);
+}
+h1,
+h2 {
+  letter-spacing: -0.04em;
+}
+
+/* Trecho do título em degradê azul: <span class="grad">. */
+.grad {
+  background: linear-gradient(90deg, #1a6fe1, #5aa2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 p {
@@ -96,14 +87,19 @@ a:hover {
   color: var(--mare-forte);
 }
 
+::selection {
+  background: var(--bruma);
+  color: var(--tinta);
+}
+
 /* Foco de teclado sempre visível. */
 :focus-visible {
   outline: 2px solid var(--foco);
-  outline-offset: 2px;
-  border-radius: 1px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Rótulo mono em caixa alta — a "referência de folha" da prancha técnica. */
+/* Rótulo mono em caixa alta (metadados). */
 .ref {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 12px;
@@ -112,41 +108,33 @@ a:hover {
   color: var(--concreto);
 }
 
-/* Coluna de medida à esquerda das seções (desktop). */
+/* Etiqueta de seção: pílula azul-clara acima do título. */
 .measure {
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 64px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
+  margin-bottom: 18px;
 }
 .measure .tick {
-  width: 22px;
-  height: 1px;
-  background: var(--linha-forte);
+  display: none;
 }
 .measure .ref {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  margin-top: 6px;
-  white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--bruma);
+  color: var(--mare-forte);
+  padding: 6px 14px;
+  border-radius: 99px;
 }
-@media (max-width: 900px) {
-  .measure {
-    position: static;
-    width: auto;
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: 16px;
-  }
-  .measure .ref {
-    writing-mode: horizontal-tb;
-    transform: none;
-    margin-top: 0;
-  }
+
+/* Pílula "status" com ponto verde. */
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
 }
 
 /* Linha de cota — anota um número real. */
@@ -181,6 +169,31 @@ a:hover {
   right: 0;
 }
 
+/* Botão principal com sombra azul suave. */
+.btn-glow {
+  box-shadow: 0 10px 30px -10px rgba(26, 111, 225, 0.7);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -10px rgba(26, 111, 225, 0.8);
+}
+
+/* Card que sobe de leve no hover. */
+.lift {
+  transition:
+    transform 0.25s,
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -28px rgba(14, 20, 32, 0.35);
+}
+
 /* Tipografia de leitura do blog — ~65 caracteres de largura. */
 .prose {
   max-width: 65ch;
@@ -189,20 +202,20 @@ a:hover {
   margin-top: 20px;
 }
 .prose h2 {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 800;
   margin-top: 48px;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .prose h3 {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 700;
   margin-top: 32px;
 }
 .prose p,
 .prose li {
   font-size: 18px;
-  line-height: 1.72;
+  line-height: 1.75;
 }
 .prose ul,
 .prose ol {
@@ -213,12 +226,13 @@ a:hover {
 }
 .prose a {
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 .prose blockquote {
   margin: 32px 0;
-  padding-left: 22px;
-  border-left: 2px solid var(--mare);
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--bruma);
   font-size: 20px;
   line-height: 1.55;
 }
@@ -226,24 +240,113 @@ a:hover {
   font-weight: 700;
 }
 
-/* Animação da assinatura splash — some com prefers-reduced-motion. */
-@keyframes splashDrift {
-  0%,
-  100% {
-    transform: translateY(0);
+/* Surgir ao rolar (src/scripts/interacoes.ts). Só esconde com JS ativo. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js .reveal.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* Hero da home: entrada em sequência, brilho que segue o mouse e aviso de rolagem. */
+.hero-in {
+  animation: hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
-  50% {
-    transform: translateY(-12px);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
-.splash-drift {
-  animation: splashDrift 9s ease-in-out infinite;
+
+.hero-glow {
+  position: absolute;
+  z-index: -1;
+  left: var(--gx, 50%);
+  top: var(--gy, 40%);
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(var(--mare-rgb) / 0.14), rgb(var(--mare-rgb) / 0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: left 0.6s ease-out, top 0.6s ease-out;
+}
+
+.hero-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--concreto);
+  transition: opacity 0.3s;
+}
+.hero-cue:hover {
+  color: var(--tinta);
+}
+.hero-cue-mouse {
+  display: block;
+  width: 24px;
+  height: 38px;
+  border: 2px solid currentColor;
+  border-radius: 14px;
+  position: relative;
+}
+.hero-cue-mouse span {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--mare);
+  animation: hero-cue 1.6s ease-in-out infinite;
+}
+@keyframes hero-cue {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (max-height: 640px) {
+  .hero-cue {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

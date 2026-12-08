@@ -28,10 +28,10 @@ const description = c.metaDescription;
     items={[{ label: 'Portfólio', href: '/portfolio' }, { label: c.title }]}
   />
 
-  <article class="mx-auto max-w-wrap px-6 py-12 md:pl-[88px] md:pr-10">
+  <article class="mx-auto max-w-wrap px-6 py-12 md:px-10">
     {
       c.detailPending && (
-        <p class="mb-6 border border-linha bg-bruma px-4 py-3 font-mono text-[12px] uppercase tracking-ref text-concreto">
+        <p class="mb-6 rounded-2xl bg-bruma px-4 py-3 font-mono text-[12px] uppercase tracking-ref text-concreto">
           Estudo de caso detalhado em breve. Abaixo, o resumo do projeto.
         </p>
       )
@@ -45,7 +45,7 @@ const description = c.metaDescription;
       <a class="text-mare" href={c.serviceHref}>{c.service}</a>
     </p>
 
-    <div class="relative mt-8 max-w-[720px] border border-linha bg-bruma">
+    <div class="relative mt-8 max-w-[720px] rounded-2xl bg-bruma">
       <Image
         src={c.image}
         alt={c.imageAlt}

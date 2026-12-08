@@ -28,7 +28,7 @@ const [featured, ...rest] = posts;
 <BaseLayout title={title} description={description} path="/blog">
   <Breadcrumbs items={[{ label: 'Blog' }]} />
 
-  <div class="mx-auto max-w-wrap px-6 pb-10 pt-8 md:pl-[88px] md:pr-10">
+  <div class="mx-auto max-w-wrap px-6 pb-10 pt-8 md:px-10">
     <p class="ref mb-4 text-mare">Notas do estúdio</p>
     <h1 class="max-w-[20ch] text-[36px] font-extrabold leading-[1.06] md:text-[52px]">
       Notas do estúdio sobre sites, performance e sistemas
@@ -41,7 +41,7 @@ const [featured, ...rest] = posts;
     <div class="mt-9 flex flex-wrap items-center gap-4">
       <div
         role="search"
-        class="flex max-w-[420px] flex-1 items-center gap-2.5 border border-linha bg-papel px-4 py-3"
+        class="flex max-w-[420px] flex-1 items-center gap-2.5 rounded-xl border border-linha bg-papel px-4 py-3"
       >
         <label class="sr-only" for="busca-blog">Buscar no blog</label>
         <span class="text-concreto"><Icon name="search" size={20} /></span>
@@ -73,7 +73,7 @@ const [featured, ...rest] = posts;
               type="button"
               data-category-filter={c}
               aria-pressed="false"
-              class="ref border border-linha px-3.5 py-2 text-concreto"
+              class="ref rounded-full border border-linha px-3.5 py-2 text-concreto"
             >
               {c}
             </button>
@@ -84,10 +84,10 @@ const [featured, ...rest] = posts;
   </div>
 
   <!-- DESTAQUE -->
-  <div id="destaque" class="mx-auto max-w-wrap px-6 pb-11 md:pl-[88px] md:pr-10">
+  <div id="destaque" class="mx-auto max-w-wrap px-6 pb-11 md:px-10">
     <a
       href={`/blog/${featured.slug}`}
-      class="grid border border-linha bg-papel md:grid-cols-2"
+      class="grid overflow-hidden rounded-card bg-papel md:grid-cols-2"
     >
       <div class="relative flex min-h-[280px] items-end bg-bruma p-6">
         {
@@ -119,7 +119,7 @@ const [featured, ...rest] = posts;
   </div>
 
   <!-- LISTA -->
-  <div class="mx-auto max-w-wrap px-6 pb-24 md:pl-[88px] md:pr-10">
+  <div class="mx-auto max-w-wrap px-6 pb-24 md:px-10">
     <ul class="border-t border-linha-forte">
       {
         posts.map((p) => (

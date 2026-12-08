@@ -38,7 +38,7 @@ npm run preview      # serve o dist/ para conferência
 | `/sistemas-sob-medida` | Sistema sob medida e automação de processos — Splash (53) | Software sob medida para o seu processo: ordens de serviço, agenda, estoque, relatórios. Entregas em partes usáveis. Fale no WhatsApp. (136) | sistema sob medida · software sob medida · automação de processos |
 | `/portfolio` | Portfólio de sites e sistemas — Splash Sistemas (48) | Projetos de criação de sites, landing pages e sistemas sob medida feitos pela Splash. Cases reais em breve. (108) | — |
 | `/portfolio/[slug]` | {título do case} — Portfólio Splash Sistemas | resumo do case (≤150) | — |
-| `/sobre` | Sobre a Splash Sistemas — estúdio de software sob medida (59) | A Splash são dois desenvolvedores que atendem cada projeto de ponta a ponta. Conheça como a gente trabalha e o que entrega. (126) | — |
+| `/sobre` | Sobre a Splash Sistemas — estúdio de software sob medida (59) | Na Splash, quem atende o seu projeto é quem escreve o código, de ponta a ponta. Conheça como a gente trabalha e o que entrega. (126) | — |
 | `/contato` | Contato — Splash Sistemas (26) | Fale com a Splash pelo WhatsApp (51) 98213-5882, por e-mail ou pelo formulário. Resposta no mesmo dia útil. (105) | — |
 | `/blog` | Blog da Splash Sistemas — sites, SEO e sistemas (49) | Textos diretos sobre criação de sites, SEO, performance e sistemas sob medida. Sem jargão de agência. (100) | — |
 | `/blog/[slug]` | {título do artigo} (≤60) | {description do frontmatter} (≤160) | ver frontmatter `targetKeyword` |

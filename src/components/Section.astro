@@ -1,22 +1,17 @@
 ---
-// Seção com a coluna de medida da prancha técnica.
+// Seção padrão: etiqueta em pílula acima do conteúdo, muito respiro, sem bordas pesadas.
 interface Props {
   refLabel?: string;
   id?: string;
   as?: 'section' | 'div';
+  /** mantido por compatibilidade; o estilo atual separa seções só pelo espaço */
   border?: boolean;
   class?: string;
 }
-const {
-  refLabel,
-  id,
-  as: Tag = 'section',
-  border = true,
-  class: cls = '',
-} = Astro.props;
+const { refLabel, id, as: Tag = 'section', class: cls = '' } = Astro.props;
 ---
-<Tag id={id} class={`${border ? 'border-t border-linha' : ''} py-20 md:py-28 ${cls}`}>
-  <div class="relative mx-auto max-w-wrap px-6 md:pl-[88px] md:pr-10">
+<Tag id={id} class={`scroll-mt-20 py-20 md:py-28 ${cls}`}>
+  <div class="relative mx-auto max-w-wrap px-6 md:px-10">
     {
       refLabel && (
         <div class="measure">

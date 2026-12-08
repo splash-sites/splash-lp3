@@ -10,7 +10,7 @@ const blog = defineCollection({
       targetKeyword: z.string(),
       publishedAt: z.coerce.date(),
       updatedAt: z.coerce.date().optional(),
-      author: z.string().default('Bernardo Dornelles'),
+      author: z.string().default('Selso Pacheco'),
       category: z.string(),
       readingMinutes: z.number().int().positive(),
       // Rota da página de serviço relacionada, para link interno + CTA.

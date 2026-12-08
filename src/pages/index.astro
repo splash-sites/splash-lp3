@@ -3,8 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import SplashMark from '../components/SplashMark.astro';
-import FoundersSection from '../components/FoundersSection.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Stars from '../components/Stars.astro';
 import { Image } from 'astro:assets';
@@ -30,200 +28,156 @@ const entregas = [
   'Relatório que se atualiza sozinho, pronto quando você abre.',
   'Menos aba aberta, menos retrabalho, menos "depois eu resolvo isso".',
 ];
+const bastidores = [
+  {
+    tag: 'Estrutura',
+    title: 'SEO começa no HTML, não num plugin',
+    text: 'Títulos, hierarquia, dados estruturados e URLs limpas são definidos junto com o conteúdo. Quando o site sobe, o Google já entende do que ele trata.',
+  },
+  {
+    tag: 'Stack',
+    title: 'A ferramenta é escolhida por projeto',
+    text: 'Um site de cinco páginas e um sistema de ordens de serviço não pedem a mesma base. A gente escolhe o que cabe no seu caso e explica o porquê, em português.',
+  },
+  {
+    tag: 'Performance',
+    title: 'Rápido de verdade, não no papel',
+    text: 'Imagens no tamanho certo, pouco JavaScript e uma meta clara de carga, conferida em celular comum.',
+  },
+];
+const nota = Number(reviewStats.average.replace(',', '.'));
 ---
 <BaseLayout title={title} description={description} path="/">
-  <!-- HERO -->
-  <section class="relative overflow-hidden">
-    <SplashMark
-      variant="hero"
-      class="pointer-events-none absolute right-[-80px] top-[-40px] h-[620px] w-[760px] opacity-90"
-    />
-    <div class="relative mx-auto max-w-wrap px-6 pb-20 pt-16 md:pb-28 md:pl-[88px] md:pr-10 md:pt-24">
-      <div class="measure"><span class="tick"></span><span class="ref">SEC 00 · Posicionamento</span></div>
-      <h1 class="max-w-[20ch] text-[44px] font-extrabold leading-[1.03] md:text-[74px]">
-        Criação de sites e sistemas sob medida, do jeito que sua empresa precisa.
+  <!-- HERO (ocupa a primeira tela; o resto aparece ao rolar) -->
+  <section class="hero relative flex min-h-[calc(100svh-77px)] flex-col overflow-hidden" data-hero>
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(60%_60%_at_50%_0%,#EAF2FF_0%,rgba(255,255,255,0)_100%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="mx-auto my-auto max-w-wrap px-6 pb-32 pt-12 text-center md:px-10" data-hero-content>
+      <span class="hero-in inline-flex items-center gap-2.5 rounded-full bg-bruma px-4 py-1.5 text-[14px] font-semibold text-mare-forte" style="--d:0ms">
+        <span class="dot-live" aria-hidden="true"></span>
+        Sites, landing pages e sistemas · {CONTACT.addressLocality}/{CONTACT.addressRegion}
+      </span>
+      <h1 class="hero-in mx-auto mt-7 max-w-[17ch] text-[42px] font-extrabold leading-[1.05] md:text-[68px]" style="--d:120ms">
+        Criação de sites e sistemas <span class="grad">sob medida</span>, do jeito que sua empresa precisa.
       </h1>
-      <p class="mt-7 max-w-[62ch] text-[20px] leading-snug">
+      <p class="hero-in mx-auto mt-6 max-w-[56ch] text-[18px] leading-relaxed text-concreto md:text-[19px]" style="--d:260ms">
         Cada projeto é desenhado do zero. Sites que convertem e aparecem no Google; sistemas que
         cortam o trabalho manual da sua operação. Sem template, sem gambiarra.
       </p>
-      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div class="hero-in mt-9 flex flex-col justify-center gap-3 sm:flex-row" style="--d:380ms">
         <Button href={whatsappHref} icon="whatsapp" external>Chamar no WhatsApp</Button>
-        <Button href="#servicos" variant="ghost" icon="arrow-right" iconAfter>
-          Ver os serviços
-        </Button>
+        <Button href="#servicos" variant="ghost" icon="arrow-right" iconAfter>Ver os serviços</Button>
       </div>
+      <a
+        href={CONTACT.googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-in mt-7 inline-flex items-center gap-2.5 text-[14.5px] font-medium text-concreto hover:text-tinta"
+        style="--d:480ms"
+      >
+        <Stars rating={nota} size={16} class="!text-[#F5A524]" />
+        {reviewStats.average} em {reviewStats.total} avaliações no Google
+      </a>
     </div>
+    <a href="#servicos" class="hero-cue hero-in" style="--d:700ms" aria-label="Rolar para os serviços" data-hero-cue>
+      <span class="hero-cue-mouse" aria-hidden="true"><span></span></span>
+      <span class="text-[13px] font-semibold">Role para ver</span>
+    </a>
   </section>
 
-  <!-- PROBLEMA x SOLUÇÃO -->
-  <Section refLabel="SEC 01 · Diagnóstico">
-    <h2 class="max-w-[20ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      O que trava você hoje, e o que a gente entrega no lugar.
-    </h2>
-    <div class="mt-12 grid gap-10 md:grid-cols-2">
-      <div>
-        <p class="ref mb-5">Trava hoje</p>
-        <ul class="flex flex-col gap-[18px]">
-          {
-            travas.map((t) => (
-              <li class="flex gap-3.5">
-                <span class="mt-0.5 shrink-0 text-concreto"><Icon name="x" size={22} /></span>
-                <span>{t}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="border-linha md:border-l md:pl-10">
-        <p class="ref mb-5 text-mare">A Splash entrega</p>
-        <ul class="flex flex-col gap-[18px]">
-          {
-            entregas.map((t) => (
-              <li class="flex gap-3.5">
-                <span class="mt-0.5 shrink-0 text-mare"><Icon name="check" size={22} /></span>
-                <span>{t}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+  <!-- SERVIÇOS (bento) -->
+  <Section refLabel="Serviços" id="servicos">
+    <div class="max-w-[60ch]">
+      <h2 class="reveal text-[34px] font-extrabold leading-[1.08] md:text-[48px]">
+        Dois caminhos. Nada de pacote fechado.
+      </h2>
+      <p class="reveal mt-4 text-[18px] leading-relaxed text-concreto">
+        Você contrata um, ou os dois. O escopo é escrito junto com você antes de começar.
+      </p>
     </div>
-  </Section>
-
-  <!-- SERVIÇOS -->
-  <Section refLabel="SEC 02 · Serviços" id="servicos">
-    <h2 class="text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      Dois caminhos. Nada de pacote fechado.
-    </h2>
-    <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
-      Você contrata um, ou os dois. O escopo é escrito junto com você antes de começar.
-    </p>
-    <div class="mt-11 grid gap-px border border-linha bg-linha md:grid-cols-2">
-      <div class="bg-papel p-10">
-        <span class="text-mare"><Icon name="browser" size={30} /></span>
-        <h3 class="mt-5 text-[24px] font-bold">Criação de sites &amp; landing pages</h3>
-        <p class="mt-3.5">
-          Site institucional ou página de campanha, escrito à mão, rápido e pronto para ser
-          encontrado. Da estrutura de conteúdo ao texto, a gente monta com você.
-        </p>
-        <ul class="mt-5 flex flex-col gap-3 text-[15.5px]">
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            <a href="/criacao-de-sites">Criação de sites profissionais</a>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            <a href="/landing-pages">Landing pages de campanha</a>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            <a href="/sites-institucionais">Sites institucionais</a>
-          </li>
-        </ul>
-        <a
-          href="/criacao-de-sites"
-          class="mt-6 inline-flex items-center gap-2 font-semibold"
-        >
-          Ver o serviço <Icon name="arrow-right" size={18} />
-        </a>
-      </div>
-      <div class="bg-papel p-10">
-        <span class="text-mare"><Icon name="brackets" size={30} /></span>
-        <h3 class="mt-5 text-[24px] font-bold">Sistemas sob medida</h3>
-        <p class="mt-3.5">
+    <div class="mt-12 grid gap-4 md:grid-cols-[1.35fr_1fr_1fr]">
+      <a
+        href="/sistemas-sob-medida"
+        class="lift reveal group flex flex-col rounded-card bg-tinta p-8 text-white hover:text-white md:row-span-2 md:p-10"
+      >
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-mare"><Icon name="brackets" size={24} /></span>
+        <h3 class="mt-6 text-[26px] font-bold !text-white">Sistemas sob medida</h3>
+        <p class="mt-3 leading-relaxed text-white/70">
           Software interno para o seu processo: ordens de serviço, agenda, estoque, orçamento,
           relatórios. Feito a partir de como você já trabalha, não de um modelo genérico.
         </p>
-        <ul class="mt-5 flex flex-col gap-3 text-[15.5px]">
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            Mapa do processo antes de qualquer linha de código
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            Entregas em partes, cada uma já usável no dia a dia
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            Acesso ao código e aos dados: o sistema é seu
-          </li>
+        <ul class="mt-6 flex flex-col gap-3 text-[15px] text-white/85">
+          <li class="flex gap-2.5"><span class="text-respingo"><Icon name="check" size={18} /></span>Mapa do processo antes de qualquer linha de código</li>
+          <li class="flex gap-2.5"><span class="text-respingo"><Icon name="check" size={18} /></span>Entregas em partes, cada uma já usável no dia a dia</li>
+          <li class="flex gap-2.5"><span class="text-respingo"><Icon name="check" size={18} /></span>Acesso ao código e aos dados: o sistema é seu</li>
         </ul>
-        <a
-          href="/sistemas-sob-medida"
-          class="mt-6 inline-flex items-center gap-2 font-semibold"
-        >
+        <span class="mt-auto inline-flex items-center gap-2 pt-8 font-semibold text-respingo">
           Ver o serviço <Icon name="arrow-right" size={18} />
-        </a>
-      </div>
+        </span>
+      </a>
+      <a href="/criacao-de-sites" class="lift reveal group rounded-card bg-papel p-8 text-tinta hover:bg-bruma hover:text-tinta">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-mare text-white"><Icon name="browser" size={24} /></span>
+        <h3 class="mt-6 text-[21px] font-bold">Criação de sites</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-concreto">
+          Código próprio, rápido e pronto para o Google. Escopo e preço fechados antes de começar.
+        </p>
+      </a>
+      <a href="/landing-pages" class="lift reveal group rounded-card bg-papel p-8 text-tinta hover:bg-bruma hover:text-tinta">
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-mare text-white"><Icon name="arrow-right" size={24} /></span>
+        <h3 class="mt-6 text-[21px] font-bold">Landing pages</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-concreto">
+          Uma oferta, um botão, texto que responde a dúvida real de quem chega.
+        </p>
+      </a>
+      <a
+        href="/sites-institucionais"
+        class="lift reveal group rounded-card bg-papel p-8 text-tinta hover:bg-bruma hover:text-tinta md:col-span-2"
+      >
+        <span class="grid h-12 w-12 place-items-center rounded-xl bg-mare text-white"><Icon name="check" size={24} /></span>
+        <h3 class="mt-6 text-[21px] font-bold">Sites institucionais</h3>
+        <p class="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-concreto">
+          Passa confiança, explica o que a empresa faz e aparece no Google. Com painel para você
+          editar sozinho.
+        </p>
+      </a>
     </div>
   </Section>
 
-  <!-- POR TRÁS DO CÓDIGO -->
-  <Section refLabel="SEC 03 · Bastidores">
-    <h2 class="max-w-[18ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      Por trás do código, três decisões que a gente não terceiriza.
-    </h2>
-    <div class="mt-12 grid gap-10 md:grid-cols-3">
-      <div>
-        <p class="font-mono text-[12.5px] tracking-[0.06em] text-mare">ESTRUTURA</p>
-        <h3 class="mt-3 text-[20px] font-bold">SEO começa no HTML, não num plugin</h3>
-        <p class="mt-3 text-[15.5px] text-tinta">
-          Títulos, hierarquia, dados estruturados e URLs limpas são definidos junto com o
-          conteúdo. Quando o site sobe, o Google já entende do que ele trata.
-        </p>
-      </div>
-      <div>
-        <p class="font-mono text-[12.5px] tracking-[0.06em] text-mare">STACK</p>
-        <h3 class="mt-3 text-[20px] font-bold">A ferramenta é escolhida por projeto</h3>
-        <p class="mt-3 text-[15.5px] text-tinta">
-          Um site de cinco páginas e um sistema de ordens de serviço não pedem a mesma base. A
-          gente escolhe o que cabe no seu caso e explica o porquê, em português.
-        </p>
-      </div>
-      <div>
-        <p class="font-mono text-[12.5px] tracking-[0.06em] text-mare">PERFORMANCE</p>
-        <h3 class="mt-3 text-[20px] font-bold">Rápido de verdade, não no papel</h3>
-        <p class="mt-3 text-[15.5px] text-tinta">
-          Imagens no tamanho certo, pouco JavaScript e uma meta clara de carga, conferida em
-          celular comum.
-        </p>
-      </div>
-    </div>
-  </Section>
-
-  <!-- PORTFÓLIO -->
-  <Section refLabel="SEC 04 · Portfólio">
+  <!-- PORTFÓLIO + AVALIAÇÕES -->
+  <Section refLabel="Portfólio">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <h2 class="max-w-[16ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
+      <h2 class="reveal max-w-[16ch] text-[34px] font-extrabold leading-[1.08] md:text-[48px]">
         Trabalhos recentes.
       </h2>
-      <p class="ref max-w-[36ch] md:text-right">
+      <p class="text-[15px] text-concreto md:whitespace-nowrap md:text-right">
         Três projetos, um por faixa de plano: Standard, Pro e Premium.
       </p>
     </div>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
       {
         portfolio.map((c) => (
           <a
             href={`/portfolio/${c.slug}`}
-            class="group flex flex-col border border-linha bg-papel transition-colors hover:bg-bruma"
+            class="lift reveal group flex flex-col overflow-hidden rounded-card bg-papel text-tinta hover:text-tinta"
           >
-            <div class="relative aspect-[4/3] overflow-hidden border-b border-linha">
+            <div class="m-2.5 mb-0 aspect-[4/3] overflow-hidden rounded-[16px]">
               <Image
                 src={c.image}
                 alt={c.imageAlt}
                 width={480}
                 height={360}
                 loading="lazy"
-                class="h-full w-full object-cover object-top"
+                class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-              <span class="ref absolute bottom-3 left-3 bg-bruma px-1">{c.thumbLabel}</span>
             </div>
-            <div class="px-6 pb-6 pt-5">
-              <p class="ref">Plano {c.plan} · {c.service}</p>
-              <h3 class="mt-2 text-[18px] font-bold text-tinta">{c.title}</h3>
-              <p class="mt-2 text-[14.5px] text-concreto">{c.summary}</p>
+            <div class="px-6 pb-7 pt-5">
+              <p class="text-[13px] font-semibold text-mare">Plano {c.plan} · {c.service}</p>
+              <h3 class="mt-1.5 text-[19px] font-bold">{c.title}</h3>
+              <p class="mt-2 text-[14.5px] leading-relaxed text-concreto">{c.summary}</p>
               <span class="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-mare">
                 Ver projeto <Icon name="arrow-right" size={16} />
               </span>
@@ -232,25 +186,25 @@ const entregas = [
         ))
       }
     </div>
-    <a href="/portfolio" class="mt-6 inline-flex items-center gap-2 font-semibold">
+    <a href="/portfolio" class="mt-8 inline-flex items-center gap-2 font-semibold">
       Ver o portfólio <Icon name="arrow-right" size={18} />
     </a>
 
-    <div class="mt-16 border-t border-linha pt-12">
+    <div class="mt-20 rounded-[28px] bg-papel p-6 md:p-10">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span class="font-display text-[44px] font-extrabold leading-none">{reviewStats.average}</span>
-        <Stars rating={Number(reviewStats.average.replace(',', '.'))} size={20} />
-        <span class="ref">{reviewStats.total} avaliações no Google</span>
+        <span class="text-[48px] font-extrabold leading-none tracking-[-0.04em]">{reviewStats.average}</span>
+        <Stars rating={nota} size={20} class="!text-[#F5A524]" />
+        <span class="text-[15px] text-concreto">{reviewStats.total} avaliações no Google</span>
       </div>
-      <div class="mt-8 grid gap-px border border-linha bg-linha md:grid-cols-3">
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
         {
           reviews.slice(0, 6).map((r) => (
-            <figure class="flex flex-col bg-papel p-6">
-              <Stars rating={r.rating} size={14} />
+            <figure class="reveal flex flex-col rounded-[18px] bg-areia p-6">
+              <Stars rating={r.rating} size={14} class="!text-[#F5A524]" />
               <blockquote class="mt-3 flex-1 text-[15px] leading-relaxed text-tinta">
                 {r.text}
               </blockquote>
-              <figcaption class="ref mt-4 not-italic">{r.author}</figcaption>
+              <figcaption class="mt-4 text-[14px] font-semibold text-concreto">{r.author}</figcaption>
             </figure>
           ))
         }
@@ -259,26 +213,67 @@ const entregas = [
         href={CONTACT.googleReviewsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 font-semibold"
+        class="mt-7 inline-flex items-center gap-2 font-semibold"
       >
         Ver todas as avaliações no Google <Icon name="arrow-right" size={18} />
       </a>
     </div>
   </Section>
 
-  <!-- FUNDADORES -->
-  <Section refLabel="SEC 05 · Quem atende">
-    <h2 class="max-w-[20ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      Você fala direto com quem escreve o código.
+  <!-- PROBLEMA x SOLUÇÃO -->
+  <Section refLabel="Diagnóstico">
+    <h2 class="reveal max-w-[20ch] text-[34px] font-extrabold leading-[1.08] md:text-[48px]">
+      O que trava você hoje, e o que a gente entrega no lugar.
     </h2>
-    <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
-      A Splash são duas pessoas. Sem time de vendas no meio, sem "vou passar para o time
-      responsável". Quem te atende na primeira conversa é quem entrega o projeto.
-    </p>
-    <FoundersSection variant="compact" />
-    <a href="/sobre" class="mt-6 inline-flex items-center gap-2 font-semibold">
-      Conhecer a Splash <Icon name="arrow-right" size={18} />
-    </a>
+    <div class="mt-12 grid gap-4 md:grid-cols-2">
+      <div class="reveal rounded-card bg-papel p-8 md:p-10">
+        <p class="mb-6 text-[14px] font-semibold text-concreto">Trava hoje</p>
+        <ul class="flex flex-col gap-[18px]">
+          {
+            travas.map((t) => (
+              <li class="flex gap-3.5">
+                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-areia text-concreto"><Icon name="x" size={15} /></span>
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="reveal rounded-card bg-bruma p-8 md:p-10">
+        <p class="mb-6 text-[14px] font-semibold text-mare-forte">A Splash entrega</p>
+        <ul class="flex flex-col gap-[18px]">
+          {
+            entregas.map((t) => (
+              <li class="flex gap-3.5">
+                <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mare text-white"><Icon name="check" size={15} /></span>
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- POR TRÁS DO CÓDIGO -->
+  <Section refLabel="Bastidores">
+    <h2 class="reveal max-w-[20ch] text-[34px] font-extrabold leading-[1.08] md:text-[48px]">
+      Por trás do código, três decisões que a gente não terceiriza.
+    </h2>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {
+        bastidores.map((b, i) => (
+          <div class="reveal rounded-card bg-papel p-8">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-areia font-mono text-[14px] font-semibold text-mare">
+              0{i + 1}
+            </span>
+            <p class="mt-6 text-[13px] font-semibold uppercase tracking-[0.06em] text-mare">{b.tag}</p>
+            <h3 class="mt-2 text-[20px] font-bold leading-snug">{b.title}</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-concreto">{b.text}</p>
+          </div>
+        ))
+      }
+    </div>
   </Section>
 
   <CtaBand />

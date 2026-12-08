@@ -51,10 +51,7 @@ const baseGraph = {
       logo: `${SITE.url}/favicon.svg`,
       image: ogImageAbs,
       sameAs: [CONTACT.instagramUrl],
-      founder: [
-        { '@type': 'Person', name: 'Bernardo Dornelles' },
-        { '@type': 'Person', name: 'Selso Pacheco' },
-      ],
+      founder: [{ '@type': 'Person', name: 'Selso Pacheco' }],
     },
     {
       '@type': ['ProfessionalService', 'LocalBusiness'],
@@ -142,16 +139,13 @@ const baseGraph = {
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/bricolage-grotesque-latin.woff2"
+      href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/archivo-latin.woff2"
-      crossorigin
-    />
+
+    <!-- Marca que o JS está ativo antes da primeira pintura: o "surgir ao rolar"
+         só esconde conteúdo quando há script para mostrá-lo de volta. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(baseGraph)} />
 
@@ -169,5 +163,8 @@ const baseGraph = {
     </main>
     <Footer />
     <CookieConsent />
+    <script>
+      import '../scripts/interacoes.ts';
+    </script>
   </body>
 </html>

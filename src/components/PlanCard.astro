@@ -11,7 +11,7 @@ interface Props {
 const { plan, bordered = false } = Astro.props;
 const waLink = `${CONTACT.whatsappLink}?text=${encodeURIComponent(plan.whatsappText)}`;
 ---
-<div class:list={['plan-card flex flex-col bg-papel p-8', { 'border border-linha': bordered }]}>
+<div class:list={['plan-card flex flex-col rounded-card bg-papel p-8', { 'border border-linha': bordered }]}>
   <div>
     <p class="ref text-mare">{plan.name}</p>
     <p class="mt-1 text-[15px] text-concreto">{plan.summary}</p>
@@ -59,7 +59,7 @@ const waLink = `${CONTACT.whatsappLink}?text=${encodeURIComponent(plan.whatsappT
     href={waLink}
     target="_blank"
     rel="noopener noreferrer"
-    class="mt-8 flex items-center justify-center gap-2.5 border border-mare bg-mare px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-mare-forte"
+    class="mt-8 flex items-center justify-center gap-2.5 btn-glow rounded-btn bg-mare px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-mare-forte"
   >
     <Icon name="whatsapp" size={18} />
     Quero o {plan.name}

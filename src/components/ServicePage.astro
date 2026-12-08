@@ -8,7 +8,6 @@ import Button from './Button.astro';
 import Icon from './Icon.astro';
 import Faq from './Faq.astro';
 import CtaBand from './CtaBand.astro';
-import SplashMark from './SplashMark.astro';
 import Plans from './Plans.astro';
 import JsonLd from './JsonLd.astro';
 
@@ -38,16 +37,17 @@ const serviceSchema = {
 
 <!-- HERO -->
 <section class="relative overflow-hidden">
-  <SplashMark
-    variant="hero"
-    class="pointer-events-none absolute right-[-80px] top-[-40px] h-[560px] w-[720px] opacity-90"
-  />
-  <div class="relative mx-auto max-w-wrap px-6 pb-20 pt-14 md:pb-24 md:pl-[88px] md:pr-10">
-    <p class="font-mono text-[12px] uppercase tracking-[0.1em] text-mare">{service.kicker}</p>
-    <h1 class="mt-5 max-w-[18ch] text-[40px] font-extrabold leading-[1.05] md:text-[58px]">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(55%_60%_at_20%_0%,#EAF2FF_0%,rgba(255,255,255,0)_100%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="relative mx-auto max-w-wrap px-6 pb-20 pt-12 md:pb-24 md:px-10">
+    <p class="inline-block rounded-full bg-bruma px-4 py-1.5 text-[14px] font-semibold text-mare-forte">{service.kicker}</p>
+    <h1 class="mt-6 max-w-[18ch] text-[40px] font-extrabold leading-[1.05] md:text-[60px]">
       {service.h1}
     </h1>
-    <p class="mt-6 max-w-[62ch] text-[20px] leading-snug">{service.intro}</p>
+    <p class="mt-6 max-w-[60ch] text-[19px] leading-relaxed text-concreto">{service.intro}</p>
     <div class="mt-8 flex flex-col gap-4 sm:flex-row">
       <Button href={whatsappHref} icon="whatsapp" external>Pedir um orçamento no WhatsApp</Button>
       {
@@ -68,7 +68,7 @@ const serviceSchema = {
 {
   service.showPlans ? (
     <Section refLabel="Planos" id="planos">
-      <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">Três planos, preço na mesa</h2>
+      <h2 class="text-[32px] font-extrabold leading-[1.1] md:text-[44px]">Três planos, preço na mesa</h2>
       <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
         Cada plano tem um valor de criação, pago uma vez, e uma mensalidade que mantém o site no ar
         e cobre alterações e suporte.
@@ -77,7 +77,7 @@ const serviceSchema = {
     </Section>
   ) : service.planFocus ? (
     <Section refLabel="Plano" id="planos">
-      <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">O plano e o preço</h2>
+      <h2 class="text-[32px] font-extrabold leading-[1.1] md:text-[44px]">O plano e o preço</h2>
       <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
         Este serviço entra no plano {service.planFocus}: um valor de criação, pago uma vez, mais uma
         mensalidade que mantém a página no ar e cobre alteração e suporte.
@@ -86,14 +86,14 @@ const serviceSchema = {
     </Section>
   ) : (
     <Section refLabel="Método">
-      <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">{service.includedTitle}</h2>
+      <h2 class="text-[32px] font-extrabold leading-[1.1] md:text-[44px]">{service.includedTitle}</h2>
       <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
         Não tem pacote fechado. O escopo, o prazo e o valor saem da conversa, do jeito que sua
         empresa precisa.
       </p>
-      <div class="mt-10 grid gap-px border border-linha bg-linha sm:grid-cols-2">
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
         {service.included.map((it) => (
-          <div class="bg-papel p-8">
+          <div class="rounded-card bg-papel p-8">
             <h3 class="text-[17px] font-bold">{it.label}</h3>
             <p class="mt-2 text-[15px] text-concreto">{it.desc}</p>
           </div>
@@ -106,12 +106,12 @@ const serviceSchema = {
 
 <!-- PROCESSO (sequência real) -->
 <Section refLabel={`Processo · ${service.process.length} etapas`} id="processo">
-  <h2 class="text-[32px] font-bold leading-[1.12] md:text-[38px]">Como funciona, etapa por etapa</h2>
-  <ol class="mt-10">
+  <h2 class="text-[32px] font-extrabold leading-[1.1] md:text-[44px]">Como funciona, etapa por etapa</h2>
+  <ol class="mt-10 grid gap-3">
     {
       service.process.map((step) => (
-        <li class="grid gap-4 border-t border-linha py-7 md:grid-cols-[56px_1fr_1fr] md:gap-7">
-          <span class="font-mono text-[15px] text-mare">{step.n}</span>
+        <li class="grid gap-4 rounded-card bg-papel p-7 md:grid-cols-[56px_1fr_1fr] md:gap-7">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-areia font-mono text-[14px] font-semibold text-mare">{step.n}</span>
           <div>
             <h3 class="text-[19px] font-bold">{step.title}</h3>
             <p class="mt-2 text-[15px] text-concreto">{step.desc}</p>
@@ -139,9 +139,9 @@ const serviceSchema = {
   related.length > 0 && (
     <Section refLabel="Do blog">
       <h2 class="text-[28px] font-bold leading-[1.14] md:text-[32px]">Continue lendo</h2>
-      <div class="mt-6 grid gap-px border border-linha bg-linha md:grid-cols-3">
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
         {related.map((p) => (
-          <a href={`/blog/${p.slug}`} class="bg-papel p-7 hover:bg-bruma">
+          <a href={`/blog/${p.slug}`} class="rounded-card bg-papel p-7 hover:bg-bruma">
             <p class="ref">{p.data.category}</p>
             <h3 class="mt-2.5 text-[18px] font-bold text-tinta">{p.data.title}</h3>
           </a>

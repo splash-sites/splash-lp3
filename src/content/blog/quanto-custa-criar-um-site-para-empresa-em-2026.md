@@ -3,7 +3,7 @@ title: 'Quanto custa criar um site para empresa em 2026'
 description: 'O que entra no preço de um site profissional, as faixas de valor mais comuns e por que "a partir de" quase nunca ajuda a decidir.'
 targetKeyword: 'quanto custa criar um site'
 publishedAt: 2026-08-18
-author: 'Bernardo Dornelles'
+author: 'Selso Pacheco'
 category: 'Custos'
 readingMinutes: 6
 relatedService: '/criacao-de-sites'

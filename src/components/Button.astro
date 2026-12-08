@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 interface Props {
   href: string;
-  variant?: 'primary' | 'ghost';
+  variant?: 'primary' | 'ghost' | 'dark' | 'light';
   icon?: 'whatsapp' | 'arrow-right' | 'mail';
   iconAfter?: boolean;
   external?: boolean;
@@ -18,15 +18,19 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center gap-2.5 font-sans font-semibold text-[16px] leading-none px-6 py-4 border transition-colors';
-const styles =
-  variant === 'primary'
-    ? 'bg-mare text-white border-mare hover:bg-mare-forte hover:border-mare-forte'
-    : 'bg-transparent text-mare border-mare hover:bg-bruma hover:text-mare-forte';
+  'inline-flex items-center justify-center gap-2.5 rounded-btn font-sans font-bold text-[16px] leading-none px-6 py-4 transition-colors';
+const styles = {
+  primary: 'btn-glow bg-mare text-white hover:bg-mare-forte hover:text-white',
+  // secundário em fundo claro
+  ghost: 'bg-papel text-tinta hover:bg-bruma hover:text-mare-forte',
+  dark: 'bg-tinta text-white hover:bg-mare hover:text-white',
+  // secundário em fundo escuro
+  light: 'bg-areia/10 text-white hover:bg-areia/20 hover:text-white',
+}[variant];
 const rel = external ? 'noopener noreferrer' : undefined;
 const target = external ? '_blank' : undefined;
 ---
-<a href={href} class={`${base} ${styles} ${cls}`} rel={rel} target={target}>
+<a href={href} class:list={[base, styles, cls]} rel={rel} target={target}>
   {icon && !iconAfter && <Icon name={icon} size={20} />}
   <slot />
   {icon && iconAfter && <Icon name={icon} size={20} />}
