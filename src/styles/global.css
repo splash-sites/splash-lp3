@@ -512,3 +512,6 @@ a:hover { color: var(--mare); }
   .step::before { background: var(--mare); color: #fff; box-shadow: 0 0 0 7px rgba(26, 111, 225, .14); }
   .seg::after, .steps:not(.col1) .seg::after { transform: none; }
 }
+
+/* QA M7: números da contagem com largura fixa */
+[data-count] { font-variant-numeric: tabular-nums; }
