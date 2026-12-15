@@ -1,8 +1,57 @@
 {
-  "note": "Avaliações transcritas do perfil da Splash no Google. Só nota 5,0 e link, sem total (SELSO-5). Sem AggregateRating nem Review no JSON-LD.",
+  "note": "Avaliações copiadas do perfil da Splash no Google pelo Selso em 15/12/2026, com o texto como o cliente escreveu (só avaliações com texto). Karoline: o Google corta o texto; usamos até o fim da última frase completa. Só nota 5,0 e link, sem total. Sem AggregateRating nem Review no JSON-LD.",
   "items": [
-    { "author": "Karoline", "text": "Excelente experiência! Empresa séria, profissional e comprometida com a qualidade. Desde o primeiro contato, demonstraram atenção aos detalhes, transparência e muita competência na execução do projeto. [...]" },
-    { "author": "David Maciel", "text": "Excelente experiência! O atendimento foi muito bom, muito atenciosos e o site ficou como eu precisava. Recomendo muito!" },
-    { "author": "Giulia da Luz", "text": "Atenderam a minha necessidade e superaram as expectativas. Muito satisfeita!" }
+    {
+      "author": "Luísa",
+      "text": "Trabalho excelente! Deram todo suporte que precisei e tiraram todas minhas dúvidas. Hoje em dia ter um site faz toda a diferença! Confio 100% e indico de olhos fechados! Parabéns pelo trabalho"
+    },
+    {
+      "author": "Laura Costa Huggentobler de Costa",
+      "text": "Super indico! São profissionais muito competentes, atenciosos e realmente entendem do que fazem. Pra quem precisa de desenvolvimento de sites, sistemas ou soluções personalizadas, vale muito a pena conhecer o trabalho deles. Recomendo muito!"
+    },
+    {
+      "author": "Vinicius Lopez",
+      "text": "Excelente empresa! Profissionais competentes e entrega dentro da expectativa. Também estão sempre disponíveis para esclarecer dúvidas e dar o suporte devido. Contratarei mais vezes."
+    },
+    {
+      "author": "Karoline",
+      "text": "Excelente experiência! Empresa séria, profissional e comprometida com a qualidade. Desde o primeiro contato, demonstraram atenção aos detalhes, transparência e muita competência na execução do projeto."
+    },
+    {
+      "author": "David Maciel",
+      "text": "Excelente experiência! O atendimento foi muito bom!! Muito atenciosos e o site ficou como eu precisava, recomendo muito!"
+    },
+    {
+      "author": "Henrique Barros",
+      "text": "O time respeitou o prazo de entrega e se manteve em contato ao longo do processo, recomendo"
+    },
+    {
+      "author": "Giulia da Luz",
+      "text": "Atenderam a minha necessidade e superou as expectativas. Muito satisfeita!"
+    },
+    {
+      "author": "Gabriel Antenor",
+      "text": "Atendimento ótimo e um sistema totalmente inovador e bonito!"
+    },
+    {
+      "author": "João Victor",
+      "text": "Atendimento e profissionalismo nota 10!"
+    },
+    {
+      "author": "Pietra Freitas de Costa",
+      "text": "Excelentes profissionais super indico!!"
+    },
+    {
+      "author": "Renato Longo Makariewicz",
+      "text": "Profissionais muito éticos"
+    },
+    {
+      "author": "Guilherme Pinheiro",
+      "text": "Que excelência em serviço!!"
+    },
+    {
+      "author": "Arthur Bronzatti",
+      "text": "Excelente serviço"
+    }
   ]
 }
