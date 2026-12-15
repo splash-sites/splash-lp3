@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import WhatsAppLink from '../../components/WhatsAppLink.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
-import { PROJECTS, PROJECT_IMAGES, CONCEITO_TEXTO } from '../../lib/portfolio';
+import { PROJECTS, PROJECT_IMAGES, PORTFOLIO_INTRO } from '../../lib/portfolio';
 import { DEMO_URLS } from '../../consts';
 import { webPage } from '../../lib/schema';
 
@@ -14,19 +14,18 @@ export function getStaticPaths() {
 }
 const { project: p } = Astro.props;
 const path = `/portfolio/${p.slug}`;
-const title = `${p.name}: projeto conceito | Splash`;
-const description = `${p.kind} de ${p.specialty.toLowerCase()} feito pela Splash como projeto conceito, com dados fictícios. Não é um cliente real.`;
+const title = `${p.name} | Splash Sistemas`;
+const description = `${p.kind} de ${p.specialty.toLowerCase()}: modelo criado pela Splash para mostrar como trabalhamos. Veja a demo no ar.`;
 const planoLink = p.kind === 'Landing Page' ? '/landing-pages' : '/sites-institucionais';
 ---
 <BaseLayout title={title} description={description} path={path} crumbs={[{ name: 'Portfólio', path: '/portfolio' }, { name: p.name, path }]} schema={[webPage('WebPage', title, description, path)]} waMessage={p.waMessage}>
   <section class="hero hero-service pb24">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Portfólio', path: '/portfolio' }, { name: p.name }]} />
-      <span class="badge">{p.label}</span>
       <h1>{p.name}</h1>
       <p class="sub">{p.kind} · {p.specialty}. {p.summary}</p>
       <div class="ctas">
-        <a class="btn btn-primary" href={DEMO_URLS[p.slug]} target="_blank" rel="noopener noreferrer">Abrir o projeto conceito <Icon name="arrow" /></a>
+        <a class="btn btn-primary" href={DEMO_URLS[p.slug]} target="_blank" rel="noopener noreferrer">Ver projeto <Icon name="arrow" /></a>
         <WhatsAppLink message={p.waMessage} origin={`portfolio-${p.slug}`} label="Quero um site assim" variant="ghost" />
       </div>
     </div>
@@ -35,7 +34,9 @@ const planoLink = p.kind === 'Landing Page' ? '/landing-pages' : '/sites-institu
   <section class="section pt24">
     <div class="wrap two wide-left">
       <div class="shot">
-        <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[640, 960, 1280]} sizes="(min-width: 900px) 640px, 100vw" loading="eager" fetchpriority="high" />
+        <div class="viewer">
+          <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[640, 960, 1280]} sizes="(min-width: 900px) 640px, 100vw" loading="eager" fetchpriority="high" />
+        </div>
       </div>
       <div>
         <span class="eyebrow">O que este projeto mostra</span>
@@ -49,9 +50,9 @@ const planoLink = p.kind === 'Landing Page' ? '/landing-pages' : '/sites-institu
   <section class="section alt">
     <div class="wrap">
       <div class="note-box flush">
-        <h3>Sobre este projeto conceito</h3>
-        <p>{CONCEITO_TEXTO}</p>
-        <p>Nome, CRM e RQE (números 00000), endereço e horários são inventados. O telefone e o WhatsApp exibidos são os da Splash, não de uma clínica. Não há resultados, depoimentos nem números associados a ele.</p>
+        <h3>Sobre este projeto</h3>
+        <p>{PORTFOLIO_INTRO}</p>
+        <p>O telefone e o WhatsApp exibidos na demo são os da Splash, não de uma clínica. Não há resultados, depoimentos nem números associados a ele.</p>
       </div>
     </div>
   </section>

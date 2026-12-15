@@ -3,6 +3,7 @@ import steps from '../data/steps.json';
 interface Props { items?: { title: string; text: string }[]; single?: boolean }
 const { items = steps, single = false } = Astro.props;
 ---
+<!-- .seg = trecho da linha que liga uma etapa a proxima; ela se desenha conforme a rolagem (CSS scroll-driven, IntersectionObserver como alternativa). -->
 <ol class={single ? 'steps col1' : 'steps'}>
-  {items.map((s) => <li class="step"><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+  {items.map((s, i) => <li class="step"><i class="seg" aria-hidden="true" hidden={i === items.length - 1}></i><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
 </ol>

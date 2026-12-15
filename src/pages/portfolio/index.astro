@@ -4,23 +4,23 @@ import ServiceHero from '../../components/ServiceHero.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
-import { PROJECTS, CONCEITO_TEXTO } from '../../lib/portfolio';
+import { PROJECTS, PORTFOLIO_INTRO } from '../../lib/portfolio';
 import { WA_MESSAGES } from '../../consts';
 import { webPage, abs } from '../../lib/schema';
 
 const path = '/portfolio';
 const title = 'Portfólio | Splash Sistemas';
-const description = 'Projetos conceito da Splash: exemplos de site e landing page para clínicas e consultórios médicos, com dados fictícios. Veja como trabalhamos.';
+const description = 'Exemplos de site e landing page para clínicas e consultórios médicos, criados pela Splash. Veja como trabalhamos.';
 const lista = {
   '@type': 'ItemList',
-  itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `${p.name} (projeto conceito)`, url: abs(`/portfolio/${p.slug}`) })),
+  itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(`/portfolio/${p.slug}`) })),
 };
 ---
 <BaseLayout title={title} description={description} path={path} crumbs={[{ name: 'Portfólio', path }]} schema={[webPage('CollectionPage', title, description, path), lista]} waMessage={WA_MESSAGES.geral}>
-  <ServiceHero crumbs={[{ name: 'Portfólio' }]} title="Portfólio" sub="Dois exemplos de como o site de um consultório ou de uma clínica pode ficar, feitos pela Splash com dados fictícios." tight="pb24" />
+  <ServiceHero crumbs={[{ name: 'Portfólio' }]} title="Portfólio" sub="Dois exemplos de como o site de um consultório ou de uma clínica pode ficar." tight="pb24" />
   <section class="section pt24">
     <div class="wrap">
-      <p class="conceito-note">{CONCEITO_TEXTO} Os botões de WhatsApp dos projetos conceito falam com a Splash, não com uma clínica.</p>
+      <p class="conceito-note">{PORTFOLIO_INTRO}</p>
       <div class="case-grid">{PROJECTS.map((p) => <PortfolioCard project={p} heading="h2" />)}</div>
       <p class="fine mt28">Quer ver como ficaria o seu? <a href="/criacao-de-sites">Veja os planos <Icon name="arrow" size={16} /></a></p>
     </div>

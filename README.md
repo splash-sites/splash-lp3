@@ -1,6 +1,6 @@
 # Site da Splash Sistemas (splashsistemas.com.br)
 
-Site novo da Splash, feito do zero em Astro (sem tema, sem Tailwind, zero JavaScript no cliente). Posiciona a Splash como empresa de TI que faz sites e software para clínicas e consultórios médicos particulares. Todo caminho termina no WhatsApp. Escopo: `../04-escopo-tecnico.md`. Telas e textos: `../05-design.md` e `../design/`. Revisão CFM/LGPD: `../06-revisao-cfm.md`. Relatório da construção: `../07-construcao.md`.
+Site novo da Splash, feito do zero em Astro (sem tema, sem Tailwind; JavaScript só em um arquivo próprio, `src/scripts/interacao.ts`, sem biblioteca). Posiciona a Splash como empresa de TI que faz sites e software para clínicas e consultórios médicos particulares. Todo caminho termina no WhatsApp. Escopo: `../04-escopo-tecnico.md`. Telas e textos: `../05-design.md` e `../design/`. Revisão CFM/LGPD: `../06-revisao-cfm.md`. Relatório da construção: `../07-construcao.md`.
 
 Nada daqui foi publicado. Quem publica é o Davi, depois da aprovação do Selso.
 
@@ -23,7 +23,8 @@ Preenchido pelo Davi. Vercel Hobby (exceção da casa, decisão do Selso em 15/1
 | Caixa "Informação ao consumidor" | `src/data/consumer-note.json` |
 | FAQ por página | `src/data/faq.json` (`{"ref":"cfm"}` insere o FAQ do CFM) |
 | Avaliações do Google (só Karoline, David e Giulia) | `src/data/reviews.json` |
-| Projetos conceito do portfólio (textos dos cards e das páginas) | `src/data/portfolio.json` e `src/assets/portfolio/*.png` |
+| Projetos do portfólio (textos dos cards e das páginas) | `src/data/portfolio.json` e as capturas de página inteira `src/assets/portfolio/*-pagina.webp` (1280 px de largura; refazer quando a demo mudar) |
+| Interações (carrossel, entrada ao rolar, números, inclinação dos cards, rolagem das capturas) | `src/scripts/interacao.ts` e o fim de `src/styles/global.css` |
 | Artigos do blog | `src/content/blog/*.md` (mesmos slugs do site antigo) |
 | Textos de cada página | `src/pages/*.astro` |
 | JSON-LD | `src/lib/schema.ts` (nada de JSON-LD escrito à mão nas páginas) |
@@ -32,8 +33,8 @@ Preenchido pelo Davi. Vercel Hobby (exceção da casa, decisão do Selso em 15/1
 
 **Não mudar texto aprovado pela Vera sem passar por ela de novo.**
 
-## Mapa de rotas (20 páginas)
-`/`, `/criacao-de-sites`, `/landing-pages`, `/sites-institucionais`, `/sistemas-sob-medida`, `/criacao-de-sites-torres-rs`, `/portfolio`, `/portfolio/dr-rafael-moreira`, `/portfolio/clinica-integra-saude`, `/blog`, `/blog/<5 slugs atuais>`, `/sobre`, `/contato`, `/privacidade`, `/404` (noindex).
+## Mapa de rotas (21 páginas)
+`/`, `/criacao-de-sites`, `/landing-pages`, `/sites-institucionais`, `/sistemas-sob-medida`, `/criacao-de-sites-torres-rs`, `/portfolio`, `/portfolio/dr-rafael-moreira`, `/portfolio/clinica-integra-saude`, `/blog`, `/blog/<5 slugs atuais>`, `/sobre`, `/contato`, `/privacidade`, `/informacoes-ao-consumidor`, `/404` (noindex).
 Redirecionamentos (`vercel.json`): `/contato/obrigado` 301 para `/contato`; `/portfolio/bastos-e-ferreira`, `/portfolio/vila-horizonte` e `/portfolio/eclat-estetica` 302 para `/portfolio`.
 `build.format: 'file'` gera `/pagina.html`; o Cloudflare Pages serve como `/pagina` (os canonicals e o sitemap já usam a forma sem `.html` e sem barra final).
 

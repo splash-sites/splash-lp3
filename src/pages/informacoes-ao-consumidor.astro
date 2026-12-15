@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import ConsumerNote from '../components/ConsumerNote.astro';
+import { CONTACT } from '../consts';
+import { webPage } from '../lib/schema';
+
+// Subpagina da caixa "Informacao ao consumidor" (saiu das paginas de venda em 15/12/2026). Texto: src/data/consumer-note.json, sem alteracao.
+const path = '/informacoes-ao-consumidor';
+const title = 'Informação ao consumidor | Splash Sistemas';
+const description = 'Parcelamento, forma de pagamento, desistência em 7 dias, manutenção mensal, alterações, domínio e o que acontece se cancelar a manutenção.';
+---
+<BaseLayout title={title} description={description} path={path} crumbs={[{ name: 'Informação ao consumidor', path }]} schema={[webPage('WebPage', title, description, path)]}>
+  <ServiceHero crumbs={[{ name: 'Informação ao consumidor' }]} title="Informação ao consumidor" sub="As condições da contratação, em um só lugar, antes de você pagar qualquer coisa." tight="pb16" />
+  <section class="section pt24">
+    <div class="wrap">
+      <ConsumerNote />
+      <p class="fine">Veja também a <a href="/privacidade">política de privacidade</a>. Dúvidas? Escreva para <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

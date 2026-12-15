@@ -13,7 +13,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { CONTACT, WA_MESSAGES } from '../consts';
 import { faqFor } from '../lib/faq';
 import { faqPage } from '../lib/schema';
-import { PROJECTS, CONCEITO_TEXTO } from '../lib/portfolio';
+import { PROJECTS, PORTFOLIO_INTRO } from '../lib/portfolio';
 
 const title = 'Site para clínica e consultório médico | Splash Sistemas';
 const description = 'Criamos o site da sua clínica ou consultório do zero, com os textos escritos por nós e conteúdo revisado pelas regras do CFM. Fale no WhatsApp.';
@@ -31,8 +31,8 @@ const provas = [
 ];
 ---
 <BaseLayout title={title} description={description} path="/" schema={[faqPage(faq)]} waMessage={WA_MESSAGES.geral}>
-  <section class="hero">
-    <div class="wrap">
+  <section class="hero full">
+    <div class="wrap hero-main">
       <span class="pill hero-in"><span class="dot" aria-hidden="true"></span>Para clínicas e consultórios particulares</span>
       <h1 class="hero-in d1">Site para clínica e consultório médico, <span class="grad">feito do zero</span></h1>
       <p class="sub hero-in d2">Um site que passa confiança ao paciente e é pensado para levar ao agendamento no WhatsApp. Nós escrevemos os textos, revisamos o conteúdo pelas regras de publicidade médica do CFM e você recebe escopo e preço por escrito antes de começar.</p>
@@ -45,25 +45,24 @@ const provas = [
         Nota 5,0 nas avaliações do Google
       </a>
     </div>
-  </section>
-
-  <div class="strip">
-    <div class="wrap">
-      <ul>{provas.map(([t, s]) => <li><Icon name="check" size={22} /><span>{t}<small>{s}</small></span></li>)}</ul>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="wrap">
-      <span class="eyebrow">Para quem é</span>
-      <h2 class="h2">Você se reconhece em alguma destas?</h2>
-      <div class="grid c4">
-        {dores.map((d) => <article class="card"><div class="ico"><Icon name={d.icon} size={22} /></div><h3>{d.title}</h3><p>{d.text}</p></article>)}
+    <div class="strip">
+      <div class="wrap">
+        <ul>{provas.map(([t, s]) => <li><Icon name="check" size={22} /><span>{t}<small>{s}</small></span></li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="planos">
+  <section class="section full">
+    <div class="wrap">
+      <span class="eyebrow">Para quem é</span>
+      <h2 class="h2">Você se reconhece em alguma destas?</h2>
+      <div class="grid c4">
+        {dores.map((d) => <article class="card tilt"><div class="ico"><Icon name={d.icon} size={22} /></div><h3>{d.title}</h3><p>{d.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt full" id="planos">
     <div class="wrap">
       <span class="eyebrow">Planos</span>
       <h2 class="h2">Dois planos, escolhidos pelo que o seu consultório precisa</h2>
@@ -72,7 +71,7 @@ const provas = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section full" id="como-funciona">
     <div class="wrap">
       <span class="eyebrow">Como funciona</span>
       <h2 class="h2">Você não precisa escrever os textos. Só responde.</h2>
@@ -93,17 +92,17 @@ const provas = [
     <div class="wrap"><CfmNotice /></div>
   </section>
 
-  <section class="section alt" id="portfolio">
+  <section class="section alt full" id="portfolio">
     <div class="wrap">
       <span class="eyebrow">Portfólio</span>
-      <h2 class="h2">Projetos conceito para clínicas e consultórios</h2>
-      <p class="lead">{CONCEITO_TEXTO}</p>
+      <h2 class="h2">Exemplos de sites para clínicas e consultórios</h2>
+      <p class="lead">{PORTFOLIO_INTRO}</p>
       <div class="case-grid">{PROJECTS.map((p) => <PortfolioCard project={p} />)}</div>
       <p class="fine mt28"><a class="btn btn-ghost" href="/portfolio">Ver o portfólio <Icon name="arrow" /></a></p>
     </div>
   </section>
 
-  <Reviews />
+  <Reviews full />
 
   <section class="section pt0" id="sistemas">
     <div class="wrap">
@@ -122,5 +121,5 @@ const provas = [
 
   <Faq items={faq} title="O que costumam perguntar antes de começar" />
 
-  <CtaBand title="Vamos olhar o site do seu consultório?" message={WA_MESSAGES.geral} origin="cta-final" />
+  <CtaBand full title="Vamos olhar o site do seu consultório?" message={WA_MESSAGES.geral} origin="cta-final" />
 </BaseLayout>

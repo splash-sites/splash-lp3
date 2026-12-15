@@ -114,13 +114,14 @@ for (const f of files) {
   if (/paga depois de aprov[ao]r?(-la)?\./i.test(visivel.replace(/<[^>]+>/g, ' '))) err(f, 'pagamento ambiguo: dizer que o pagamento e antes da producao');
   if (/2\.990|2990/.test(html)) err(f, 'preco antigo do Institucional (2.990) no HTML');
   if (/juros/i.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, 'mencao a juros do parcelamento (decisao do Selso, 11/12)');
+  if (/projetos? conceito|fict[ií]ci[oa]/i.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, '"projeto conceito"/"fictício" saiu do site (decisao do Selso, 15/12); so a frase neutra do portfolio');
   if (/derma[ -]viva/i.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, 'Derma Viva saiu do portfolio (decisao do Selso, 11/12)');
   if (proibidosVisiveis.test(visivel)) err(f, 'etiqueta interna (SELSO/VERA/CONFIRMAR) no HTML');
   if (!isBlog && termosVetados.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, 'termo vetado: ' + visivel.replace(/<(\/?)[^>]+>/g, ' ').match(termosVetados)[0]);
   if (/(\d+)\s+avalia[cç][õo]es/i.test(visivel)) err(f, 'total de avaliacoes no HTML (SELSO-5: so nota e link)');
   if (/localStorage|document\.cookie|sessionStorage/.test(html)) err(f, 'uso de storage/cookie no HTML');
-  const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]).filter((a) => !a.includes('application/ld+json') && !a.includes('static.cloudflareinsights.com'));
-  if (scripts.length) err(f, 'script inesperado (zero JS por padrao)');
+  const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1]).filter((a) => !a.includes('application/ld+json') && !a.includes('static.cloudflareinsights.com') && !/type="module" src="\/_astro\/[^"]+\.js"/.test(a));
+  if (scripts.length) err(f, 'script inesperado (so o JS proprio em /_astro/ e o beacon do Cloudflare)');
   for (const img of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/ alt="/.test(img[0])) err(f, 'img sem alt: ' + img[0].slice(0, 80));
     if (!/ width="/.test(img[0]) || !/ height="/.test(img[0])) err(f, 'img sem width/height: ' + img[0].slice(0, 80));

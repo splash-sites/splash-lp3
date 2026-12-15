@@ -2,17 +2,23 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { PROJECT_IMAGES, type Project } from '../lib/portfolio';
+import { DEMO_URLS } from '../consts';
 interface Props { project: Project; lazy?: boolean; heading?: 'h2' | 'h3' }
 const { project: p, lazy = true, heading = 'h3' } = Astro.props;
 const H = heading;
 ---
-<a class="case lift" href={`/portfolio/${p.slug}`}>
-  <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 900px) 380px, 100vw" loading={lazy ? 'lazy' : 'eager'} />
+<article class="case lift">
+  <!-- Captura da pagina inteira da demo. No hover, no foco ou (celular) ao entrar na tela, ela rola de cima a baixo. -->
+  <div class="viewer">
+    <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 900px) 580px, 100vw" loading={lazy ? 'lazy' : 'eager'} />
+  </div>
   <div class="body">
-    <span class="badge">{p.label}</span>
     <H>{p.name}</H>
     <p>{p.summary}</p>
     <div class="tags"><span class="tag-pill">{p.kind}</span><span class="tag-pill">{p.specialty}</span></div>
-    <span class="more">Ver o projeto conceito <Icon name="arrow" size={18} /></span>
+    <div class="case-links">
+      <a class="more" href={DEMO_URLS[p.slug]} target="_blank" rel="noopener noreferrer">Ver projeto <span class="sr-only">de {p.name} (abre em nova aba)</span><Icon name="arrow" size={18} /></a>
+      <a class="detail" href={`/portfolio/${p.slug}`}>O que este projeto mostra</a>
+    </div>
   </div>
-</a>
+</article>

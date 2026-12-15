@@ -2,20 +2,37 @@
 import Icon from './Icon.astro';
 import reviews from '../data/reviews.json';
 import { CONTACT } from '../consts';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const items = reviews.items;
 ---
-<section class="section">
-  <div class="wrap">
+<section class={full ? 'section full' : 'section'} id="avaliacoes">
+  <div class="wrap center">
     <span class="eyebrow">Avaliações</span>
     <h2 class="h2">O que dizem no Google sobre a Splash</h2>
-    <p class="lead">Avaliações do nosso perfil no Google. Os trechos cortados aparecem com [...]. <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener noreferrer">Veja todas no Google</a></p>
-    <div class="grid c3 reviews">
-      {reviews.items.map((r) => (
-        <figure class="review">
-          <span class="stars" role="img" aria-label="5 estrelas">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span>
-          <blockquote><p>{r.text}</p></blockquote>
-          <footer>{r.author}<small>Avaliação no Google</small></footer>
-        </figure>
-      ))}
+    <p class="lead">Avaliações do nosso perfil no Google. <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener noreferrer">Veja todas no Google</a></p>
+    <!-- Carrossel: um depoimento por vez, texto completo. Sem JS mostra o primeiro; o JS (src/scripts/interacao.ts) troca, pausa e liga os controles. -->
+    <div class="carousel" data-carousel role="group" aria-roledescription="carrossel" aria-label="Avaliações no Google">
+      <div class="car-track" data-track aria-live="off">
+        {items.map((r, i) => (
+          <figure class="review slide" data-slide data-active={i === 0 ? 'true' : 'false'} role="group" aria-roledescription="slide" aria-label={`${i + 1} de ${items.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+            <figcaption class="rv-head">
+              <span class="avatar" aria-hidden="true">{r.author.trim().charAt(0).toUpperCase()}</span>
+              <b class="rv-name">{r.author}</b>
+              <span class="stars" role="img" aria-label="5 estrelas">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}</span>
+            </figcaption>
+            <blockquote><p>{r.text}</p></blockquote>
+            <p class="rv-src">Avaliação no Google</p>
+          </figure>
+        ))}
+      </div>
+      <div class="car-controls" data-controls>
+        <button class="car-btn prev" type="button" data-prev aria-label="Avaliação anterior"><Icon name="arrow" size={20} /></button>
+        <div class="car-dots">
+          {items.map((r, i) => <button class="car-dot" type="button" data-dot aria-label={`Ir para a avaliação ${i + 1} de ${items.length}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+        </div>
+        <button class="car-btn next" type="button" data-next aria-label="Próxima avaliação"><Icon name="arrow" size={20} /></button>
+      </div>
     </div>
   </div>
 </section>

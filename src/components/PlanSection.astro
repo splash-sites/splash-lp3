@@ -1,7 +1,6 @@
 ---
-// Bloco de precos: cards, nota padrao e caixa "Informacao ao consumidor" (textos unicos).
+// Bloco de precos: cards, nota padrao (a caixa "Informacao ao consumidor" fica em /informacoes-ao-consumidor).
 import PlanCard from './PlanCard.astro';
-import ConsumerNote from './ConsumerNote.astro';
 import plans from '../data/plans.json';
 interface Props { plan?: 'both' | 'landing' | 'institucional'; origin?: string }
 const { plan = 'both', origin = 'plano' } = Astro.props;
@@ -10,4 +9,3 @@ const { plan = 'both', origin = 'plano' } = Astro.props;
   ? <div class="plans"><PlanCard plan="landing" /><PlanCard plan="institucional" /></div>
   : <div class="plans one"><PlanCard plan={plan} main mode="whatsapp" origin={origin} /></div>}
 <p class="fine">{plans.fine}</p>
-<ConsumerNote plan={plan} />

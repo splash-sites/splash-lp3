@@ -6,15 +6,18 @@ import { WA_MESSAGES } from '../consts';
 interface Props { plan: 'landing' | 'institucional'; main?: boolean; mode?: 'link' | 'whatsapp'; origin?: string }
 const { plan, main = plan === 'institucional', mode = 'link', origin = 'plano' } = Astro.props;
 const p = plans[plan];
+// Numeros animados ao entrar na tela (JS). O HTML ja traz o valor final, entao sem JS nada muda.
+const preco = p.price.match(/^(\D*)([\d.]+)(.*)$/)!;
+const prazo = p.time.match(/^(\D*)(\d+)(.*)$/)!;
 const message = plan === 'landing' ? WA_MESSAGES.landing : WA_MESSAGES.institucional;
 ---
-<article class={main ? 'plan main' : 'plan'}>
+<article class={main ? 'plan main tilt' : 'plan tilt'}>
   <span class="tag">{p.tag}</span>
   <h3>{p.title}</h3>
   <p class="for">{p.for}</p>
-  <p class="from">a partir de</p><p class="price">{p.price}</p>
+  <p class="from">a partir de</p><p class="price">{preco[1]}<span data-count={preco[2].replace(/\./g, '')}>{preco[2]}</span>{preco[3]}</p>
   <p class="pay">{p.pay}</p>
-  <p class="time"><Icon name="clock" size={18} /> {p.time}</p>
+  <p class="time"><Icon name="clock" size={18} /> <span>{prazo[1]}<span data-count={prazo[2]}>{prazo[2]}</span>{prazo[3]}</span></p>
   <ul>{p.items.map((i) => <li><Icon name="check" size={18} />{i}</li>)}</ul>
   {mode === 'link'
     ? <a class={main ? 'btn btn-primary btn-block' : 'btn btn-ghost btn-block'} href={p.href}>{p.linkLabel} <Icon name="arrow" /></a>

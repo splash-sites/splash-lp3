@@ -1,13 +1,14 @@
 import type { ImageMetadata } from 'astro';
 import projects from '../data/portfolio.json';
-import ortopedia from '../assets/portfolio/dr-rafael-moreira.png';
-import integra from '../assets/portfolio/clinica-integra-saude.png';
+import ortopedia from '../assets/portfolio/dr-rafael-moreira-pagina.webp';
+import integra from '../assets/portfolio/clinica-integra-saude-pagina.webp';
 
 export type Project = (typeof projects)[number];
 export const PROJECTS: Project[] = projects;
+// Capturas da PAGINA INTEIRA das demos no ar (1280 de largura). O card rola a captura de cima a baixo.
 export const PROJECT_IMAGES: Record<string, ImageMetadata> = {
-  'dr-rafael-moreira.png': ortopedia,
-  'clinica-integra-saude.png': integra,
+  'dr-rafael-moreira-pagina.webp': ortopedia,
+  'clinica-integra-saude-pagina.webp': integra,
 };
-export const CONCEITO_TEXTO =
-  'Estes são projetos conceito: clínicas e médicos fictícios, criados pela Splash para mostrar como trabalhamos. Não são clientes reais.';
+// Unica frase de introducao do portfolio (15/12/2026). [VERA: conferir a frase neutra que substituiu o aviso de "projeto conceito"]
+export const PORTFOLIO_INTRO = 'Modelos criados pela Splash para mostrar como trabalhamos.';

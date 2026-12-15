@@ -1,10 +1,10 @@
 ---
 import WhatsAppLink from './WhatsAppLink.astro';
 import { CONTACT } from '../consts';
-interface Props { title: string; message: string; origin: string; text?: string }
-const { title, message, origin, text = 'Conte no WhatsApp o que você precisa. Quem responde é o Selso, no mesmo dia útil, sem compromisso.' } = Astro.props;
+interface Props { title: string; message: string; origin: string; text?: string; full?: boolean }
+const { full = false, title, message, origin, text = 'Conte no WhatsApp o que você precisa. Quem responde é o Selso, no mesmo dia útil, sem compromisso.' } = Astro.props;
 ---
-<section class="section" id="contato">
+<section class={full ? 'section full' : 'section'} id="contato">
   <div class="wrap">
     <div class="cta-band">
       <h2>{title}</h2>
