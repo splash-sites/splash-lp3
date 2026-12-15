@@ -29,9 +29,10 @@ const items = reviews.items;
       <div class="car-controls" data-controls>
         <button class="car-btn prev" type="button" data-prev aria-label="Avaliação anterior"><Icon name="arrow" size={20} /></button>
         <div class="car-dots">
-          {items.map((r, i) => <button class="car-dot" type="button" data-dot aria-label={`Ir para a avaliação ${i + 1} de ${items.length}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+          {items.map((_, i) => <button class="car-dot" type="button" data-dot aria-label={`Ir para a avaliação ${i + 1} de ${items.length}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
         </div>
         <button class="car-btn next" type="button" data-next aria-label="Próxima avaliação"><Icon name="arrow" size={20} /></button>
+        <button class="car-btn car-pause" type="button" data-pause aria-label="Pausar a troca automática"></button>
       </div>
     </div>
   </div>

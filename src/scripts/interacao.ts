@@ -20,6 +20,7 @@ function carousel(root: HTMLElement) {
   let hover = false;
   let focus = false;
   let onScreen = true;
+  let stopped = false; // botao de pausa (WCAG 2.2.2): vale tambem no celular, onde nao ha hover
 
   const go = (n: number) => {
     i = (n + slides.length) % slides.length;
@@ -29,7 +30,7 @@ function carousel(root: HTMLElement) {
     });
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
   };
-  const paused = () => reduce || hover || focus || !onScreen || document.hidden;
+  const paused = () => reduce || stopped || hover || focus || !onScreen || document.hidden;
   const schedule = () => {
     clearTimeout(timer);
     // Leitor de tela: avisa a troca so quando ela nao e automatica.
@@ -42,6 +43,14 @@ function carousel(root: HTMLElement) {
   root.querySelector('[data-prev]')?.addEventListener('click', () => user(i - 1));
   root.querySelector('[data-next]')?.addEventListener('click', () => user(i + 1));
   dots.forEach((d, k) => d.addEventListener('click', () => user(k)));
+  const pause = root.querySelector<HTMLButtonElement>('[data-pause]');
+  if (reduce) pause?.remove(); // sem troca automatica, nada a pausar
+  pause?.addEventListener('click', () => {
+    stopped = !stopped;
+    pause.dataset.stopped = String(stopped);
+    pause.setAttribute('aria-label', stopped ? 'Retomar a troca automática' : 'Pausar a troca automática');
+    schedule();
+  });
   root.addEventListener('mouseenter', () => { hover = true; schedule(); });
   root.addEventListener('mouseleave', () => { hover = false; schedule(); });
   root.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) { focus = true; schedule(); } });

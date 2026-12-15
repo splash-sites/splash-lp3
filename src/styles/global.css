@@ -290,6 +290,9 @@ a:hover { color: var(--mare); }
 .car-btn { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--papel); color: var(--tinta); display: grid; place-items: center; cursor: pointer; transition: background-color .2s; }
 .car-btn:hover { background: var(--bruma); color: var(--mare-forte); }
 .car-btn.prev svg { transform: scaleX(-1); }
+/* pausa: duas barras; pausado: triangulo de play (desenhado em CSS, sem icone novo) */
+.car-pause::before { content: ''; width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; box-sizing: border-box; }
+.car-pause[data-stopped='true']::before { width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor; margin-left: 3px; }
 .car-dots { display: flex; }
 .car-dot { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .car-dot::before { content: ''; width: 10px; height: 10px; border-radius: 99px; background: var(--linha-forte); transition: width .3s, background-color .3s; }
@@ -460,7 +463,8 @@ a:hover { color: var(--mare); }
    Se o conteudo nao couber (celular), a altura e a natural. FAQ, rodape e paginas internas rolam normalmente. */
 .full { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; }
 .full > .wrap { width: 100%; }
-html:has(.full) { scroll-snap-type: y proximity; }
+/* Encaixe so no desktop com mouse: no celular (toque, barra de endereco que muda a altura) ele nao entra, para nunca prender a rolagem. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) { html:has(.full) { scroll-snap-type: y proximity; } }
 .hero.full { justify-content: space-between; padding: 0; }
 .hero-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
 .hero-main .ctas { width: 100%; }

@@ -10,7 +10,7 @@ const H = heading;
 <article class="case lift">
   <!-- Captura da pagina inteira da demo. No hover, no foco ou (celular) ao entrar na tela, ela rola de cima a baixo. -->
   <div class="viewer">
-    <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 900px) 580px, 100vw" loading={lazy ? 'lazy' : 'eager'} />
+    <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[480, 720, 960]} quality={60} sizes="(min-width: 900px) 580px, 100vw" loading={lazy ? 'lazy' : 'eager'} />
   </div>
   <div class="body">
     <H>{p.name}</H>

@@ -35,7 +35,7 @@ const planoLink = p.kind === 'Landing Page' ? '/landing-pages' : '/sites-institu
     <div class="wrap two wide-left">
       <div class="shot">
         <div class="viewer">
-          <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[640, 960, 1280]} sizes="(min-width: 900px) 640px, 100vw" loading="eager" fetchpriority="high" />
+          <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[640, 960]} quality={60} sizes="(min-width: 900px) 640px, 100vw" loading="eager" fetchpriority="high" />
         </div>
       </div>
       <div>
