@@ -1,170 +1,88 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Button from '../../components/Button.astro';
-import Icon from '../../components/Icon.astro';
-import JsonLd from '../../components/JsonLd.astro';
-import { SITE, whatsappHref } from '../../consts';
-import { serviceBySlug } from '../../data/services';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { allPosts, dateBR } from '../../lib/blog';
+import { WA_MESSAGES } from '../../consts';
+import { abs, ORG_ID } from '../../lib/schema';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
-}
-
-interface Props {
-  post: CollectionEntry<'blog'>;
+  const posts = await allPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
-const { Content, headings } = await post.render();
-
-const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
-);
-const related = all.filter((p) => p.slug !== post.slug).slice(0, 3);
-
-const service = serviceBySlug[post.data.relatedService.replace('/', '')];
-
-const published = post.data.publishedAt;
-const modified = post.data.updatedAt ?? post.data.publishedAt;
-const fmt = (d: Date) =>
-  d.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-
-const toc = headings.filter((h) => h.depth === 2);
-
-const ogImage = post.data.image ? post.data.image.src : SITE.ogImage;
-
-const jsonLd = {
-  '@context': 'https://schema.org',
+const d = post.data;
+const { Content } = await render(post);
+const path = `/blog/${post.id}`;
+// Title ate 60 caracteres: usa o sufixo da marca so quando cabe.
+const baseTitle = d.seoTitle ?? d.title;
+const pageTitle = `${baseTitle} | Splash`.length <= 60 ? `${baseTitle} | Splash` : baseTitle;
+const waMsg = d.relatedService === '/sistemas-sob-medida' ? WA_MESSAGES.sistemas : WA_MESSAGES.geral;
+const og = await getImage({ src: d.image, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogUrl = abs(og.src);
+const posts = await allPosts();
+const related = posts.filter((p) => p.id !== post.id).slice(0, 2);
+const servico = d.relatedService === '/sistemas-sob-medida'
+  ? { texto: 'Quer conversar sobre um sistema para a sua clínica? Conheça como funcionam os sistemas sob medida.', botao: 'Ver sistemas sob medida' }
+  : { texto: 'Precisa de um site para a sua clínica? Conheça os planos de criação de site para clínicas e consultórios.', botao: 'Ver os planos' };
+const posting = {
   '@type': 'BlogPosting',
-  headline: post.data.title,
-  description: post.data.description,
-  datePublished: published.toISOString(),
-  dateModified: modified.toISOString(),
-  author: { '@type': 'Person', name: post.data.author },
-  publisher: { '@id': `${SITE.url}/#org` },
-  mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
-  image: `${SITE.url}${ogImage}`,
+  '@id': `${abs(path)}#post`,
+  headline: d.title,
+  description: d.description,
+  datePublished: d.publishedAt.toISOString(),
+  dateModified: (d.updatedAt ?? d.publishedAt).toISOString(),
   inLanguage: 'pt-BR',
-  keywords: post.data.targetKeyword,
+  image: ogUrl,
+  mainEntityOfPage: abs(path),
+  author: { '@type': 'Person', name: d.author },
+  publisher: { '@id': ORG_ID },
 };
 ---
 <BaseLayout
-  title={post.data.title}
-  description={post.data.description}
-  path={`/blog/${post.slug}`}
+  title={pageTitle}
+  description={d.description}
+  path={path}
+  crumbs={[{ name: 'Blog', path: '/blog' }, { name: d.title, path }]}
+  schema={[posting]}
+  ogImage={ogUrl}
   ogType="article"
-  ogImage={ogImage}
-  ogImageWidth={post.data.image?.width ?? 1200}
-  ogImageHeight={post.data.image?.height ?? 630}
-  ogImageAlt={post.data.imageAlt ?? post.data.title}
-  publishedTime={published.toISOString()}
-  modifiedTime={modified.toISOString()}
+  article={{ published: d.publishedAt, modified: d.updatedAt }}
+  waMessage={waMsg}
+  ogAlt={d.imageAlt}
 >
-  <Breadcrumbs
-    items={[{ label: 'Blog', href: '/blog' }, { label: post.data.category }]}
-  />
-
-  <div class="mx-auto max-w-wrap px-6 pb-10 pt-8 md:pl-[88px] md:pr-10">
-    <p class="ref text-mare">{post.data.category}</p>
-    <h1 class="mt-3 max-w-[24ch] text-[34px] font-extrabold leading-[1.1] md:text-[46px]">
-      {post.data.title}
-    </h1>
-    <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[13px] uppercase tracking-ref text-concreto">
-      <span>{fmt(published)}</span>
-      <span>{post.data.readingMinutes} min de leitura</span>
-      <span>
-        por <a class="text-mare" href="/sobre">{post.data.author}</a>
-      </span>
-    </p>
-    {
-      post.data.image && (
-        <Image
-          src={post.data.image}
-          alt={post.data.imageAlt ?? post.data.title}
-          width={1200}
-          loading="eager"
-          class="mt-8 h-auto w-full border border-linha"
-        />
-      )
-    }
-  </div>
-
-  <div
-    class="mx-auto grid max-w-wrap gap-16 px-6 pb-16 md:grid-cols-[220px_1fr] md:pl-[88px] md:pr-10"
-  >
-    {
-      toc.length > 1 && (
-        <aside class="hidden md:block">
-          <nav aria-label="Sumário" class="sticky top-24">
-            <p class="ref border-b border-linha-forte pb-2 text-tinta">Sumário</p>
-            <ul>
-              {toc.map((h) => (
-                <li>
-                  <a
-                    href={`#${h.slug}`}
-                    class="block border-b border-linha py-2 text-[14px] text-concreto hover:text-mare"
-                  >
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
-      )
-    }
-
-    <div>
-      <article class="prose">
+  <section class="hero hero-service pb24">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Blog', path: '/blog' }, { name: d.title }]} />
+      <p class="eyebrow">{d.category}</p>
+      <h1>{d.title}</h1>
+      <p class="post-meta">Por {d.author}<span aria-hidden="true">·</span><time datetime={d.publishedAt.toISOString().slice(0, 10)}>{dateBR(d.publishedAt)}</time><span aria-hidden="true">·</span><span>{d.readingMinutes} min de leitura</span></p>
+    </div>
+  </section>
+  <section class="section pt24">
+    <div class="wrap">
+      <article class="article">
+        <Image class="cover" src={d.image} alt={d.imageAlt} widths={[640, 760, 1120]} sizes="(min-width: 900px) 760px, 100vw" loading="eager" fetchpriority="high" />
         <Content />
       </article>
-
-      <!-- CTA discreto para o serviço relacionado -->
-      <aside
-        class="mt-12 flex flex-col gap-4 border border-linha bg-papel p-6 sm:flex-row sm:items-center"
-      >
-        <span class="text-mare"><Icon name="arrow-right" size={26} /></span>
-        <div class="flex-1">
-          <p class="text-[15px] font-semibold">{service.h1}</p>
-          <p class="mt-1 text-[14px] text-concreto">{service.metaDescription}</p>
-        </div>
-        <a
-          href={service.slug === '' ? '/' : `/${service.slug}`}
-          class="inline-flex shrink-0 items-center gap-1.5 font-semibold"
-        >
-          Ver o serviço <Icon name="arrow-right" size={18} />
-        </a>
+      <aside class="service-box" aria-labelledby="caixa-servico">
+        <h2 id="caixa-servico">Da leitura para o seu consultório</h2>
+        <p>{servico.texto}</p>
+        <a class="btn btn-primary" href={d.relatedService}>{servico.botao}</a>
       </aside>
     </div>
-  </div>
-
-  <!-- RELACIONADOS -->
-  <div class="border-t border-linha-forte bg-areia">
-    <div class="mx-auto max-w-wrap px-6 py-14 md:pl-[88px] md:pr-10">
-      <p class="ref text-mare">Continue lendo</p>
-      <div class="mt-6 grid gap-px border border-linha bg-linha md:grid-cols-3">
-        {
-          related.map((p) => (
-            <a href={`/blog/${p.slug}`} class="bg-papel p-7 hover:bg-bruma">
-              <p class="ref">{p.data.category}</p>
-              <h2 class="mt-2.5 text-[18px] font-bold text-tinta">{p.data.title}</h2>
-            </a>
-          ))
-        }
+  </section>
+  {related.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <span class="eyebrow">Continue lendo</span>
+        <h2 class="h2">Outros artigos</h2>
+        <div class="post-grid">{related.map((p) => <PostCard post={p} />)}</div>
       </div>
-      <div class="mt-10">
-        <Button href={whatsappHref} icon="whatsapp" external>Falar com a Splash no WhatsApp</Button>
-      </div>
-    </div>
-  </div>
-
-  <JsonLd data={jsonLd} />
+    </section>
+  )}
+  <CtaBand title="Vamos olhar o site do seu consultório?" message={waMsg} origin="artigo-cta" />
 </BaseLayout>

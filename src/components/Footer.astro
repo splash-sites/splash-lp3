@@ -1,74 +1,44 @@
 ---
-import { CONTACT, FOOTER_LINKS, SITE } from '../consts';
+import { CONTACT, waLink, WA_MESSAGES } from '../consts';
+interface Props { waMessage?: string }
+const { waMessage = WA_MESSAGES.geral } = Astro.props;
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-linha-forte bg-areia">
-  <div class="mx-auto max-w-wrap px-6 py-16 md:px-10">
-    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
       <div>
-        <span class="font-display text-[22px] font-extrabold tracking-[-0.03em] text-tinta"
-          >Splash Sistemas</span
-        >
-        <p class="mt-3 max-w-[32ch] text-[14.5px] text-concreto">
-          Criação de sites e sistemas sob medida. Atendimento direto com quem programa,
-          presencial combinado ou remoto.
-        </p>
+        <a class="brand" href="/"><img src="/logo.svg" alt="" width="19" height="30" /><b>Splash</b> <span>Sistemas</span></a>
+        <p class="about">Empresa de TI que faz sites e software para clínicas e consultórios médicos.</p>
       </div>
-
-      <nav aria-label="Serviços">
-        <p class="ref">Serviços</p>
-        <ul class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
-          {
-            FOOTER_LINKS.servicos.map((l) => (
-              <li>
-                <a class="text-tinta hover:text-mare" href={l.href}>
-                  {l.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <nav aria-label="Conteúdo">
-        <p class="ref">Conteúdo</p>
-        <ul class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
-          {
-            FOOTER_LINKS.conteudo.map((l) => (
-              <li>
-                <a class="text-tinta hover:text-mare" href={l.href}>
-                  {l.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
       <div>
-        <p class="ref">Contato</p>
-        <ul class="mt-4 flex flex-col gap-2.5 text-[14.5px]">
-          <li>
-            <a class="text-tinta hover:text-mare" href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer"
-              >WhatsApp {CONTACT.whatsappDisplay}</a
-            >
-          </li>
-          <li>
-            <a class="text-tinta hover:text-mare" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          </li>
-          <li>
-            <a class="text-tinta hover:text-mare" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer"
-              >Instagram {CONTACT.instagramHandle}</a
-            >
-          </li>
-          <li class="ref">{CONTACT.addressLocality} · {CONTACT.addressRegion}</li>
-        </ul>
+        <p class="foot-h">Serviços</p>
+        <a href="/criacao-de-sites">Criação de sites</a><br />
+        <a href="/landing-pages">Landing page</a><br />
+        <a href="/sites-institucionais">Site institucional</a><br />
+        <a href="/criacao-de-sites-torres-rs">Sites em Torres e litoral norte</a><br />
+        <a href="/sistemas-sob-medida">Sistemas sob medida</a>
+      </div>
+      <div>
+        <p class="foot-h">Splash</p>
+        <a href="/portfolio">Portfólio</a><br />
+        <a href="/blog">Blog</a><br />
+        <a href="/sobre">Sobre</a><br />
+        <a href="/contato">Contato</a><br />
+        <a href="/privacidade">Privacidade</a>
+      </div>
+      <div>
+        <p class="foot-h">Contato</p>
+        <p>Torres, RS · atendemos todo o Brasil</p>
+        <a href={waLink(waMessage)} data-wa-click="footer" target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.whatsappDisplay}</a><br />
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
+        <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">{CONTACT.instagramHandle}</a>
+        <p class="hours">{CONTACT.hoursShort}</p>
       </div>
     </div>
-
-    <div class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-linha pt-5 text-[13px] text-concreto">
-      <span>© {year} {SITE.name}</span>
-      <a class="hover:text-mare" href="/privacidade">Privacidade</a>
+    <div class="legal">
+      <span>© {year} Splash Sistemas. Todos os direitos reservados.</span>
+      <span>Este site não usa cookies. Medimos o número de visitas de forma agregada. <a href="/privacidade">Política de privacidade</a></span>
     </div>
   </div>
 </footer>

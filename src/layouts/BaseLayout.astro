@@ -1,173 +1,82 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import fontLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import '../styles/tokens.css';
 import '../styles/global.css';
-import { SITE, CONTACT } from '../consts';
+import Sprite from '../components/Sprite.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CookieConsent from '../components/CookieConsent.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, WA_MESSAGES } from '../consts';
+import { abs, baseGraph, breadcrumbs } from '../lib/schema';
 
 interface Props {
   title: string;
   description: string;
-  /** pathname absoluto da rota, ex.: '/criacao-de-sites' */
   path: string;
-  ogType?: 'website' | 'article';
+  /** Trilha para BreadcrumbList (todas menos a Home). Ultimo item = pagina atual. */
+  crumbs?: { name: string; path: string }[];
+  schema?: Record<string, unknown>[];
   ogImage?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
-  ogImageAlt?: string;
-  publishedTime?: string;
-  modifiedTime?: string;
+  ogType?: 'website' | 'article';
   noindex?: boolean;
+  waMessage?: string;
+  article?: { published: Date; modified?: Date };
+  /** Campos extras do Organization (ex.: founder no Sobre). */
+  orgExtra?: Record<string, unknown>;
+  /** Texto alternativo da og:image (artigos usam o imageAlt da capa). */
+  ogAlt?: string;
 }
-
-const {
-  title,
-  description,
-  path,
-  ogType = 'website',
-  ogImage = SITE.ogImage,
-  ogImageWidth = 1200,
-  ogImageHeight = 630,
-  ogImageAlt = title,
-  publishedTime,
-  modifiedTime,
-  noindex = false,
-} = Astro.props;
-
-const canonical = `${SITE.url}${path === '/' ? '' : path}`;
-const ogImageAbs = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
-
-// Organização + LocalBusiness (ProfessionalService) + WebSite — presente em toda página.
-const baseGraph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE.url}/#org`,
-      name: SITE.name,
-      url: SITE.url,
-      email: CONTACT.email,
-      telephone: CONTACT.whatsappE164,
-      logo: `${SITE.url}/favicon.svg`,
-      image: ogImageAbs,
-      sameAs: [CONTACT.instagramUrl],
-      founder: [
-        { '@type': 'Person', name: 'Bernardo Dornelles' },
-        { '@type': 'Person', name: 'Selso Pacheco' },
-      ],
-    },
-    {
-      '@type': ['ProfessionalService', 'LocalBusiness'],
-      '@id': `${SITE.url}/#localbusiness`,
-      name: SITE.name,
-      url: SITE.url,
-      image: ogImageAbs,
-      email: CONTACT.email,
-      telephone: CONTACT.whatsappE164,
-      priceRange: '$$',
-      parentOrganization: { '@id': `${SITE.url}/#org` },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: CONTACT.addressLocality,
-        addressRegion: CONTACT.addressRegion,
-        addressCountry: CONTACT.addressCountry,
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: CONTACT.geo.latitude,
-        longitude: CONTACT.geo.longitude,
-      },
-      areaServed: CONTACT.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
-      sameAs: [CONTACT.instagramUrl],
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '09:00',
-          closes: '18:00',
-        },
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}/#website`,
-      url: SITE.url,
-      name: SITE.name,
-      inLanguage: 'pt-BR',
-      publisher: { '@id': `${SITE.url}/#org` },
-    },
-  ],
-};
+const { title, description, path, crumbs, schema = [], ogImage = SITE.ogImage, ogType = 'website', noindex = false, waMessage = WA_MESSAGES.geral, article, orgExtra, ogAlt } = Astro.props;
+// Cabecalho, menu e rodape: so as paginas de sistemas trocam a mensagem (decisao pos-QA M5).
+const navMessage = waMessage === WA_MESSAGES.sistemas ? waMessage : WA_MESSAGES.geral;
+const canonical = abs(path === '/' ? '/' : path);
+const ogUrl = ogImage.startsWith('http') ? ogImage : abs(ogImage);
+const graph = [...baseGraph(orgExtra), ...schema, ...(crumbs ? [breadcrumbs([{ name: 'Início', path: '/' }, ...crumbs])] : [])];
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={SITE.themeColor} />
-    <meta name="generator" content={Astro.generator} />
-
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-
-    <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content={SITE.locale} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageAbs} />
-    <meta property="og:image:width" content={String(ogImageWidth)} />
-    <meta property="og:image:height" content={String(ogImageHeight)} />
-    <meta property="og:image:alt" content={ogImageAlt} />
-    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
-    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageAbs} />
-    <meta name="twitter:image:alt" content={ogImageAlt} />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/bricolage-grotesque-latin.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/archivo-latin.woff2"
-      crossorigin
-    />
-
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(baseGraph)} />
-
-    <slot name="head" />
-  </head>
-  <body>
-    <a
-      href="#conteudo"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-mare focus:bg-papel focus:px-4 focus:py-2 focus:text-mare"
-      >Pular para o conteúdo</a
-    >
-    <Header />
-    <main id="conteudo">
-      <slot />
-    </main>
-    <Footer />
-    <CookieConsent />
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content={SITE.themeColor} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content={SITE.locale} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogAlt ?? SITE.ogImageAlt} />
+  {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+  {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogUrl} />
+  {beaconToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beaconToken })}></script>}
+  <JsonLd graph={graph} />
+</head>
+<body>
+  <Sprite />
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Header waMessage={navMessage} />
+  <main id="conteudo"><slot /></main>
+  <Footer waMessage={navMessage} />
+  <WhatsAppFloat message={waMessage} />
+</body>
 </html>

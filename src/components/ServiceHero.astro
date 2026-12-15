@@ -1,0 +1,13 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { crumbs: { name: string; path?: string }[]; title: string; sub?: string; tight?: 'pb24' | 'pb16' }
+const { crumbs, title, sub, tight } = Astro.props;
+---
+<section class={tight ? `hero hero-service ${tight}` : 'hero hero-service'}>
+  <div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <h1>{title}</h1>
+    {sub && <p class="sub">{sub}</p>}
+    <div class="ctas"><slot /></div>
+  </div>
+</section>

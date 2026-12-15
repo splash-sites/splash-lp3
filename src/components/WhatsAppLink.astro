@@ -1,0 +1,10 @@
+---
+// Link do WhatsApp com mensagem pronta e data-wa-click (origem do clique; o Cloudflare Web Analytics
+// sozinho nao conta cliques, o atributo fica pronto para quando houver ferramenta).
+import Icon from './Icon.astro';
+import { waLink } from '../consts';
+interface Props { message: string; origin: string; label?: string; variant?: 'primary' | 'ghost' | 'dark' | 'light'; large?: boolean; block?: boolean; icon?: boolean }
+const { message, origin, label = 'Falar no WhatsApp', variant = 'primary', large = false, block = false, icon = true } = Astro.props;
+const cls = ['btn', `btn-${variant}`, large && 'btn-lg', block && 'btn-block'].filter(Boolean).join(' ');
+---
+<a class={cls} href={waLink(message)} data-wa-click={origin} target="_blank" rel="noopener noreferrer">{icon && <Icon name="wa" />}{label}</a>

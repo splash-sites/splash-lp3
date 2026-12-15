@@ -1,0 +1,38 @@
+{
+  "home": [
+    { "q": "Preciso escrever os textos do site?", "a": "Não. Você responde um questionário, que pode ser por texto ou áudio, e nós escrevemos os textos a partir das suas respostas. Você aprova tudo junto com as telas, antes de o site ir ao ar." },
+    { "q": "Quanto custa?", "a": "A Landing Page parte de R$ 1.490 e o Institucional de R$ 3.990, em até 12x ou com desconto no Pix. O valor final sai do escopo e vai por escrito na proposta, antes de você pagar. Existe também uma manutenção mensal com hospedagem, alterações e suporte, com contrato de 12 meses; o valor e as regras de cancelamento vão na proposta." },
+    { "q": "Quanto tempo leva?", "a": "Cerca de 7 dias úteis para a Landing Page e 14 para o Institucional, contados a partir do dia em que recebemos o questionário e as imagens. Se precisarmos esperar você, por exemplo para aprovar as telas, o prazo pausa e a nova data é combinada com você." },
+    { "ref": "cfm" },
+    { "q": "Vocês garantem que vou aparecer no Google?", "a": "Não, e desconfie de quem garante. O que fazemos é cuidar do que depende do site: estrutura certa desde o código, páginas rápidas e textos claros sobre o que você faz." },
+    { "q": "O site é meu mesmo?", "a": "O domínio fica registrado no seu nome e os arquivos do site são seus. A manutenção mensal tem contrato de 12 meses, com as regras de cancelamento por escrito na proposta. Se você cancelar, mantém o domínio e recebe os arquivos do site." }
+  ],
+  "criacao": [
+    { "q": "Quanto custa um site para clínica?", "a": "A Landing Page parte de R$ 1.490 e o Institucional de R$ 3.990, em até 12x ou com desconto no Pix. O valor final sai do escopo e vai por escrito na proposta. Há também a manutenção mensal (hospedagem, alterações e suporte), com contrato de 12 meses e valor na proposta." },
+    { "q": "Como é o pagamento?", "a": "Pagamento integral antes de começar, depois que você aprova a proposta, pelo Mercado Pago: cartão de crédito (em até 12x), cartão de débito, Pix (com desconto) ou boleto. Você tem 7 dias para desistir depois de contratar, com devolução integral do valor pago." },
+    { "q": "Já tenho domínio e site. O que acontece com eles?", "a": "Mantemos o seu domínio e redirecionamos as páginas do site antigo para o novo, para não perder o que já aparece no Google. O preço é o mesmo: o 1º ano de domínio incluso vale só para domínio novo." },
+    { "q": "Preciso ter fotos profissionais?", "a": "Usamos as suas fotos (médico, equipe, consultório) ou imagens de banco com licença. Não usamos fotos de pacientes, nem imagens que pareçam ser de pacientes reais, sem autorização por escrito." },
+    { "q": "E depois que o site está no ar?", "a": "A manutenção mensal cobre hospedagem, alterações do conteúdo que já existe (dentro da cota do plano), suporte pelo WhatsApp e monitoramento. O contrato é de 12 meses, e as regras de cancelamento e de domínio ficam por escrito na proposta." },
+    { "ref": "cfm" },
+    { "q": "Vocês garantem que vou aparecer no Google?", "a": "Não. Ninguém pode prometer posição. Cuidamos do que depende do site: estrutura desde o código, velocidade e textos claros." }
+  ],
+  "landing": [
+    { "q": "Landing page ou site institucional?", "a": "A landing page é uma página focada em um objetivo. O institucional tem de 5 a 7 páginas e apresenta a clínica por inteiro. Se você precisa dos dois, indicamos o Institucional e deixamos a landing page de campanha como próximo passo." },
+    { "q": "Posso começar pela landing page e ampliar depois?", "a": "Pode. O que for acrescentado depois é orçado à parte, por escrito, antes de começar." },
+    { "q": "A landing page aparece no Google?", "a": "Ela é construída com estrutura para busca, mas posição ninguém promete. Uma página só compete por um assunto, e para mais assuntos o Institucional costuma servir melhor." },
+    { "q": "Quanto tempo leva?", "a": "Cerca de 7 dias úteis, contados a partir do dia em que recebemos o questionário e as imagens." },
+    { "ref": "cfm" }
+  ],
+  "institucional": [
+    { "q": "Quantas páginas posso ter?", "a": "De 5 a 7 no plano. Páginas além disso são orçadas à parte, por escrito, antes de começar." },
+    { "q": "Posso ter um blog ou agendamento online?", "a": "São funções extras, orçadas à parte. Dá para começar sem elas e acrescentar depois." },
+    { "q": "Quanto tempo leva?", "a": "Cerca de 14 dias úteis, contados a partir do dia em que recebemos o questionário e as imagens." },
+    { "q": "Preciso decidir as páginas antes?", "a": "Não. Na conversa, indicamos as páginas que fazem sentido para o seu caso." },
+    { "ref": "cfm" }
+  ],
+  "sistemas": [
+    { "q": "Quanto custa um sistema?", "a": "Depende do processo. Depois da conversa, você recebe escopo, preço e prazo por escrito, antes de começar." },
+    { "q": "Vocês têm um sistema pronto para clínicas?", "a": "Não vendemos um sistema pronto. Cada projeto é construído a partir do seu processo." },
+    { "q": "Posso começar pequeno?", "a": "Pode, e é assim que costuma ser: um primeiro módulo em uso antes de pensar no segundo." }
+  ]
+}

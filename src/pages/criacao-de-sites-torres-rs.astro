@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import PlanSection from '../components/PlanSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import CfmNotice from '../components/CfmNotice.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { WA_MESSAGES } from '../consts';
+import { faqFor } from '../lib/faq';
+import { faqPage, webPage, service } from '../lib/schema';
+
+const path = '/criacao-de-sites-torres-rs';
+const title = 'Criação de sites em Torres e litoral norte do RS | Splash';
+const description = 'Site para clínica e consultório em Torres e no litoral norte do RS, a partir de R$ 1.490, com textos escritos por nós e revisão pelas regras do CFM.';
+const faq = faqFor('criacao');
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Torres e litoral norte', path }]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Criação de sites em Torres e no litoral norte do RS', description, path, minPrice: 1490 }), faqPage(faq)]}
+  waMessage={WA_MESSAGES.local}
+>
+  <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Torres e litoral norte' }]} title="Criação de sites em Torres e no litoral norte do RS" sub="A Splash é de Torres. Fazemos sites para clínicas e consultórios de Torres e de todo o litoral norte, e, quando for necessário, conversamos pessoalmente.">
+    <WhatsAppLink message={WA_MESSAGES.local} origin="local-hero" />
+    <a class="btn btn-ghost" href="#planos">Ver os planos <Icon name="arrow" /></a>
+  </ServiceHero>
+
+  <section class="section alt pt7">
+    <div class="wrap two wide-left">
+      <div>
+        <span class="eyebrow">Onde atendemos</span>
+        <h2 class="h2">De Torres a Capão da Canoa</h2>
+      </div>
+      <div><p class="lead first">Fazemos sites para clínicas e consultórios de Torres, Arroio do Sal, Capão da Canoa, Três Cachoeiras, Terra de Areia e de todo o litoral norte do Rio Grande do Sul. O atendimento é pelo WhatsApp; videochamada ou encontro presencial, na região, só quando for necessário. O site é seu, sob medida, com preço e escopo por escrito.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="planos">
+    <div class="wrap">
+      <span class="eyebrow">Os dois planos</span>
+      <h2 class="h2">Preço de partida e o que vem em cada um</h2>
+      <p class="lead">O valor final sai do escopo e vai por escrito na proposta. Você aprova a proposta e paga antes de começarmos a produção.</p>
+      <PlanSection />
+    </div>
+  </section>
+
+  <ProcessSection />
+
+  <section class="section alt"><div class="wrap"><CfmNotice /></div></section>
+
+  <Faq items={faq} title="Perguntas sobre a criação do site" alt={false} />
+
+  <CtaBand title="Fale com a Splash." message={WA_MESSAGES.local} origin="local-cta" />
+</BaseLayout>

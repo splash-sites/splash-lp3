@@ -1,0 +1,12 @@
+{
+  "title": "Informação ao consumidor",
+  "items": [
+    { "label": "Parcelamento no cartão.", "text": "Em até 12x ou com desconto no Pix. O total fica claro na proposta, antes do pagamento." },
+    { "label": "Forma de pagamento.", "text": "O pagamento é feito pelo Mercado Pago: cartão de crédito, cartão de débito, Pix ou boleto." },
+    { "label": "Desistência.", "text": "Você pode desistir da contratação em até 7 dias depois de contratar, avisando pelo WhatsApp ou por e-mail, e devolvemos o valor pago integralmente, pelo mesmo meio de pagamento." },
+    { "label": "Manutenção mensal.", "text": "Contrato de 12 meses, contados a partir do dia em que o site vai ao ar. Cancelando antes disso, a multa é de 30% das mensalidades restantes. Depois dos 12 meses, a manutenção segue mês a mês e dá para cancelar avisando com 30 dias de antecedência." },
+    { "label": "Alterações.", "text": "A manutenção inclui alterações do conteúdo que já existe, dentro da cota do plano:", "quota": { "both": "a cota é de 2 alterações por mês na Landing Page e 4 no Institucional.", "landing": "a cota do plano é de 2 alterações por mês.", "institucional": "a cota do plano é de 4 alterações por mês." } },
+    { "label": "Domínio.", "text": "Fica no seu nome. O 1º ano é incluso quando o domínio é novo; a renovação a partir do 2º ano é por sua conta, direto no Registro.br." },
+    { "label": "Se cancelar a manutenção.", "text": "Você mantém o domínio e recebe os arquivos do site e o repositório. O site sai da nossa hospedagem 30 dias depois do cancelamento; nesse prazo você leva o site para outro lugar." }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+import Steps from './Steps.astro';
+interface Props { prazo?: string }
+const { prazo } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Processo e prazo</span>
+    <h2 class="h2">Do primeiro contato ao site no ar</h2>
+    <p class="lead">O prazo conta a partir do dia em que recebemos o questionário e as imagens, em dias úteis. Se ficarmos esperando você, por exemplo para aprovar as telas, ele pausa e a nova data é combinada com você.{prazo ? ` ${prazo}` : ''}</p>
+    <Steps />
+  </div>
+</section>

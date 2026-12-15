@@ -1,9 +1,7 @@
 ---
-// Emite um bloco JSON-LD. Aceita um objeto ou um array de objetos schema.org.
-interface Props {
-  data: Record<string, unknown> | Record<string, unknown>[];
-}
-const { data } = Astro.props;
-const json = JSON.stringify(data);
+// Serializa o @graph da pagina. Escapa '<' para um texto com "</script>" nunca fechar o bloco.
+interface Props { graph: Record<string, unknown>[] }
+const { graph } = Astro.props;
+const text = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
-<script type="application/ld+json" is:inline set:html={json} />
+<script type="application/ld+json" set:html={text} />

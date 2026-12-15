@@ -1,0 +1,6 @@
+---
+import commitments from '../data/commitments.json';
+---
+<ul class="commit">
+  {commitments.map((c, i) => <li><span class="n">{i + 1}</span><h3>{c.title}</h3><p>{c.text}</p></li>)}
+</ul>

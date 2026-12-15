@@ -1,0 +1,8 @@
+{
+  "note": "Avaliações transcritas do perfil da Splash no Google. Só nota 5,0 e link, sem total (SELSO-5). Sem AggregateRating nem Review no JSON-LD.",
+  "items": [
+    { "author": "Karoline", "text": "Excelente experiência! Empresa séria, profissional e comprometida com a qualidade. Desde o primeiro contato, demonstraram atenção aos detalhes, transparência e muita competência na execução do projeto. [...]" },
+    { "author": "David Maciel", "text": "Excelente experiência! O atendimento foi muito bom, muito atenciosos e o site ficou como eu precisava. Recomendo muito!" },
+    { "author": "Giulia da Luz", "text": "Atenderam a minha necessidade e superaram as expectativas. Muito satisfeita!" }
+  ]
+}

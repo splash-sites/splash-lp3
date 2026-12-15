@@ -1,0 +1,28 @@
+/* Tokens do site da Splash (paleta da marca, ver clientes/splash-site/05-design.md, secao 3). */
+:root {
+  /* cor */
+  --tinta: #0e1420;
+  --mare: #1a6fe1;
+  --mare-forte: #1257b8;
+  --respingo: #8ec1ff;
+  --concreto: #5a6070;
+  --bruma: #eaf2ff;
+  --areia: #ffffff;
+  --papel: #f2f4f8;
+  --linha: rgba(14, 20, 32, 0.09);
+  --linha-forte: rgba(14, 20, 32, 0.18);
+  --foco: #1a6fe1;
+  --ok: #17803d;
+  --estrela: #f5a524;
+  /* tipo */
+  --fonte: 'Plus Jakarta Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* espaçamento (base 4) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  /* forma */
+  --raio-card: 22px;
+  --raio-btn: 14px;
+  --sombra-card: 0 24px 48px -28px rgba(14, 20, 32, 0.35);
+  --largura: 1200px;
+  --gutter: 24px;
+  color-scheme: light;
+}

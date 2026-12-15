@@ -1,4 +1,5 @@
 ---
+seoTitle: 'Site institucional ou landing page: qual escolher'
 title: 'Site institucional ou landing page: qual a sua empresa precisa'
 description: 'A diferença prática entre os dois, quando cada um rende mais e por que ter os dois costuma ser a resposta certa.'
 targetKeyword: 'site institucional ou landing page'
@@ -67,5 +68,5 @@ conversão; a de [sites institucionais](/sites-institucionais) mostra a estrutur
 de um site que precisa durar.
 
 Na dúvida sobre por onde começar, manda o cenário no
-[WhatsApp](https://wa.me/5551982135882) que a gente aponta o caminho, mesmo que
+<a href="https://wa.me/5551982135882?text=Oi!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20consult%C3%B3rio." data-wa-click="blog-artigo" target="_blank" rel="noopener noreferrer">WhatsApp</a> que a gente aponta o caminho, mesmo que
 o caminho seja "ainda não é hora de nenhum dos dois".

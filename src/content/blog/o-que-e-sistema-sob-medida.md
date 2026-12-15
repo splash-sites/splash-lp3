@@ -3,7 +3,7 @@ title: 'O que é um sistema sob medida e quando ele vale a pena'
 description: 'A diferença entre software pronto e sob medida, o custo real de cada um e os sinais de que sua empresa passou do ponto da planilha.'
 targetKeyword: 'sistema sob medida'
 publishedAt: 2026-08-04
-author: 'Bernardo Dornelles'
+author: 'Selso Pacheco'
 category: 'Sistemas'
 readingMinutes: 7
 relatedService: '/sistemas-sob-medida'
@@ -78,5 +78,5 @@ começa a ter retorno enquanto o resto é construído.
 É assim que a gente trabalha. A página de
 [sistemas sob medida](/sistemas-sob-medida) detalha o processo por módulo, o que
 está incluso e como é a cobrança. Se quiser, descreva o processo que mais te
-consome hoje no [WhatsApp](https://wa.me/5551982135882) e a gente diz se é caso
+consome hoje no <a href="https://wa.me/5551982135882?text=Oi!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20sistema%20para%20o%20meu%20consult%C3%B3rio." data-wa-click="blog-artigo" target="_blank" rel="noopener noreferrer">WhatsApp</a> e a gente diz se é caso
 de sob medida ou se um produto pronto resolve.

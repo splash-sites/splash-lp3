@@ -77,5 +77,5 @@ página de [criação de sites](/criacao-de-sites) mostra o processo e o que est
 incluso.
 
 Se você tem um site em template hoje e está batendo no teto dele, mande o
-endereço no [WhatsApp](https://wa.me/5551982135882): dá para migrar preservando
+endereço no <a href="https://wa.me/5551982135882?text=Oi!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20consult%C3%B3rio." data-wa-click="blog-artigo" target="_blank" rel="noopener noreferrer">WhatsApp</a>: dá para migrar preservando
 o que já tem posição no Google.

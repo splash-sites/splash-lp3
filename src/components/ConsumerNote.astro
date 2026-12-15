@@ -1,0 +1,13 @@
+---
+import note from '../data/consumer-note.json';
+interface Props { plan?: 'both' | 'landing' | 'institucional' }
+const { plan = 'both' } = Astro.props;
+---
+<div class="note-box">
+  <h3>{note.title}</h3>
+  <ul>
+    {note.items.map((it) => (
+      <li><b>{it.label}</b> {it.text}{'quota' in it && it.quota ? ` ${it.quota[plan]}` : ''}</li>
+    ))}
+  </ul>
+</div>

@@ -3,7 +3,7 @@ title: 'Por que meu site não aparece no Google (e como mudar isso)'
 description: 'As causas mais comuns de um site invisível na busca, da mais simples à mais estrutural, e o que fazer em cada caso.'
 targetKeyword: 'meu site não aparece no google'
 publishedAt: 2026-07-28
-author: 'Bernardo Dornelles'
+author: 'Selso Pacheco'
 category: 'SEO'
 readingMinutes: 7
 relatedService: '/criacao-de-sites'
@@ -80,5 +80,5 @@ Não é plugin no fim, é a base. A página de
 [criação de sites](/criacao-de-sites) mostra o que isso inclui.
 
 Se o seu site já existe e não aparece, mande o endereço no
-[WhatsApp](https://wa.me/5551982135882): dá para dizer rápido se é ajuste simples
+<a href="https://wa.me/5551982135882?text=Oi!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20consult%C3%B3rio." data-wa-click="blog-artigo" target="_blank" rel="noopener noreferrer">WhatsApp</a>: dá para dizer rápido se é ajuste simples
 ou limitação de estrutura.

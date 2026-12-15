@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import cfm from '../data/cfm.json';
+---
+<div class="cfm">
+  <div class="ico"><Icon name="shield" size={26} /></div>
+  <h2>{cfm.title}</h2>
+  <p>{cfm.text}</p>
+</div>

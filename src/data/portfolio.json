@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "dr-rafael-moreira",
+    "name": "Dr. Rafael Moreira",
+    "kind": "Landing Page",
+    "specialty": "Ortopedia e Traumatologia",
+    "label": "Projeto conceito (médico fictício)",
+    "summary": "Uma landing page de uma página só, pensada para o celular, para um ortopedista fictício apresentar a consulta sobre dor no joelho. Mostra como uma página focada em um assunto pode levar ao WhatsApp.",
+    "shows": [
+      "1 página, de cima para baixo: para quem é, a avaliação, o médico, dúvidas e onde fica.",
+      "Texto escrito sem promessa de resultado e sem comparações, como pede a revisão de publicidade médica.",
+      "Botão de WhatsApp no topo e um botão fixo na tela, sempre à mão."
+    ],
+    "image": "dr-rafael-moreira.png",
+    "imageAlt": "Captura da landing page do projeto conceito Dr. Rafael Moreira, ortopedista fictício de Porto Alegre, com visual claro em tons de menta, azul e lilás e uma ilustração colorida de joelho.",
+    "waMessage": "Oi, Selso! Vi a demo de ortopedia (projeto conceito) no site da Splash e quero um site assim."
+  },
+  {
+    "slug": "clinica-integra-saude",
+    "name": "Clínica Integra Saúde",
+    "kind": "Institucional",
+    "specialty": "Multiespecialidade",
+    "label": "Projeto conceito (clínica fictícia)",
+    "summary": "Um site institucional para uma clínica fictícia com clínica médica, cardiologia e endocrinologia. Mostra como organizar várias especialidades, o corpo clínico e as formas de atendimento no mesmo site.",
+    "shows": [
+      "6 páginas: início, especialidades, corpo clínico, check-up e prevenção, particular e reembolso, contato.",
+      "Diretora técnica e registro da clínica à vista.",
+      "Uma página para cada assunto, para o paciente achar o que procura."
+    ],
+    "image": "clinica-integra-saude.png",
+    "imageAlt": "Captura da página inicial do projeto conceito Integra Saúde, clínica médica fictícia de Porto Alegre, com fundo azul-escuro e ilustração de três círculos coloridos, um para cada especialidade.",
+    "waMessage": "Oi, Selso! Vi a demo da clínica multiespecialidade (projeto conceito) no site da Splash e quero um site assim."
+  }
+]

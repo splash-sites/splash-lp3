@@ -1,0 +1,44 @@
+{
+  "landing": {
+    "id": "landing",
+    "tag": "Landing Page",
+    "title": "Uma página, feita para marcar consulta",
+    "for": "Para divulgar um procedimento ou campanha, ou começar com um site simples.",
+    "price": "R$ 1.490",
+    "minPrice": 1490,
+    "pay": "em até 12x ou com desconto no Pix",
+    "time": "Cerca de 7 dias úteis depois do questionário e das imagens",
+    "quota": 2,
+    "href": "/landing-pages",
+    "linkLabel": "Ver a Landing Page",
+    "ctaLabel": "Quero a Landing Page",
+    "items": [
+      "1 página pensada primeiro para o celular",
+      "Textos escritos por nós, revisados pelas regras do CFM",
+      "Botão de WhatsApp com mensagem pronta",
+      "Manutenção mensal com hospedagem, alterações (2 por mês) e suporte (valor na proposta)"
+    ]
+  },
+  "institucional": {
+    "id": "institucional",
+    "tag": "Institucional",
+    "title": "Site completo, de 5 a 7 páginas",
+    "for": "Para a clínica ou o consultório que quer apresentar o médico, os procedimentos e a consulta com calma.",
+    "price": "R$ 3.990",
+    "minPrice": 3990,
+    "pay": "em até 12x ou com desconto no Pix",
+    "time": "Cerca de 14 dias úteis depois do questionário e das imagens",
+    "quota": 4,
+    "href": "/sites-institucionais",
+    "linkLabel": "Ver o Institucional",
+    "ctaLabel": "Quero o Institucional",
+    "items": [
+      "De 5 a 7 páginas: médico, procedimentos, consulta, localização e mais",
+      "Textos escritos por nós, revisados pelas regras do CFM",
+      "Estrutura para o Google desde o código",
+      "Manutenção mensal com hospedagem, alterações (4 por mês) e suporte (valor na proposta)"
+    ]
+  },
+  "fine": "O valor final sai do escopo e vai por escrito na proposta, antes de você pagar. Domínio no seu nome, com o 1º ano incluso quando for um domínio novo; a renovação a partir do 2º ano é paga por você, direto no Registro.br. A manutenção mensal tem contrato de 12 meses, com regras de cancelamento por escrito na proposta. Páginas novas e funções novas (agendamento online, blog, área restrita) são orçadas à parte.",
+  "included": "Em todo projeto: textos escritos por nós a partir do questionário; telas no computador e no celular, com ajustes sem limite antes de ir ao ar; revisão do conteúdo pelas regras do CFM; botão de WhatsApp com mensagem pronta; estrutura para o Google desde o código; domínio no seu nome (1º ano incluso quando for domínio novo; a renovação a partir do 2º ano é por sua conta); hospedagem e manutenção mensal com alterações do conteúdo que já existe, dentro da cota do plano. Fora do plano e orçados à parte: páginas novas, agendamento online, blog, área restrita, integrações, outro idioma e landing page de campanha."
+}

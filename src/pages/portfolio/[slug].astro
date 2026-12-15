@@ -1,83 +1,60 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Button from '../../components/Button.astro';
+import WhatsAppLink from '../../components/WhatsAppLink.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { Image } from 'astro:assets';
-import { portfolio } from '../../data/portfolio';
-import { whatsappHref } from '../../consts';
+import Icon from '../../components/Icon.astro';
+import { PROJECTS, PROJECT_IMAGES, CONCEITO_TEXTO } from '../../lib/portfolio';
+import { DEMO_URLS } from '../../consts';
+import { webPage } from '../../lib/schema';
 
 export function getStaticPaths() {
-  return portfolio.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+  return PROJECTS.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
-
-const { c } = Astro.props;
-const title = `${c.title} | Portfólio Splash Sistemas`;
-const description = c.metaDescription;
+const { project: p } = Astro.props;
+const path = `/portfolio/${p.slug}`;
+const title = `${p.name}: projeto conceito | Splash`;
+const description = `${p.kind} de ${p.specialty.toLowerCase()} feito pela Splash como projeto conceito, com dados fictícios. Não é um cliente real.`;
+const planoLink = p.kind === 'Landing Page' ? '/landing-pages' : '/sites-institucionais';
 ---
-<BaseLayout
-  title={title}
-  description={description}
-  path={`/portfolio/${c.slug}`}
-  ogImage={c.image.src}
-  ogImageWidth={c.image.width}
-  ogImageHeight={c.image.height}
-  ogImageAlt={c.imageAlt}
->
-  <Breadcrumbs
-    items={[{ label: 'Portfólio', href: '/portfolio' }, { label: c.title }]}
-  />
-
-  <article class="mx-auto max-w-wrap px-6 py-12 md:pl-[88px] md:pr-10">
-    {
-      c.detailPending && (
-        <p class="mb-6 border border-linha bg-bruma px-4 py-3 font-mono text-[12px] uppercase tracking-ref text-concreto">
-          Estudo de caso detalhado em breve. Abaixo, o resumo do projeto.
-        </p>
-      )
-    }
-    <p class="ref text-mare">Plano {c.plan} · {c.sector}</p>
-    <h1 class="mt-3 max-w-[24ch] text-[36px] font-extrabold leading-[1.08] md:text-[46px]">
-      {c.title}
-    </h1>
-    <p class="mt-3 font-mono text-[13px] uppercase tracking-ref text-concreto">
-      Serviço:
-      <a class="text-mare" href={c.serviceHref}>{c.service}</a>
-    </p>
-
-    <div class="relative mt-8 max-w-[720px] border border-linha bg-bruma">
-      <Image
-        src={c.image}
-        alt={c.imageAlt}
-        width={960}
-        loading="lazy"
-        class="h-auto w-full"
-      />
-      <span class="ref absolute bottom-3 left-3 bg-bruma px-1">{c.thumbLabel}</span>
+<BaseLayout title={title} description={description} path={path} crumbs={[{ name: 'Portfólio', path: '/portfolio' }, { name: p.name, path }]} schema={[webPage('WebPage', title, description, path)]} waMessage={p.waMessage}>
+  <section class="hero hero-service pb24">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Portfólio', path: '/portfolio' }, { name: p.name }]} />
+      <span class="badge">{p.label}</span>
+      <h1>{p.name}</h1>
+      <p class="sub">{p.kind} · {p.specialty}. {p.summary}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={DEMO_URLS[p.slug]} target="_blank" rel="noopener noreferrer">Abrir o projeto conceito <Icon name="arrow" /></a>
+        <WhatsAppLink message={p.waMessage} origin={`portfolio-${p.slug}`} label="Quero um site assim" variant="ghost" />
+      </div>
     </div>
+  </section>
 
-    <div class="prose mt-12">
-      <h2>O problema</h2>
-      <p>{c.problem}</p>
-      <h2>O que foi feito</h2>
-      <p>{c.solution}</p>
-      <h2>Resultado</h2>
-      <p>{c.result}</p>
-      {
-        c.link && (
-          <p>
-            <a href={c.link} target="_blank" rel="noopener noreferrer">
-              Ver o projeto no ar
-            </a>
-          </p>
-        )
-      }
+  <section class="section pt24">
+    <div class="wrap two wide-left">
+      <div class="shot">
+        <Image src={PROJECT_IMAGES[p.image]} alt={p.imageAlt} widths={[640, 960, 1280]} sizes="(min-width: 900px) 640px, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+      <div>
+        <span class="eyebrow">O que este projeto mostra</span>
+        <h2 class="h2">{p.kind === 'Landing Page' ? 'Uma landing page na prática' : 'Um site institucional na prática'}</h2>
+        <ul class="checks">{p.shows.map((t) => <li><Icon name="check" size={20} /><span>{t}</span></li>)}</ul>
+        <p class="fine mt24">Quer saber como funciona esse plano? <a href={planoLink}>Veja o plano {p.kind}</a>.</p>
+      </div>
     </div>
+  </section>
 
-    <div class="mt-10">
-      <Button href={whatsappHref} icon="whatsapp" external>Quero um projeto assim</Button>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="note-box flush">
+        <h3>Sobre este projeto conceito</h3>
+        <p>{CONCEITO_TEXTO}</p>
+        <p>Nome, CRM e RQE (números 00000), endereço e horários são inventados. O telefone e o WhatsApp exibidos são os da Splash, não de uma clínica. Não há resultados, depoimentos nem números associados a ele.</p>
+      </div>
     </div>
-  </article>
+  </section>
 
-  <CtaBand />
+  <CtaBand title="Quer um site assim para o seu consultório?" message={p.waMessage} origin={`portfolio-${p.slug}-cta`} />
 </BaseLayout>

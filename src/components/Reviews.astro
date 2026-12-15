@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import reviews from '../data/reviews.json';
+import { CONTACT } from '../consts';
+---
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Avaliações</span>
+    <h2 class="h2">O que dizem no Google sobre a Splash</h2>
+    <p class="lead">Avaliações do nosso perfil no Google. Os trechos cortados aparecem com [...]. <a href={CONTACT.googleProfileUrl} target="_blank" rel="noopener noreferrer">Veja todas no Google</a></p>
+    <div class="grid c3 reviews">
+      {reviews.items.map((r) => (
+        <figure class="review">
+          <span class="stars" role="img" aria-label="5 estrelas">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span>
+          <blockquote><p>{r.text}</p></blockquote>
+          <footer>{r.author}<small>Avaliação no Google</small></footer>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

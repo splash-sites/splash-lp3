@@ -1,14 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ServicePage from '../components/ServicePage.astro';
-import { serviceBySlug } from '../data/services';
+import ServiceHero from '../components/ServiceHero.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import PlanSection from '../components/PlanSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import CfmNotice from '../components/CfmNotice.astro';
+import Steps from '../components/Steps.astro';
+import ReadFirst from '../components/ReadFirst.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import plans from '../data/plans.json';
+import { WA_MESSAGES } from '../consts';
+import { faqFor } from '../lib/faq';
+import { faqPage, service, webPage } from '../lib/schema';
 
-const service = serviceBySlug['landing-pages'];
+const path = '/landing-pages';
+const title = 'Landing page para médico | Splash Sistemas';
+const description = 'Landing page para médico e clínica a partir de R$ 1.490: uma página pensada para o celular, textos escritos por nós e revisão pelas regras do CFM.';
+const faq = faqFor('landing');
+const pagina = [
+  { title: 'Topo', text: 'Seu nome, a especialidade e o botão de agendamento, visíveis no celular sem rolar.' },
+  { title: 'Quem é o médico', text: 'Formação, CRM e, quando citar especialidade, RQE.' },
+  { title: 'Procedimentos ou consultas', text: 'Para quem é indicado e como funciona.' },
+  { title: 'Como é a consulta', text: 'O que o paciente pode esperar, passo a passo.' },
+  { title: 'Onde fica e quando atende', text: 'Endereço, horários e como chegar.' },
+  { title: 'Dúvidas frequentes', text: 'As perguntas que o paciente mais faz antes de marcar.' },
+  { title: 'Botão final de agendamento', text: 'O mesmo caminho do topo, no fim da página.' },
+];
 ---
 <BaseLayout
-  title={service.title}
-  description={service.metaDescription}
-  path={`/${service.slug}`}
+  title={title}
+  description={description}
+  path={path}
+  crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Landing page', path }]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Landing page para médico', description, path, minPrice: plans.landing.minPrice }), faqPage(faq)]}
+  waMessage={WA_MESSAGES.landing}
 >
-  <ServicePage service={service} />
+  <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Landing page' }]} title="Landing page para médico" sub="Uma página só, pensada primeiro para o celular, que apresenta você ao paciente e é pensada para levar ao agendamento no WhatsApp. A partir de R$ 1.490, em até 12x no cartão ou com desconto no Pix.">
+    <WhatsAppLink message={WA_MESSAGES.landing} origin="lp-hero" label="Quero a Landing Page" />
+    <a class="btn btn-ghost" href="#conteudo-pagina">Ver o que entra <Icon name="arrow" /></a>
+  </ServiceHero>
+
+  <section class="section alt pt7">
+    <div class="wrap two wide-left">
+      <div>
+        <span class="eyebrow">Para quem é</span>
+        <h2 class="h2">Quando uma página só resolve</h2>
+      </div>
+      <div>
+        <p class="lead first">Uma landing page serve bem a quem quer divulgar um procedimento ou uma campanha específica, está começando e quer um site simples antes de um completo, ou já tem um site e precisa de uma página focada em um assunto.</p>
+        <p class="lead">Se você anuncia, por conta própria ou com outra empresa, a landing page serve de página de destino. Nós não gerenciamos anúncios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="conteudo-pagina">
+    <div class="wrap">
+      <span class="eyebrow">O que tem no site</span>
+      <h2 class="h2">A página, de cima para baixo</h2>
+      <Steps items={pagina} single />
+    </div>
+  </section>
+
+  <section class="section alt" id="plano">
+    <div class="wrap">
+      <span class="eyebrow">Plano e preço</span>
+      <h2 class="h2">O que entra e quanto parte</h2>
+      <PlanSection plan="landing" origin="lp-plano" />
+      <p class="fine">{plans.included}</p>
+    </div>
+  </section>
+
+  <ProcessSection prazo="Para a Landing Page, cerca de 7 dias úteis." />
+
+  <section class="section alt"><div class="wrap"><CfmNotice /></div></section>
+
+  <ReadFirst links={[{ href: '/blog/site-institucional-ou-landing-page', label: 'Site institucional ou landing page: qual a sua empresa precisa' }]} />
+
+  <Faq items={faq} title="Perguntas frequentes" />
+
+  <CtaBand title="Quer uma landing page para o seu consultório?" message={WA_MESSAGES.landing} origin="lp-cta" />
 </BaseLayout>

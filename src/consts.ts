@@ -1,39 +1,32 @@
-// Constantes de site. Um único lugar para dados de marca, contato e navegação.
+// Constantes do site: marca, contato, navegacao e mensagens de WhatsApp.
+// Unico lugar do numero de WhatsApp, do e-mail, do horario e dos links das demos.
 
 export const SITE = {
   url: 'https://splashsistemas.com.br',
   name: 'Splash Sistemas',
   shortName: 'Splash',
-  // Descrição padrão usada quando a página não define a sua.
-  description:
-    'Estúdio de criação de sites e sistemas sob medida. Cada projeto desenhado do zero, do jeito que sua empresa precisa.',
   locale: 'pt_BR',
-  lang: 'pt-BR',
   ogImage: '/og-image.png',
-  themeColor: '#0E1420',
-  // Google Analytics 4. Só carrega depois do aceite no aviso de cookies (LGPD).
-  gaMeasurementId: 'G-ENMHCBZ3Q2',
+  ogImageAlt: 'Splash Sistemas: sites e software para clínicas e consultórios médicos',
+  themeColor: '#0e1420',
+  // Preencher na publicacao (Caio/Davi). Texto da Privacidade: "Atualizada em ...".
+  privacyUpdated: '13 de dezembro de 2026',
 } as const;
 
 export const CONTACT = {
+  whatsappNumber: '5551982135882',
   whatsappDisplay: '(51) 98213-5882',
   whatsappE164: '+5551982135882',
-  whatsappLink: 'https://wa.me/5551982135882',
-  whatsappMessage:
-    'Oi! Vim pelo site e quero conversar sobre um projeto.',
   email: 'contato@splashsistemas.com.br',
   instagramHandle: '@splash.sistemas',
   instagramUrl: 'https://instagram.com/splash.sistemas',
-  // Perfil da Splash Sistemas no Google (avaliações).
-  googleReviewsUrl: 'https://share.google/QJmW4C8l3bvzW9kFc',
-  hours: 'Segunda a sexta, 9h às 18h',
-  // Dado local mantido para SEO (JSON-LD) e consistência de NAP. Rua fica em aberto
-  // até confirmarem endereço presencial — ver README, seção Placeholders.
+  googleProfileUrl: 'https://share.google/QJmW4C8l3bvzW9kFc',
+  hours: 'Segunda a sexta, das 9h às 18h',
+  hoursShort: 'Segunda a sexta, 9h às 18h',
   addressLocality: 'Torres',
   addressRegion: 'RS',
   addressCountry: 'BR',
   geo: { latitude: -29.3336, longitude: -49.7264 },
-  // Áreas atendidas (usado em areaServed do schema).
   areaServed: [
     'Torres',
     'Arroio do Sal',
@@ -42,49 +35,42 @@ export const CONTACT = {
     'Terra de Areia',
     'Litoral Norte do Rio Grande do Sul',
     'Rio Grande do Sul',
+    'Brasil',
   ],
 } as const;
 
-/** Link do WhatsApp com mensagem pré-preenchida. */
-export const whatsappHref = `${CONTACT.whatsappLink}?text=${encodeURIComponent(
-  CONTACT.whatsappMessage,
-)}`;
+/** Mensagens prontas do WhatsApp (05-design.md, 4.1). Uma por contexto. */
+export const WA_MESSAGES = {
+  geral: 'Oi! Vim pelo site e quero conversar sobre o site do meu consultório.',
+  criacao: 'Oi! Vim pelo site e quero saber qual plano de site serve para o meu consultório.',
+  landing: 'Oi! Vim pelo site e quero saber do plano Landing Page para o meu consultório.',
+  institucional: 'Oi! Vim pelo site e quero saber do plano Institucional para a minha clínica.',
+  sistemas: 'Oi! Vim pelo site e quero conversar sobre um sistema para a minha clínica.',
+  local: 'Oi! Vim pelo site e quero conversar sobre um site para o meu consultório em Torres ou no litoral norte.',
+} as const;
 
-export type NavItem = {
-  href: string;
-  label: string;
-  children?: { href: string; label: string }[];
+export function waLink(message: string): string {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Links dos projetos conceito (demos). URLs PREVISTAS na Vercel (`*.vercel.app`). O Selso confirma o
+ * endereco real depois de importar as demos; se mudar, alterar aqui e em `scripts/validar.mjs` (lista `permitidos`).
+ */
+export const DEMO_URLS: Record<string, string> = {
+  'dr-rafael-moreira': 'https://demo-dr-rafael-moreira.vercel.app',
+  'clinica-integra-saude': 'https://demo-integra-saude.vercel.app',
 };
 
-export const NAV: NavItem[] = [
-  {
-    href: '/criacao-de-sites',
-    label: 'Serviços',
-    children: [
-      { href: '/criacao-de-sites', label: 'Criação de Sites' },
-      { href: '/landing-pages', label: 'Landing Pages' },
-      { href: '/sites-institucionais', label: 'Sites Institucionais' },
-      { href: '/sistemas-sob-medida', label: 'Sistemas sob Medida' },
-    ],
-  },
+export const NAV = [
+  { href: '/criacao-de-sites', label: 'Planos' },
   { href: '/portfolio', label: 'Portfólio' },
   { href: '/blog', label: 'Blog' },
   { href: '/sobre', label: 'Sobre' },
   { href: '/contato', label: 'Contato' },
-];
+] as const;
 
-/** Links planos para o mapa de site no rodapé. */
-export const FOOTER_LINKS = {
-  servicos: [
-    { href: '/criacao-de-sites', label: 'Criação de Sites' },
-    { href: '/landing-pages', label: 'Landing Pages' },
-    { href: '/sites-institucionais', label: 'Sites Institucionais' },
-    { href: '/sistemas-sob-medida', label: 'Sistemas sob Medida' },
-  ],
-  conteudo: [
-    { href: '/blog', label: 'Blog' },
-    { href: '/portfolio', label: 'Portfólio' },
-    { href: '/sobre', label: 'Sobre a Splash' },
-    { href: '/contato', label: 'Contato' },
-  ],
-};
+export const NAV_MOBILE_SUB = [
+  { href: '/landing-pages', label: 'Landing Page' },
+  { href: '/sites-institucionais', label: 'Institucional' },
+] as const;

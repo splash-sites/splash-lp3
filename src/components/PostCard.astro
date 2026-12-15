@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { dateBR } from '../lib/blog';
+interface Props { post: { id: string; data: any } }
+const { post } = Astro.props;
+const d = post.data;
+---
+<a class="case lift" href={`/blog/${post.id}`}>
+  <Image src={d.image} alt={d.imageAlt} widths={[480, 720, 960]} sizes="(min-width: 900px) 580px, 100vw" loading="lazy" />
+  <div class="body">
+    <p class="meta">{d.category}</p>
+    <h2>{d.title}</h2>
+    <p>{d.description}</p>
+    <p class="post-meta"><time datetime={d.publishedAt.toISOString().slice(0, 10)}>{dateBR(d.publishedAt)}</time><span aria-hidden="true">·</span><span>{d.readingMinutes} min de leitura</span></p>
+    <span class="more">Ler o artigo <Icon name="arrow" size={18} /></span>
+  </div>
+</a>

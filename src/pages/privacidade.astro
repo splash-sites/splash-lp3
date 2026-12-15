@@ -1,45 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { CONTACT } from '../consts';
+import ServiceHero from '../components/ServiceHero.astro';
+import { SITE, CONTACT } from '../consts';
+import { webPage } from '../lib/schema';
 
-const title = 'Política de Privacidade | Splash Sistemas';
-const description =
-  'O que este site coleta, para quê, e como pedir a remoção dos seus dados.';
+const path = '/privacidade';
+const title = 'Política de privacidade | Splash Sistemas';
+const description = 'Como a Splash trata dados: sem cookies, visitas contadas de forma agregada, contato por WhatsApp ou e-mail, uso interno de IA e prazos de guarda.';
+const resumo = [
+  'Este site não usa cookies e não tem aviso de cookies.',
+  'Contamos visitas de forma agregada, com o Cloudflare Web Analytics, que não usa cookies.',
+  'O site não tem formulário. A conversa acontece no WhatsApp, por e-mail ou pelo Instagram.',
+  'Guardamos as conversas por 12 meses depois do último contato. Se você contratar, o contrato e a cobrança ficam por 5 anos, e fotos e áudios por 1 ano.',
+  'Se você contratar, o pagamento é feito pelo Mercado Pago. Os áudios são escutados por uma pessoa, não por ferramenta de transcrição.',
+  'Usamos ferramentas de inteligência artificial internamente para organizar atendimentos e projetos. Toda mensagem enviada a você é enviada pelo Selso.',
+  'Por favor, não envie dados de pacientes.',
+];
 ---
-<BaseLayout title={title} description={description} path="/privacidade">
-  <Breadcrumbs items={[{ label: 'Privacidade' }]} />
+<BaseLayout title={title} description={description} path={path} crumbs={[{ name: 'Privacidade', path }]} schema={[webPage('WebPage', title, description, path)]}>
+  <ServiceHero crumbs={[{ name: 'Privacidade' }]} title="Política de privacidade" sub={`Atualizada em ${SITE.privacyUpdated}. Escrita para ser lida: sem juridiquês.`} tight="pb16" />
 
-  <article class="prose mx-auto max-w-wrap px-6 py-12 md:pl-[88px] md:pr-10">
-    <h1>Política de Privacidade</h1>
-    <p>
-      Este site é da Splash Sistemas. Aqui vai, de forma direta, o que a gente coleta quando
-      você visita ou entra em contato.
-    </p>
+  <section class="section pt24">
+    <div class="wrap prose">
+      <div class="note-box flush">
+        <h2>Em resumo</h2>
+        <ul>{resumo.map((t) => <li>{t}</li>)}</ul>
+      </div>
 
-    <h2>Cookies e Google Analytics</h2>
-    <p>
-      Só usamos cookies depois que você aceita o aviso que aparece na primeira visita. Se
-      aceitar, o <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Analytics</a>{' '}
-      passa a registrar dados de navegação (páginas vistas, tempo no site, de onde você veio) para
-      entendermos como o site é usado. Esse dado é agregado e não identifica você diretamente.
-      Se recusar, nenhum cookie de rastreamento é carregado. Dá para mudar de ideia limpando os
-      dados de navegação do seu navegador para este site — o aviso volta a aparecer.
-    </p>
+      <h2>Quem somos</h2>
+      <p>O responsável pelos dados (controlador) é Selso Pacheco (Splash Sistemas), de Torres (RS). Selso Pacheco também é o responsável pelo contato sobre privacidade: {CONTACT.email}.</p>
 
-    <h2>Formulário de contato</h2>
-    <p>
-      Os dados que você digita no formulário de contato (nome, WhatsApp ou e-mail, mensagem) vão
-      para o serviço <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a>{' '}
-      e caem direto na caixa de entrada da Splash. Usamos só para responder o seu contato — não
-      compartilhamos com terceiros nem usamos para outra finalidade.
-    </p>
+      <h2>O que acontece quando você visita o site</h2>
+      <p>Usamos o Cloudflare Web Analytics para contar visitas de forma agregada. Ele não usa cookies. Os dados são tratados pela Cloudflare, que pode estar fora do Brasil (veja "Com quem compartilhamos"). A hospedagem também é da Cloudflare e pode registrar dados técnicos de acesso, como endereço IP, por segurança e funcionamento. As fontes e as imagens do site ficam no nosso próprio domínio.</p>
 
-    <h2>Seus direitos</h2>
-    <p>
-      Pela LGPD, você pode pedir para saber quais dados temos sobre você, corrigi-los ou pedir a
-      exclusão. Escreve para{' '}
-      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> que a gente resolve.
-    </p>
-  </article>
+      <h2>O que acontece quando você nos chama</h2>
+      <p>Ao clicar no botão de WhatsApp, você sai do nosso site e abre o WhatsApp, que tem a própria política de privacidade. Recebemos o seu número, o seu nome (se aparecer) e o que você escrever. Se você nos chamar por e-mail ou pelo Instagram, vale o mesmo.</p>
+      <p>Por favor, não envie dados de pacientes. Se isso acontecer, removemos a mensagem dos nossos registros e avisamos você.</p>
+
+      <h2>Por que usamos seus dados (base legal)</h2>
+      <p>Para responder a quem nos procura e montar a proposta, com base em procedimentos preliminares ao contrato e no legítimo interesse. Se você contratar, para executar o contrato. Guardamos o contrato e a cobrança por 5 anos para cumprir obrigações legais e fiscais e para nos defender, se for preciso.</p>
+
+      <h2>Se você contratar</h2>
+      <p>Podemos tratar nome, CPF ou CNPJ, e-mail, telefone, CRM e RQE, fotos, respostas do questionário e áudios, dados de cobrança e dados de registro de domínio. Usamos isso para executar o projeto, emitir a cobrança e registrar o domínio no seu nome, no Registro.br. O pagamento é feito pelo Mercado Pago, com cartão de crédito, cartão de débito, Pix ou boleto. Os dados do pagamento (como o número do cartão) você informa direto ao Mercado Pago, que tem a própria política de privacidade; nós não temos acesso a esse número e recebemos a confirmação do pagamento. Os áudios que você enviar são escutados por uma pessoa, não por uma ferramenta de transcrição. Se o projeto for lidar com dados de pacientes, que são dados sensíveis, definimos por escrito antes de começar quem é o responsável por quê.</p>
+
+      <h2>Ferramentas de inteligência artificial</h2>
+      <p>Usamos ferramentas de inteligência artificial (Anthropic/Claude), internamente, para organizar atendimentos e projetos. Elas podem receber trechos das suas mensagens e das respostas do questionário. Os áudios não passam por ferramenta de transcrição: são escutados por uma pessoa, que escreve o que for preciso. As ferramentas preparam rascunhos e organizam informações. As mensagens e as decisões são do Selso, e toda mensagem enviada a você é enviada por ele.</p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>As conversas de WhatsApp e os e-mails de quem pede orçamento ficam guardados por 12 meses depois do último contato. Depois disso, apagamos, a menos que você vire cliente. Se você virar cliente, guardamos os dados do contrato e da cobrança por 5 anos, para cumprir obrigações legais e fiscais e para nos defender, se for preciso. As fotos e os áudios são apagados 1 ano depois de enviados, e antes disso se você pedir. As respostas do questionário ficam enquanto durar o projeto e a manutenção; depois da entrega final ou do cancelamento, apagamos, a menos que você peça para mantermos.</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <ul>
+        <li><b>Cloudflare:</b> hospedagem do site e contagem de visitas sem cookies.</li>
+        <li><b>Meta:</b> WhatsApp e Instagram, que você usa para falar com a gente.</li>
+        <li><b>Zoho Mail (Zoho Corporation):</b> e-mail {CONTACT.email}, para as conversas por e-mail.</li>
+        <li><b>Anthropic (Claude):</b> ferramenta de inteligência artificial usada internamente, como descrito acima.</li>
+        <li><b>Se você contratar:</b> Mercado Pago, que processa o pagamento (cartão de crédito e débito, Pix e boleto), e Registro.br, para registrar o domínio.</li>
+      </ul>
+      <p>Alguns desses serviços podem tratar dados fora do Brasil. Não vendemos dados.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD (Lei 13.709/2018), você pode pedir: confirmação de que tratamos seus dados, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem compartilhamos, oposição ao tratamento feito com base em legítimo interesse e, quando houver consentimento, a revogação dele. Escreva para {CONTACT.email}. Respondemos em até 15 dias. Se achar que não resolvemos, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+      <h2>Links para outros sites</h2>
+      <p>O site tem links para o WhatsApp, o Instagram e o Google. Cada um tem a sua política.</p>
+
+      <h2>Mudanças</h2>
+      <p>Se esta política mudar, atualizamos o texto e a data no topo.</p>
+    </div>
+  </section>
 </BaseLayout>

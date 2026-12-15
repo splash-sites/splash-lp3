@@ -1,9 +1,9 @@
 ---
 title: 'Quanto custa criar um site para empresa em 2026'
-description: 'O que entra no preço de um site profissional, as faixas de valor mais comuns e por que "a partir de" quase nunca ajuda a decidir.'
+description: 'O que entra no preço de um site profissional, as faixas de valor mais comuns e como ler um "a partir de" junto com o escopo por escrito.'
 targetKeyword: 'quanto custa criar um site'
 publishedAt: 2026-08-18
-author: 'Bernardo Dornelles'
+author: 'Selso Pacheco'
 category: 'Custos'
 readingMinutes: 6
 relatedService: '/criacao-de-sites'
@@ -46,7 +46,7 @@ substituem um orçamento.
 
 - **Landing page de campanha (uma página, um objetivo):** algo entre alguns
   milhares de reais, dependendo de quanta prova social e medição a página exige.
-- **Site institucional de 4 a 7 páginas, sob medida:** a faixa mais comum de
+- **Site institucional de 5 a 7 páginas, sob medida:** a faixa mais comum de
   contratação séria, com escopo fechado, conteúdo trabalhado e SEO na estrutura.
 - **Site com módulos (loja, área de cliente, agendamento, catálogo grande):** sobe
   conforme cada módulo, porque cada um tem regra de negócio, teste e manutenção
@@ -72,21 +72,22 @@ substituem um orçamento.
 - **Conteúdo pronto.** Textos revisados e imagens em mãos.
 - **Decisão rápida.** Rodadas de aprovação que não se arrastam por semanas.
 
-## Por que "a partir de" quase nunca ajuda
+## "A partir de" e preço final
 
-"A partir de R$ X" é o preço do cenário mais simples possível, que raramente é o
-seu. Ele serve para atrair contato, não para planejar. O que ajuda a decidir é um
-**escopo escrito com preço fechado**: a lista do que será entregue, o prazo e o
-valor único, sem cobrança por hora e sem surpresa no fim. Se um orçamento não
-tem isso, peça. Ou desconfie.
+"A partir de R$ X" é o preço do cenário mais simples possível. Serve como ponto
+de partida, não como preço final. O que fecha a decisão é um **escopo escrito
+com preço**: a lista do que será entregue, o prazo e o valor, sem cobrança por
+hora e sem surpresa no fim. Se um orçamento não tem isso, peça. Ou desconfie.
 
 ## Como a Splash trabalha esse ponto
 
-A gente fecha escopo e preço antes de começar, depois de uma conversa de 30 a 45
-minutos para entender o negócio e o que o site precisa resolver. Você recebe o
-número junto com a lista do que entra e o prazo. Sem "a partir de".
+A gente trabalha com preço de partida e fecha o valor final por escrito antes de
+começar, depois de uma conversa pelo WhatsApp para entender o negócio e o que o
+site precisa resolver. Você recebe o valor final junto com a lista do que entra
+e o prazo, e só paga depois de aprovar essa proposta. O pagamento é feito antes de
+começarmos a produção.
 
 Se quiser ver o que costuma estar incluso e como é o processo etapa por etapa,
 a página de [criação de sites](/criacao-de-sites) tem tudo detalhado. E se já
-quiser um número para o seu caso, o [WhatsApp](https://wa.me/5551982135882) é o
+quiser um número para o seu caso, o <a href="https://wa.me/5551982135882?text=Oi!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20site%20do%20meu%20consult%C3%B3rio." data-wa-click="blog-artigo" target="_blank" rel="noopener noreferrer">WhatsApp</a> é o
 caminho mais rápido.

@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../consts';
+interface Props { message: string }
+const { message } = Astro.props;
+---
+<a class="wa-float" href={waLink(message)} aria-label="Falar no WhatsApp" data-wa-click="float" target="_blank" rel="noopener noreferrer"><Icon name="wa" size={28} /></a>

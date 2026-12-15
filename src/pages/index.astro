@@ -1,285 +1,126 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import SplashMark from '../components/SplashMark.astro';
-import FoundersSection from '../components/FoundersSection.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import PlanSection from '../components/PlanSection.astro';
+import Steps from '../components/Steps.astro';
+import Commitments from '../components/Commitments.astro';
+import CfmNotice from '../components/CfmNotice.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Stars from '../components/Stars.astro';
-import { Image } from 'astro:assets';
-import { portfolio } from '../data/portfolio';
-import { reviews, reviewStats } from '../data/reviews';
-import { CONTACT, whatsappHref } from '../consts';
+import { CONTACT, WA_MESSAGES } from '../consts';
+import { faqFor } from '../lib/faq';
+import { faqPage } from '../lib/schema';
+import { PROJECTS, CONCEITO_TEXTO } from '../lib/portfolio';
 
-const title = 'Criação de sites e sistemas sob medida | Splash Sistemas';
-const description =
-  'Estúdio que desenha cada site e cada sistema do zero, do jeito que sua empresa precisa. Sem template, sem gambiarra. Fale no WhatsApp.';
-
-const travas = [
-  'O site foi feito num construtor e trava para mudar qualquer coisa sem quebrar outra.',
-  'Ninguém acha a sua empresa no Google, às vezes nem pelo nome certo.',
-  'Orçamento, agenda e estoque vivem espalhados em planilhas soltas e no WhatsApp.',
-  'Você refaz o mesmo relatório toda semana, na mão, copiando de um lugar para o outro.',
-  'O sistema que te venderam faz 200 coisas e nenhuma exatamente do seu jeito.',
-];
-const entregas = [
-  'Site com código próprio, que você (ou a gente) altera sem medo de derrubar o resto.',
-  'Estrutura pensada para busca desde a primeira linha, não um plugin de SEO no fim.',
-  'Um sistema só seu, que fala a língua da sua operação e nada além disso.',
-  'Relatório que se atualiza sozinho, pronto quando você abre.',
-  'Menos aba aberta, menos retrabalho, menos "depois eu resolvo isso".',
+const title = 'Site para clínica e consultório médico | Splash Sistemas';
+const description = 'Criamos o site da sua clínica ou consultório do zero, com os textos escritos por nós e conteúdo revisado pelas regras do CFM. Fale no WhatsApp.';
+const faq = faqFor('home');
+const dores = [
+  { icon: 'calendar', title: 'Horário vago na agenda', text: 'Você depende de indicação para encher os horários, e indicação você não controla.' },
+  { icon: 'wa', title: 'Instagram que não vira consulta', text: 'O paciente vê seu perfil, mas não sabe como marcar. O caminho até o WhatsApp precisa ser claro.' },
+  { icon: 'search', title: 'Pouco para achar no Google', text: 'O paciente pesquisa seu nome e encontra pouco, ou um site que não passa a confiança do seu consultório.' },
+  { icon: 'shield', title: 'Medo de errar com o CFM', text: 'Você não tem certeza se o que publica está dentro das regras de publicidade médica.' },
+] as const;
+const provas = [
+  ['Sem template', 'Cada site é desenhado para o seu consultório.'],
+  ['Escopo e preço por escrito', 'Antes de você pagar qualquer coisa.'],
+  ['Domínio e arquivos seus', 'Domínio no seu nome e arquivos do site seus.'],
 ];
 ---
-<BaseLayout title={title} description={description} path="/">
-  <!-- HERO -->
-  <section class="relative overflow-hidden">
-    <SplashMark
-      variant="hero"
-      class="pointer-events-none absolute right-[-80px] top-[-40px] h-[620px] w-[760px] opacity-90"
-    />
-    <div class="relative mx-auto max-w-wrap px-6 pb-20 pt-16 md:pb-28 md:pl-[88px] md:pr-10 md:pt-24">
-      <div class="measure"><span class="tick"></span><span class="ref">SEC 00 · Posicionamento</span></div>
-      <h1 class="max-w-[20ch] text-[44px] font-extrabold leading-[1.03] md:text-[74px]">
-        Criação de sites e sistemas sob medida, do jeito que sua empresa precisa.
-      </h1>
-      <p class="mt-7 max-w-[62ch] text-[20px] leading-snug">
-        Cada projeto é desenhado do zero. Sites que convertem e aparecem no Google; sistemas que
-        cortam o trabalho manual da sua operação. Sem template, sem gambiarra.
-      </p>
-      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <Button href={whatsappHref} icon="whatsapp" external>Chamar no WhatsApp</Button>
-        <Button href="#servicos" variant="ghost" icon="arrow-right" iconAfter>
-          Ver os serviços
-        </Button>
+<BaseLayout title={title} description={description} path="/" schema={[faqPage(faq)]} waMessage={WA_MESSAGES.geral}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill hero-in"><span class="dot" aria-hidden="true"></span>Para clínicas e consultórios particulares</span>
+      <h1 class="hero-in d1">Site para clínica e consultório médico, <span class="grad">feito do zero</span></h1>
+      <p class="sub hero-in d2">Um site que passa confiança ao paciente e é pensado para levar ao agendamento no WhatsApp. Nós escrevemos os textos, revisamos o conteúdo pelas regras de publicidade médica do CFM e você recebe escopo e preço por escrito antes de começar.</p>
+      <div class="ctas hero-in d3">
+        <WhatsAppLink message={WA_MESSAGES.geral} origin="hero" />
+        <a class="btn btn-ghost" href="#planos">Ver os planos <Icon name="arrow" /></a>
+      </div>
+      <a class="nota hero-in d4" href={CONTACT.googleProfileUrl} target="_blank" rel="noopener noreferrer">
+        <span class="stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}</span>
+        Nota 5,0 nas avaliações do Google
+      </a>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>{provas.map(([t, s]) => <li><Icon name="check" size={22} /><span>{t}<small>{s}</small></span></li>)}</ul>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Para quem é</span>
+      <h2 class="h2">Você se reconhece em alguma destas?</h2>
+      <div class="grid c4">
+        {dores.map((d) => <article class="card"><div class="ico"><Icon name={d.icon} size={22} /></div><h3>{d.title}</h3><p>{d.text}</p></article>)}
       </div>
     </div>
   </section>
 
-  <!-- PROBLEMA x SOLUÇÃO -->
-  <Section refLabel="SEC 01 · Diagnóstico">
-    <h2 class="max-w-[20ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      O que trava você hoje, e o que a gente entrega no lugar.
-    </h2>
-    <div class="mt-12 grid gap-10 md:grid-cols-2">
-      <div>
-        <p class="ref mb-5">Trava hoje</p>
-        <ul class="flex flex-col gap-[18px]">
-          {
-            travas.map((t) => (
-              <li class="flex gap-3.5">
-                <span class="mt-0.5 shrink-0 text-concreto"><Icon name="x" size={22} /></span>
-                <span>{t}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="border-linha md:border-l md:pl-10">
-        <p class="ref mb-5 text-mare">A Splash entrega</p>
-        <ul class="flex flex-col gap-[18px]">
-          {
-            entregas.map((t) => (
-              <li class="flex gap-3.5">
-                <span class="mt-0.5 shrink-0 text-mare"><Icon name="check" size={22} /></span>
-                <span>{t}</span>
-              </li>
-            ))
-          }
-        </ul>
+  <section class="section alt" id="planos">
+    <div class="wrap">
+      <span class="eyebrow">Planos</span>
+      <h2 class="h2">Dois planos, escolhidos pelo que o seu consultório precisa</h2>
+      <p class="lead">O valor final sai do escopo e vai por escrito na proposta, antes de você pagar. Os preços abaixo são o ponto de partida.</p>
+      <PlanSection />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="h2">Você não precisa escrever os textos. Só responde.</h2>
+      <p class="lead">Dá pouco trabalho para o seu lado: uma conversa, um questionário (que pode ser respondido por áudio) e a sua aprovação.</p>
+      <Steps />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Nossos compromissos</span>
+      <h2 class="h2">Cinco coisas que não negociamos</h2>
+      <Commitments />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><CfmNotice /></div>
+  </section>
+
+  <section class="section alt" id="portfolio">
+    <div class="wrap">
+      <span class="eyebrow">Portfólio</span>
+      <h2 class="h2">Projetos conceito para clínicas e consultórios</h2>
+      <p class="lead">{CONCEITO_TEXTO}</p>
+      <div class="case-grid">{PROJECTS.map((p) => <PortfolioCard project={p} />)}</div>
+      <p class="fine mt28"><a class="btn btn-ghost" href="/portfolio">Ver o portfólio <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <section class="section pt0" id="sistemas">
+    <div class="wrap">
+      <div class="software">
+        <div>
+          <span class="eyebrow">Além dos sites</span>
+          <h2>A Splash também desenvolve software sob medida</h2>
+        </div>
+        <div>
+          <p>Quando a rotina do consultório vive em planilha e WhatsApp, dá para construir um sistema do jeito da sua operação, por módulos, com o primeiro módulo em uso antes de o próximo começar.</p>
+          <p class="btn-wrap"><a class="btn btn-light" href="/sistemas-sob-medida">Conhecer sistemas sob medida <Icon name="arrow" /></a></p>
+        </div>
       </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- SERVIÇOS -->
-  <Section refLabel="SEC 02 · Serviços" id="servicos">
-    <h2 class="text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      Dois caminhos. Nada de pacote fechado.
-    </h2>
-    <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
-      Você contrata um, ou os dois. O escopo é escrito junto com você antes de começar.
-    </p>
-    <div class="mt-11 grid gap-px border border-linha bg-linha md:grid-cols-2">
-      <div class="bg-papel p-10">
-        <span class="text-mare"><Icon name="browser" size={30} /></span>
-        <h3 class="mt-5 text-[24px] font-bold">Criação de sites &amp; landing pages</h3>
-        <p class="mt-3.5">
-          Site institucional ou página de campanha, escrito à mão, rápido e pronto para ser
-          encontrado. Da estrutura de conteúdo ao texto, a gente monta com você.
-        </p>
-        <ul class="mt-5 flex flex-col gap-3 text-[15.5px]">
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            <a href="/criacao-de-sites">Criação de sites profissionais</a>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            <a href="/landing-pages">Landing pages de campanha</a>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            <a href="/sites-institucionais">Sites institucionais</a>
-          </li>
-        </ul>
-        <a
-          href="/criacao-de-sites"
-          class="mt-6 inline-flex items-center gap-2 font-semibold"
-        >
-          Ver o serviço <Icon name="arrow-right" size={18} />
-        </a>
-      </div>
-      <div class="bg-papel p-10">
-        <span class="text-mare"><Icon name="brackets" size={30} /></span>
-        <h3 class="mt-5 text-[24px] font-bold">Sistemas sob medida</h3>
-        <p class="mt-3.5">
-          Software interno para o seu processo: ordens de serviço, agenda, estoque, orçamento,
-          relatórios. Feito a partir de como você já trabalha, não de um modelo genérico.
-        </p>
-        <ul class="mt-5 flex flex-col gap-3 text-[15.5px]">
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            Mapa do processo antes de qualquer linha de código
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            Entregas em partes, cada uma já usável no dia a dia
-          </li>
-          <li class="flex gap-3">
-            <span class="text-mare"><Icon name="check" size={18} /></span>
-            Acesso ao código e aos dados: o sistema é seu
-          </li>
-        </ul>
-        <a
-          href="/sistemas-sob-medida"
-          class="mt-6 inline-flex items-center gap-2 font-semibold"
-        >
-          Ver o serviço <Icon name="arrow-right" size={18} />
-        </a>
-      </div>
-    </div>
-  </Section>
+  <Faq items={faq} title="O que costumam perguntar antes de começar" />
 
-  <!-- POR TRÁS DO CÓDIGO -->
-  <Section refLabel="SEC 03 · Bastidores">
-    <h2 class="max-w-[18ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      Por trás do código, três decisões que a gente não terceiriza.
-    </h2>
-    <div class="mt-12 grid gap-10 md:grid-cols-3">
-      <div>
-        <p class="font-mono text-[12.5px] tracking-[0.06em] text-mare">ESTRUTURA</p>
-        <h3 class="mt-3 text-[20px] font-bold">SEO começa no HTML, não num plugin</h3>
-        <p class="mt-3 text-[15.5px] text-tinta">
-          Títulos, hierarquia, dados estruturados e URLs limpas são definidos junto com o
-          conteúdo. Quando o site sobe, o Google já entende do que ele trata.
-        </p>
-      </div>
-      <div>
-        <p class="font-mono text-[12.5px] tracking-[0.06em] text-mare">STACK</p>
-        <h3 class="mt-3 text-[20px] font-bold">A ferramenta é escolhida por projeto</h3>
-        <p class="mt-3 text-[15.5px] text-tinta">
-          Um site de cinco páginas e um sistema de ordens de serviço não pedem a mesma base. A
-          gente escolhe o que cabe no seu caso e explica o porquê, em português.
-        </p>
-      </div>
-      <div>
-        <p class="font-mono text-[12.5px] tracking-[0.06em] text-mare">PERFORMANCE</p>
-        <h3 class="mt-3 text-[20px] font-bold">Rápido de verdade, não no papel</h3>
-        <p class="mt-3 text-[15.5px] text-tinta">
-          Imagens no tamanho certo, pouco JavaScript e uma meta clara de carga, conferida em
-          celular comum.
-        </p>
-      </div>
-    </div>
-  </Section>
-
-  <!-- PORTFÓLIO -->
-  <Section refLabel="SEC 04 · Portfólio">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <h2 class="max-w-[16ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-        Trabalhos recentes.
-      </h2>
-      <p class="ref max-w-[36ch] md:text-right">
-        Três projetos, um por faixa de plano: Standard, Pro e Premium.
-      </p>
-    </div>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      {
-        portfolio.map((c) => (
-          <a
-            href={`/portfolio/${c.slug}`}
-            class="group flex flex-col border border-linha bg-papel transition-colors hover:bg-bruma"
-          >
-            <div class="relative aspect-[4/3] overflow-hidden border-b border-linha">
-              <Image
-                src={c.image}
-                alt={c.imageAlt}
-                width={480}
-                height={360}
-                loading="lazy"
-                class="h-full w-full object-cover object-top"
-              />
-              <span class="ref absolute bottom-3 left-3 bg-bruma px-1">{c.thumbLabel}</span>
-            </div>
-            <div class="px-6 pb-6 pt-5">
-              <p class="ref">Plano {c.plan} · {c.service}</p>
-              <h3 class="mt-2 text-[18px] font-bold text-tinta">{c.title}</h3>
-              <p class="mt-2 text-[14.5px] text-concreto">{c.summary}</p>
-              <span class="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-mare">
-                Ver projeto <Icon name="arrow-right" size={16} />
-              </span>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-    <a href="/portfolio" class="mt-6 inline-flex items-center gap-2 font-semibold">
-      Ver o portfólio <Icon name="arrow-right" size={18} />
-    </a>
-
-    <div class="mt-16 border-t border-linha pt-12">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span class="font-display text-[44px] font-extrabold leading-none">{reviewStats.average}</span>
-        <Stars rating={Number(reviewStats.average.replace(',', '.'))} size={20} />
-        <span class="ref">{reviewStats.total} avaliações no Google</span>
-      </div>
-      <div class="mt-8 grid gap-px border border-linha bg-linha md:grid-cols-3">
-        {
-          reviews.slice(0, 6).map((r) => (
-            <figure class="flex flex-col bg-papel p-6">
-              <Stars rating={r.rating} size={14} />
-              <blockquote class="mt-3 flex-1 text-[15px] leading-relaxed text-tinta">
-                {r.text}
-              </blockquote>
-              <figcaption class="ref mt-4 not-italic">{r.author}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-      <a
-        href={CONTACT.googleReviewsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 font-semibold"
-      >
-        Ver todas as avaliações no Google <Icon name="arrow-right" size={18} />
-      </a>
-    </div>
-  </Section>
-
-  <!-- FUNDADORES -->
-  <Section refLabel="SEC 05 · Quem atende">
-    <h2 class="max-w-[20ch] text-[32px] font-bold leading-[1.1] md:text-[40px]">
-      Você fala direto com quem escreve o código.
-    </h2>
-    <p class="mt-4 max-w-[62ch] text-[20px] leading-snug">
-      A Splash são duas pessoas. Sem time de vendas no meio, sem "vou passar para o time
-      responsável". Quem te atende na primeira conversa é quem entrega o projeto.
-    </p>
-    <FoundersSection variant="compact" />
-    <a href="/sobre" class="mt-6 inline-flex items-center gap-2 font-semibold">
-      Conhecer a Splash <Icon name="arrow-right" size={18} />
-    </a>
-  </Section>
-
-  <CtaBand />
+  <CtaBand title="Vamos olhar o site do seu consultório?" message={WA_MESSAGES.geral} origin="cta-final" />
 </BaseLayout>

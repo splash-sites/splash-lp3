@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props { links: { href: string; label: string }[] }
+const { links } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Para ler antes de decidir</span>
+    <h2 class="h2">Artigos do blog sobre o assunto</h2>
+    <ul class="checks mt28">{links.map((l) => <li><Icon name="arrow" /><a href={l.href}>{l.label}</a></li>)}</ul>
+  </div>
+</section>

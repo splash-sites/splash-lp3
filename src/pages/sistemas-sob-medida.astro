@@ -1,14 +1,89 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ServicePage from '../components/ServicePage.astro';
-import { serviceBySlug } from '../data/services';
+import ServiceHero from '../components/ServiceHero.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { WA_MESSAGES } from '../consts';
+import { faqFor } from '../lib/faq';
+import { faqPage, service, webPage } from '../lib/schema';
 
-const service = serviceBySlug['sistemas-sob-medida'];
+const path = '/sistemas-sob-medida';
+const title = 'Sistemas sob medida para clínicas e consultórios | Splash';
+const description = 'Sistemas sob medida para clínicas e consultórios que vivem em planilha e WhatsApp. Entregues por módulos, com código e dados seus.';
+const faq = faqFor('sistemas');
+const sinais = [
+  'Você refaz o mesmo controle em várias planilhas.',
+  'Agenda, orçamentos e estoque vivem espalhados entre planilhas e conversas de WhatsApp.',
+  'O sistema que você comprou faz 200 coisas e nenhuma exatamente do seu jeito.',
+  'Todo relatório é montado na mão, copiando de um lugar para outro.',
+];
+const etapas = [
+  { title: 'Mapa do processo', text: 'Entendemos como a clínica trabalha hoje.' },
+  { title: 'Escopo do primeiro módulo', text: 'O que entra, o que não entra, por escrito.' },
+  { title: 'Telas validadas', text: 'Você e quem vai usar no dia a dia aprovam antes do código.' },
+  { title: 'Código, testes e treinamento', text: 'Testamos com dados de exemplo. Se for preciso usar dados reais, só com autorização por escrito e acesso restrito. Treinamos a equipe.' },
+  { title: 'Próximos módulos', text: 'O primeiro módulo fica em uso antes de o seguinte começar.' },
+];
 ---
 <BaseLayout
-  title={service.title}
-  description={service.metaDescription}
-  path={`/${service.slug}`}
+  title={title}
+  description={description}
+  path={path}
+  crumbs={[{ name: 'Sistemas sob medida', path }]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Sistemas sob medida para clínicas e consultórios', description, path }), faqPage(faq)]}
+  waMessage={WA_MESSAGES.sistemas}
 >
-  <ServicePage service={service} />
+  <ServiceHero crumbs={[{ name: 'Sistemas sob medida' }]} title="Sistemas sob medida para clínicas e consultórios" sub="Quando a rotina da clínica vive em planilha e WhatsApp, um sistema feito do jeito da sua operação pode tirar o retrabalho. Entregue por módulos, com o código e os dados seus.">
+    <WhatsAppLink message={WA_MESSAGES.sistemas} origin="sist-hero" label="Conversar com o Selso" />
+  </ServiceHero>
+
+  <section class="section alt pt7">
+    <div class="wrap">
+      <span class="eyebrow">Sinais</span>
+      <h2 class="h2">Quando vale conversar</h2>
+      <ul class="checks mt28">{sinais.map((t) => <li><Icon name="check" size={20} /><span>{t}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two wide-left">
+      <div>
+        <span class="eyebrow">O que um sistema pode resolver</span>
+        <h2 class="h2">Exemplos de processos de clínica</h2>
+      </div>
+      <div><p class="lead first">Agenda; orçamentos e controles que hoje estão em planilha; estoque de insumos; relatórios que se atualizam sozinhos. São exemplos: cada sistema nasce da conversa sobre o seu processo.</p></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="eyebrow">Como entregamos</span>
+      <h2 class="h2">Por módulos, começando pelo que dói mais</h2>
+      <Steps items={etapas} single />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two wide-left">
+      <div>
+        <span class="eyebrow">Código e dados</span>
+        <h2 class="h2">Seu código, seus dados</h2>
+      </div>
+      <div>
+        <p class="lead first">O código e os dados são seus.</p>
+        <p class="lead">Dados de pacientes são dados sensíveis pela LGPD. Se o sistema for lidar com eles, definimos por escrito, antes de começar, quem é o responsável por quê, onde os dados ficam guardados e quem pode acessá-los.</p>
+        <h3 class="h3-md">Como começar</h3>
+        <p class="lead">Uma conversa pelo WhatsApp para mapear o seu processo. Depois dela, você recebe escopo, preço e prazo por escrito, antes de começar. Não existe preço de tabela aqui: o valor depende do que for mapeado.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Perguntas sobre sistemas">
+    <p class="fine mt28">Para ler: <a href="/blog/o-que-e-sistema-sob-medida">O que é um sistema sob medida e quando ele vale a pena</a>.</p>
+  </Faq>
+
+  <CtaBand title="Tem uma rotina que ainda vive em planilha?" message={WA_MESSAGES.sistemas} origin="sist-cta" />
 </BaseLayout>
