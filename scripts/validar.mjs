@@ -28,7 +28,7 @@ const redirects = (vercel.redirects ?? []).map((r) => r.source);
 
 const permitidos = [
   'https://wa.me/', 'https://instagram.com/splash.sistemas', 'https://share.google/', 'https://static.cloudflareinsights.com/',
-  'https://demo-dr-rafael-moreira.vercel.app', 'https://demo-integra-saude.vercel.app',
+  'https://dr-rafael-moreira.vercel.app', 'https://integra-saude-gray.vercel.app',
 ];
 const proibidosVisiveis = /\[CONFIRMAR|SELSO:|VERA:|\[VERA|\[SELSO|tagnote/;
 const termosVetados = /\bcases?\b|criamos para|clientes que atendemos|sites que já criamos|trabalhos entregues|dentro do CFM|conforme o CFM|100% CFM|aprovado pelo CFM|garantid[oa]s?\b|o melhor/i;
