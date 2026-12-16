@@ -6,6 +6,13 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 const SITE = 'https://splashsistemas.com.br';
+// Oferta de 50% off: mesma regra de src/lib/oferta.ts (vale ate 23:59:59 de Brasilia do dia "oferta.fim").
+const planos = JSON.parse(readFileSync('src/data/plans.json', 'utf8'));
+const ofertaViva = Date.now() <= new Date(`${planos.oferta.fim}T23:59:59-03:00`).getTime();
+const esperado = {
+  landing: ofertaViva ? planos.landing.promo : planos.landing.tabela,
+  institucional: ofertaViva ? planos.institucional.promo : planos.institucional.tabela,
+};
 const erros = [];
 const avisos = [];
 const err = (f, m) => erros.push(`${f}: ${m}`);
@@ -70,8 +77,10 @@ for (const f of files) {
       if (/^(criacao-de-sites|landing-pages|sites-institucionais|sistemas-sob-medida|criacao-de-sites-torres-rs)\.html$/.test(f) && !por('Service').length) err(f, 'pagina de servico sem Service');
       for (const s of por('Service')) {
         const preco = s.offers?.priceSpecification?.minPrice;
-        if (f === 'landing-pages.html' && preco !== 1490) err(f, 'Service sem minPrice 1490');
-        if (f === 'sites-institucionais.html' && preco !== 3990) err(f, 'Service sem minPrice 3990');
+        if (f === 'landing-pages.html' && preco !== esperado.landing) err(f, `Service sem minPrice ${esperado.landing}`);
+        if (f === 'sites-institucionais.html' && preco !== esperado.institucional) err(f, `Service sem minPrice ${esperado.institucional}`);
+        if (s.offers && ofertaViva && s.offers.priceValidUntil !== planos.oferta.fim) err(f, 'Offer sem priceValidUntil ' + planos.oferta.fim);
+        if (s.offers && !ofertaViva && (s.offers.priceValidUntil || s.offers.price)) err(f, 'oferta expirada ainda no JSON-LD');
         if (f === 'sistemas-sob-medida.html' && s.offers) err(f, 'Service de sistemas nao pode ter offers');
       }
     } catch (e) { err(f, 'JSON-LD invalido: ' + e.message); }
@@ -112,6 +121,12 @@ for (const f of files) {
   if (/ style="/.test(html)) err(f, 'style inline (a CSP bloqueia)');
   if (!html.includes('data-wa-click')) err(f, 'sem data-wa-click');
   if (/paga depois de aprov[ao]r?(-la)?\./i.test(visivel.replace(/<[^>]+>/g, ' '))) err(f, 'pagamento ambiguo: dizer que o pagamento e antes da producao');
+  if (/\bvagas?\b/i.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, 'palavra "vagas" no site (decisao do Selso, 15/12)');
+  if (!ofertaViva && /<s>|50% off/.test(visivel)) err(f, 'oferta expirada (riscado ou 50% off) ainda aparece');
+  if (!ofertaViva) for (const pid of ['landing', 'institucional']) {
+    const n = planos[pid].promo;
+    if (new RegExp(`R\\$\\s*${n.toLocaleString('pt-BR')}\\b|data-count="${n}"|"minPrice":${n}\\b`).test(html)) err(f, `preco da oferta (${n}) ainda no HTML depois do fim`);
+  }
   if (/2\.990|2990/.test(html)) err(f, 'preco antigo do Institucional (2.990) no HTML');
   if (/juros/i.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, 'mencao a juros do parcelamento (decisao do Selso, 11/12)');
   if (/projetos? conceito|fict[ií]ci[oa]/i.test(visivel.replace(/<(\/?)[^>]+>/g, ' '))) err(f, '"projeto conceito"/"fictício" saiu do site (decisao do Selso, 15/12); so a frase neutra do portfolio');

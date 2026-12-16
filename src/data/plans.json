@@ -1,11 +1,16 @@
 {
+  "oferta": {
+    "fim": "2026-12-31",
+    "fimTexto": "31/12/2026",
+    "desconto": "50% off"
+  },
   "landing": {
     "id": "landing",
     "tag": "Landing Page",
     "title": "Uma página, feita para marcar consulta",
     "for": "Para divulgar um procedimento ou campanha, ou começar com um site simples.",
-    "price": "R$ 1.490",
-    "minPrice": 1490,
+    "tabela": 2980,
+    "promo": 1490,
     "pay": "em até 12x ou com desconto no Pix",
     "time": "Cerca de 7 dias úteis depois do questionário e das imagens",
     "quota": 2,
@@ -24,8 +29,8 @@
     "tag": "Institucional",
     "title": "Site completo, de 5 a 7 páginas",
     "for": "Para a clínica ou o consultório que quer apresentar o médico, os procedimentos e a consulta com calma.",
-    "price": "R$ 3.990",
-    "minPrice": 3990,
+    "tabela": 7980,
+    "promo": 3990,
     "pay": "em até 12x ou com desconto no Pix",
     "time": "Cerca de 14 dias úteis depois do questionário e das imagens",
     "quota": 4,

@@ -1,4 +1,5 @@
 ---
+import { textoPreco, preco, frasePrecoHero } from '../lib/oferta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
@@ -17,7 +18,7 @@ import { faqPage, service, webPage } from '../lib/schema';
 
 const path = '/landing-pages';
 const title = 'Landing page para médico | Splash Sistemas';
-const description = 'Landing page para médico e clínica a partir de R$ 1.490: uma página pensada para o celular, textos escritos por nós e revisão pelas regras do CFM.';
+const description = `Landing page para médico e clínica ${textoPreco('landing')}: página pensada para o celular, com revisão pelas regras do CFM.`;
 const faq = faqFor('landing');
 const pagina = [
   { title: 'Topo', text: 'Seu nome, a especialidade e o botão de agendamento, visíveis no celular sem rolar.' },
@@ -34,10 +35,10 @@ const pagina = [
   description={description}
   path={path}
   crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Landing page', path }]}
-  schema={[webPage('WebPage', title, description, path), service({ name: 'Landing page para médico', description, path, minPrice: plans.landing.minPrice }), faqPage(faq)]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Landing page para médico', description, path, minPrice: preco('landing').atual }), faqPage(faq)]}
   waMessage={WA_MESSAGES.landing}
 >
-  <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Landing page' }]} title="Landing page para médico" sub="Uma página só, pensada primeiro para o celular, que apresenta você ao paciente e é pensada para levar ao agendamento no WhatsApp. A partir de R$ 1.490, em até 12x no cartão ou com desconto no Pix.">
+  <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Landing page' }]} title="Landing page para médico" sub={`Uma página só, pensada primeiro para o celular, que apresenta você ao paciente e é pensada para levar ao agendamento no WhatsApp. ${frasePrecoHero('landing')}`}>
     <WhatsAppLink message={WA_MESSAGES.landing} origin="lp-hero" label="Quero a Landing Page" />
     <a class="btn btn-ghost" href="#conteudo-pagina">Ver o que entra <Icon name="arrow" /></a>
   </ServiceHero>

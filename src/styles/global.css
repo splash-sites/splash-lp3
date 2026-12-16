@@ -156,6 +156,11 @@ a:hover { color: var(--mare); }
 .plan.main .for { color: #c4cbd8; }
 .plan .from { margin-top: 24px; font-size: 14px; color: var(--concreto); font-weight: 600; }
 .plan.main .from { color: #c4cbd8; }
+.plan .was { margin-top: 6px; font-size: 20px; font-weight: 700; color: var(--concreto); line-height: 1.2; }
+.plan .was s { text-decoration-thickness: 2px; }
+.plan.main .was { color: #c4cbd8; }
+.plan .offer-badge { align-self: flex-start; margin-top: 8px; padding: 5px 12px; border-radius: 999px; background: var(--mare-forte); color: #fff; font-size: 14px; font-weight: 700; }
+.plan.main .offer-badge { background: var(--respingo); color: var(--tinta); }
 .price { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .plan .pay { margin-top: 6px; font-size: 15px; color: var(--concreto); }
 .plan.main .pay { color: #c4cbd8; }
@@ -232,8 +237,8 @@ a:hover { color: var(--mare); }
 .commit li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--linha); }
 .commit .n { font-weight: 800; color: var(--mare); font-size: 18px; }
 .commit h3 { font-size: 19px; font-weight: 700; }
-.commit p { color: var(--concreto); margin-top: 6px; }
-@media (min-width: 900px) { .commit li { grid-template-columns: 56px 320px 1fr; align-items: baseline; } .commit p { margin-top: 0; } }
+.commit p { color: var(--concreto); margin-top: 6px; grid-column: 2; }
+@media (min-width: 900px) { .commit li { grid-template-columns: 56px 320px 1fr; align-items: baseline; } .commit p { margin-top: 0; grid-column: auto; } }
 
 /* ---------- aviso CFM ---------- */
 .cfm { background: var(--bruma); border-radius: var(--raio-card); padding: 32px 28px; display: grid; gap: 18px; }
@@ -297,6 +302,8 @@ a:hover { color: var(--mare); }
 .car-dot { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .car-dot::before { content: ''; width: 10px; height: 10px; border-radius: 99px; background: var(--linha-forte); transition: width .3s, background-color .3s; }
 .car-dot[aria-current='true']::before { width: 28px; background: var(--mare); }
+/* Celular: 13 bolinhas não cabem numa linha com os botões. As bolinhas vão para uma linha própria, menores (alvo de 24 px, WCAG 2.2), e os botões ficam embaixo. */
+@media (max-width: 899px) { .car-controls { flex-wrap: wrap; row-gap: 4px; } .car-dots { order: -1; flex-basis: 100%; flex-wrap: wrap; justify-content: center; } .car-dot { width: 24px; height: 24px; } .car-dot::before { width: 8px; height: 8px; } .car-dot[aria-current='true']::before { width: 18px; } }
 @media (min-width: 900px) {
   .review { padding: 44px 56px; }
   .review blockquote p { font-size: 21px; }
@@ -311,7 +318,7 @@ a:hover { color: var(--mare); }
 .compare thead th { background: var(--papel); font-size: 15px; }
 .compare tbody th { font-weight: 600; width: 34%; color: var(--concreto); }
 .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
-.scroll-x { overflow-x: auto; }
+.scroll-x { overflow-x: auto; position: relative; }
 .link-u { text-decoration: underline; }
 @media (max-width: 899px) { .compare { min-width: 560px; } }
 

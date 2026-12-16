@@ -1,4 +1,5 @@
 ---
+import { textoPreco, preco, brl } from '../lib/oferta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
@@ -16,8 +17,10 @@ import { faqPage, service, webPage } from '../lib/schema';
 
 const path = '/criacao-de-sites';
 const title = 'Criação de site para clínica e consultório | Splash';
-const description = 'Dois planos de site para clínicas e consultórios, a partir de R$ 1.490, com textos escritos por nós e conteúdo revisado pelas regras do CFM.';
+const description = `Dois planos de site para clínicas e consultórios, ${textoPreco('landing')}, com revisão pelas regras do CFM.`;
 const faq = faqFor('criacao');
+const lp = preco('landing');
+const inst = preco('institucional');
 const entra = [
   'Textos escritos por nós, a partir do questionário que você responde (por texto ou áudio).',
   'Telas no computador e no celular para você aprovar. Ajustes sem limite antes de ir ao ar, dentro do que foi combinado.',
@@ -34,7 +37,7 @@ const extra = ['Páginas novas (inclusive acima de 7 no Institucional)', 'Agenda
   description={description}
   path={path}
   crumbs={[{ name: 'Criação de sites', path }]}
-  schema={[webPage('WebPage', title, description, path), service({ name: 'Criação de site para clínicas e consultórios', description, path, minPrice: 1490 }), faqPage(faq)]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Criação de site para clínicas e consultórios', description, path, minPrice: preco('landing').atual }), faqPage(faq)]}
   waMessage={WA_MESSAGES.criacao}
 >
   <ServiceHero crumbs={[{ name: 'Criação de sites' }]} title="Criação de site para clínicas e consultórios" sub="Dois planos, com escopo e preço por escrito antes de começar. Você responde um questionário, nós escrevemos os textos, desenhamos o site e revisamos o conteúdo pelas regras do CFM.">
@@ -71,7 +74,7 @@ const extra = ['Páginas novas (inclusive acima de 7 no Institucional)', 'Agenda
             <tr><th scope="row">Quando faz sentido</th><td>Você tem um foco claro (um procedimento, uma campanha) e quer o paciente direto no WhatsApp.</td><td>Você quer apresentar o médico, os procedimentos e a consulta, cada um com sua página.</td></tr>
             <tr><th scope="row">Páginas</th><td>1</td><td>5 a 7</td></tr>
             <tr><th scope="row">Prazo</th><td>Cerca de 7 dias úteis</td><td>Cerca de 14 dias úteis</td></tr>
-            <tr><th scope="row">A partir de</th><td>R$ 1.490</td><td>R$ 3.990</td></tr>
+            <tr><th scope="row">A partir de</th><td>{lp.ativa && <><s>{brl(lp.tabela)}</s><span class="sr-only"> por</span> </>}<b>{brl(lp.atual)}</b></td><td>{inst.ativa && <><s>{brl(inst.tabela)}</s><span class="sr-only"> por</span> </>}<b>{brl(inst.atual)}</b></td></tr>
             <tr><th scope="row">Alterações por mês na manutenção</th><td>2</td><td>4</td></tr>
           </tbody>
         </table>

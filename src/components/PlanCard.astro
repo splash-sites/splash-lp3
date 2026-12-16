@@ -3,11 +3,13 @@ import Icon from './Icon.astro';
 import WhatsAppLink from './WhatsAppLink.astro';
 import plans from '../data/plans.json';
 import { WA_MESSAGES } from '../consts';
+import { preco as precoDe, brl, OFERTA } from '../lib/oferta';
 interface Props { plan: 'landing' | 'institucional'; main?: boolean; mode?: 'link' | 'whatsapp'; origin?: string }
 const { plan, main = plan === 'institucional', mode = 'link', origin = 'plano' } = Astro.props;
 const p = plans[plan];
 // Numeros animados ao entrar na tela (JS). O HTML ja traz o valor final, entao sem JS nada muda.
-const preco = p.price.match(/^(\D*)([\d.]+)(.*)$/)!;
+const v = precoDe(plan); // oferta ativa na data do build? (ver src/lib/oferta.ts)
+const valor = brl(v.atual).replace('R$ ', '');
 const prazo = p.time.match(/^(\D*)(\d+)(.*)$/)!;
 const message = plan === 'landing' ? WA_MESSAGES.landing : WA_MESSAGES.institucional;
 ---
@@ -15,7 +17,10 @@ const message = plan === 'landing' ? WA_MESSAGES.landing : WA_MESSAGES.instituci
   <span class="tag">{p.tag}</span>
   <h3>{p.title}</h3>
   <p class="for">{p.for}</p>
-  <p class="from">a partir de</p><p class="price">{preco[1]}<span data-count={preco[2].replace(/\./g, '')}>{preco[2]}</span>{preco[3]}</p>
+  <p class="from">a partir de</p>
+  {v.ativa && <p class="was"><s>{brl(v.tabela)}</s><span class="sr-only"> por</span></p>}
+  <p class="price">R$ <span data-count={v.atual}>{valor}</span></p>
+  {v.ativa && <p class="offer-badge">{OFERTA.selo}</p>}
   <p class="pay">{p.pay}</p>
   <p class="time"><Icon name="clock" size={18} /> <span>{prazo[1]}<span data-count={prazo[2]}>{prazo[2]}</span>{prazo[3]}</span></p>
   <ul>{p.items.map((i) => <li><Icon name="check" size={18} />{i}</li>)}</ul>

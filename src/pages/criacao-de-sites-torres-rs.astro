@@ -1,4 +1,5 @@
 ---
+import { textoPreco, preco } from '../lib/oferta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
@@ -14,7 +15,7 @@ import { faqPage, webPage, service } from '../lib/schema';
 
 const path = '/criacao-de-sites-torres-rs';
 const title = 'Criação de sites em Torres e litoral norte do RS | Splash';
-const description = 'Site para clínica e consultório em Torres e no litoral norte do RS, a partir de R$ 1.490, com textos escritos por nós e revisão pelas regras do CFM.';
+const description = `Site para clínica e consultório em Torres e no litoral norte do RS, ${textoPreco('landing')}, com revisão pelas regras do CFM.`;
 const faq = faqFor('criacao');
 ---
 <BaseLayout
@@ -22,7 +23,7 @@ const faq = faqFor('criacao');
   description={description}
   path={path}
   crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Torres e litoral norte', path }]}
-  schema={[webPage('WebPage', title, description, path), service({ name: 'Criação de sites em Torres e no litoral norte do RS', description, path, minPrice: 1490 }), faqPage(faq)]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Criação de sites em Torres e no litoral norte do RS', description, path, minPrice: preco('landing').atual }), faqPage(faq)]}
   waMessage={WA_MESSAGES.local}
 >
   <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Torres e litoral norte' }]} title="Criação de sites em Torres e no litoral norte do RS" sub="A Splash é de Torres. Fazemos sites para clínicas e consultórios de Torres e de todo o litoral norte, e, quando for necessário, conversamos pessoalmente.">

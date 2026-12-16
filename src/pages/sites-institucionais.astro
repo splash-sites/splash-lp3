@@ -1,4 +1,5 @@
 ---
+import { textoPreco, preco, frasePrecoHero } from '../lib/oferta';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceHero from '../components/ServiceHero.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
@@ -17,7 +18,7 @@ import { faqPage, service, webPage } from '../lib/schema';
 
 const path = '/sites-institucionais';
 const title = 'Site para consultório médico e clínica | Splash';
-const description = 'Site institucional de 5 a 7 páginas para clínicas e consultórios, a partir de R$ 3.990, com textos escritos por nós e revisão pelas regras do CFM.';
+const description = `Site institucional de 5 a 7 páginas para clínicas e consultórios, ${textoPreco('institucional')}, com revisão pelas regras do CFM.`;
 const faq = faqFor('institucional');
 const paginas = [
   { title: 'Início', text: 'Quem você é, para quem atende e o caminho para marcar.' },
@@ -33,10 +34,10 @@ const paginas = [
   description={description}
   path={path}
   crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Site institucional', path }]}
-  schema={[webPage('WebPage', title, description, path), service({ name: 'Site para consultório médico e clínica', description, path, minPrice: plans.institucional.minPrice }), faqPage(faq)]}
+  schema={[webPage('WebPage', title, description, path), service({ name: 'Site para consultório médico e clínica', description, path, minPrice: preco('institucional').atual }), faqPage(faq)]}
   waMessage={WA_MESSAGES.institucional}
 >
-  <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Site institucional' }]} title="Site para consultório médico e clínica" sub="De 5 a 7 páginas para apresentar o médico, os procedimentos e a consulta com calma. A partir de R$ 3.990, em até 12x no cartão ou com desconto no Pix.">
+  <ServiceHero crumbs={[{ name: 'Criação de sites', path: '/criacao-de-sites' }, { name: 'Site institucional' }]} title="Site para consultório médico e clínica" sub={`De 5 a 7 páginas para apresentar o médico, os procedimentos e a consulta com calma. ${frasePrecoHero('institucional')}`}>
     <WhatsAppLink message={WA_MESSAGES.institucional} origin="inst-hero" label="Quero o Institucional" />
     <a class="btn btn-ghost" href="#conteudo-pagina">Ver as páginas <Icon name="arrow" /></a>
   </ServiceHero>

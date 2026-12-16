@@ -91,6 +91,8 @@ export function faqPage(items: { q: string; a: string }[]): Node {
   };
 }
 
+import { OFERTA, ofertaAtiva } from './oferta';
+
 export function service(opts: { name: string; description: string; path: string; minPrice?: number }): Node {
   const node: Node = {
     '@type': 'Service',
@@ -106,6 +108,8 @@ export function service(opts: { name: string; description: string; path: string;
     node.offers = {
       '@type': 'Offer',
       priceCurrency: 'BRL',
+      // Oferta ativa: preco da oferta + validade. Depois de 31/12/2026 (build) so o preco de tabela, sem priceValidUntil.
+      ...(ofertaAtiva() ? { price: String(opts.minPrice), priceValidUntil: OFERTA.fim } : {}),
       priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.minPrice, priceCurrency: 'BRL' },
     };
   }
