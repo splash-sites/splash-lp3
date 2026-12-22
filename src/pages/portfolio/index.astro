@@ -18,7 +18,7 @@ const lista = {
 ---
 <BaseLayout title={title} description={description} path={path} crumbs={[{ name: 'Portfólio', path }]} schema={[webPage('CollectionPage', title, description, path), lista]} waMessage={WA_MESSAGES.geral}>
   <ServiceHero crumbs={[{ name: 'Portfólio' }]} title="Portfólio" sub="Dois exemplos de como o site de um consultório ou de uma clínica pode ficar." tight="pb24" />
-  <section class="section pt24">
+  <section class="section pt24 pb0">
     <div class="wrap">
       <p class="conceito-note">{PORTFOLIO_INTRO}</p>
       <div class="case-grid">{PROJECTS.map((p) => <PortfolioCard project={p} heading="h2" />)}</div>

@@ -46,7 +46,7 @@ a:hover { color: var(--mare); }
 .btn-block { width: 100%; }
 
 /* ---------- cabeçalho ---------- */
-.header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+.header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--tinta); min-height: 44px; }
 .brand:hover { color: var(--tinta); }
@@ -102,8 +102,8 @@ a:hover { color: var(--mare); }
 .hero-service h1 { margin-left: 0; margin-right: 0; max-width: 20ch; }
 .hero-service .sub { margin-left: 0; }
 .hero-service .ctas { margin-left: 0; max-width: 420px; }
-.crumbs { font-size: 14px; color: var(--concreto); display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-.crumbs a { color: var(--concreto); min-height: 24px; }
+.crumbs { font-size: 14px; color: var(--concreto); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.crumbs a { color: var(--concreto); display: inline-flex; align-items: center; min-height: 44px; }
 .crumbs span[aria-current] { color: var(--tinta); font-weight: 600; }
 .hero-in { animation: in .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -347,14 +347,16 @@ a:hover { color: var(--mare); }
 
 /* ---------- rodapé ---------- */
 .footer { background: var(--tinta); color: #c4cbd8; padding: 56px 0 32px; font-size: 15.5px; }
-.footer a { color: #fff; display: inline-flex; align-items: center; min-height: 36px; }
+.footer a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; }
 .footer a:hover { color: var(--respingo); }
 .footer .cols { display: grid; gap: 32px; }
 .footer .foot-h { margin: 0 0 10px; color: #fff; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
 .footer .brand b, .footer .brand span { color: #fff; }
 .footer .brand span { color: #c4cbd8; }
 .footer .legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
-@media (min-width: 900px) { .footer .cols { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+@media (min-width: 900px) { .footer .cols { grid-template-columns: 1fr 1.25fr 1.25fr 1.2fr; gap: 24px; } }
+@media (min-width: 1200px) { .footer .cols { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; } }
+@media (max-width: 899px) { .footer { padding-bottom: 104px; } } /* espaco para o botao flutuante do WhatsApp */
 
 /* botão flutuante (celular) */
 .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: #128c4a; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 28px -8px rgba(14, 20, 32, .5); }
@@ -417,7 +419,8 @@ a:hover { color: var(--mare); }
 .checks.mt28 { margin-top: 28px; }
 .fine.mt24 { margin-top: 24px; }
 .fine.mt28 { margin-top: 28px; }
-.note-box.flush { margin-top: 0; }
+.note-box.flush { margin-top: 0; max-width: none; }
+.section.pb0 { padding-bottom: 0; }
 .note-box.mt28 { margin-top: 28px; }
 .note-box p + p { margin-top: 8px; }
 .ol-num { list-style: decimal; padding-left: 22px; display: block; margin-top: 20px; }
@@ -426,7 +429,7 @@ a:hover { color: var(--mare); }
 .software .btn-wrap { margin-top: 20px; }
 .footer .about { margin-top: 14px; max-width: 34ch; }
 .footer .hours { margin-top: 8px; }
-.footer .legal a { text-decoration: underline; }
+.footer .legal a { text-decoration: underline; display: inline-block; min-height: 0; padding-block: 12px; margin-block: -12px; }
 .grid.mt32 { margin-top: 32px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -434,7 +437,7 @@ a:hover { color: var(--mare); }
 .case .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .case .tag-pill { font-size: 13px; font-weight: 600; background: var(--bruma); color: var(--mare-forte); padding: 3px 10px; border-radius: 99px; }
 .conceito-note { background: var(--bruma); border-radius: 18px; padding: 20px 24px; margin-top: 28px; max-width: 860px; color: #2c3547; }
-.shot { border-radius: var(--raio-card); border: 1px solid var(--linha-forte); overflow: hidden; background: var(--papel); box-shadow: var(--sombra-card); }
+.shot { align-self: start; border-radius: var(--raio-card); border: 1px solid var(--linha-forte); overflow: hidden; background: var(--papel); box-shadow: var(--sombra-card); }
 .shot img { width: 100%; height: auto; }
 .case-grid { display: grid; gap: 16px; margin-top: 36px; }
 @media (min-width: 900px) { .case-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -463,7 +466,7 @@ a:hover { color: var(--mare); }
 
 .checks a { display: inline-flex; align-items: center; min-height: 44px; }
 .hero .nota { min-height: 44px; }
-.fine a, .lead a { display: inline-block; min-height: 24px; }
+.fine a, .lead a { display: inline-block; padding-block: 10px; margin-block: -10px; } /* area de toque de 44px sem alterar a linha */
 
 /* ---------- blocos de tela cheia com encaixe suave (so a Home) ---------- */
 /* Hero, dores, planos, como funciona, portfolio, avaliacoes e CTA ocupam a altura da tela (menos o cabecalho de 72px).
