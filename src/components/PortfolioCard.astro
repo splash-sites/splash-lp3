@@ -15,7 +15,7 @@ const H = heading;
   <div class="body">
     <H>{p.name}</H>
     <p>{p.summary}</p>
-    <div class="tags"><span class="tag-pill">{p.kind}</span><span class="tag-pill">{p.specialty}</span></div>
+    <div class="tags"><span class="tag-pill">Modelo · {p.kind}</span><span class="tag-pill">{p.specialty}</span></div>
     <div class="case-links">
       <a class="more" href={DEMO_URLS[p.slug]} target="_blank" rel="noopener noreferrer">Ver projeto <span class="sr-only">de {p.name} (abre em nova aba)</span><Icon name="arrow" size={18} /></a>
       <a class="detail" href={`/portfolio/${p.slug}`}>O que este projeto mostra</a>

@@ -54,7 +54,7 @@ export function waLink(message: string): string {
 }
 
 /**
- * Links dos projetos conceito (demos). URLs reais na Vercel, confirmadas pelo Selso em 15/12/2026. O Selso confirma o
+ * Links dos modelos (demos). URLs reais na Vercel, confirmadas pelo Selso em 15/12/2026. O Selso confirma o
  * endereco real depois de importar as demos; se mudar, alterar aqui e em `scripts/validar.mjs` (lista `permitidos`).
  */
 export const DEMO_URLS: Record<string, string> = {

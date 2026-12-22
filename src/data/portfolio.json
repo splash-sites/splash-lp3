@@ -2,17 +2,18 @@
   {
     "slug": "consultorio-kleinert",
     "name": "Consultório Kleinert",
-    "kind": "Landing Page",
+    "kind": "Institucional",
     "specialty": "Clínica médica",
-    "summary": "Uma landing page-modelo para uma médica clínica apresentar a primeira consulta. Mostra como uma página única explica para quem é a consulta e leva ao WhatsApp, com uma cena em 3D no topo.",
+    "summary": "Um site institucional para uma médica clínica, com várias páginas. Mostra como organizar o consultório em assuntos separados, do motivo da consulta ao contato, com uma cena em 3D na página inicial.",
     "shows": [
-      "1 página, de cima para baixo: quando procurar um clínico, a primeira consulta passo a passo, a médica, dúvidas e onde fica.",
+      "9 páginas de conteúdo, mais a política de privacidade: início, quando procurar, a consulta, check-up e prevenção, exames e documentos, a médica, conteúdos, dúvidas e contato.",
       "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado e sem comparações.",
-      "Botão de WhatsApp no topo e um botão fixo na tela do celular, sempre à mão."
+      "Perguntas frequentes organizadas por assunto, a trajetória da médica e artigos curtos de orientação geral."
     ],
     "image": "consultorio-kleinert-pagina.webp",
-    "imageAlt": "Captura da página inteira da landing page do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo azul-escuro, destaques em verde e amarelo e uma esfera em 3D no topo.",
-    "waMessage": "Oi, Selso! Vi a demo de clínica médica (projeto conceito) no site da Splash e quero um site assim."
+    "imageAlt": "Captura da página inicial do site institucional do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo azul-escuro, destaques em verde e amarelo e uma esfera em 3D no topo.",
+    "waMessage": "Oi, Selso! Vi a demo de clínica médica no site da Splash e quero um site assim.",
+    "veraComentario": "[VERA: revisar] summary, shows[0], shows[2] e imageAlt do Kleinert reescritos pelo Caio em 22/12/2026 para o institucional ampliado (base: 05c-institucional-ampliado.md). A captura do card ainda é a da landing antiga e será refeita quando a demo estiver pronta."
   },
   {
     "slug": "dr-caetano-lenzi",
@@ -27,6 +28,6 @@
     ],
     "image": "dr-caetano-lenzi-pagina.webp",
     "imageAlt": "Captura da página inteira da landing page do Dr. Caetano Lenzi, cirurgião plástico de Porto Alegre, com fundo grafite, títulos em letra serifada e uma fita escura em 3D no topo.",
-    "waMessage": "Oi, Selso! Vi a demo de cirurgia plástica (projeto conceito) no site da Splash e quero um site assim."
+    "waMessage": "Oi, Selso! Vi a demo de cirurgia plástica no site da Splash e quero um site assim."
   }
 ]

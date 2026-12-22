@@ -23,7 +23,7 @@ const planoLink = p.kind === 'Landing Page' ? '/landing-pages' : '/sites-institu
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Portfólio', path: '/portfolio' }, { name: p.name }]} />
       <h1>{p.name}</h1>
-      <p class="sub">{p.kind} · {p.specialty}. {p.summary}</p>
+      <p class="sub">Modelo · {p.kind} · {p.specialty}. {p.summary}</p>
       <div class="ctas">
         <a class="btn btn-primary" href={DEMO_URLS[p.slug]} target="_blank" rel="noopener noreferrer">Ver projeto <Icon name="arrow" /></a>
         <WhatsAppLink message={p.waMessage} origin={`portfolio-${p.slug}`} label="Quero um site assim" variant="ghost" />

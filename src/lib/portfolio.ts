@@ -10,5 +10,5 @@ export const PROJECT_IMAGES: Record<string, ImageMetadata> = {
   'consultorio-kleinert-pagina.webp': kleinert,
   'dr-caetano-lenzi-pagina.webp': lenzi,
 };
-// Unica frase de introducao do portfolio (15/12/2026). [VERA: conferir a frase neutra que substituiu o aviso de "projeto conceito"]
+// Unica frase de introducao do portfolio (15/12/2026).
 export const PORTFOLIO_INTRO = 'Modelos criados pela Splash para mostrar como trabalhamos.';
