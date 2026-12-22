@@ -54,13 +54,11 @@ export function waLink(message: string): string {
 }
 
 /**
- * Links dos modelos (demos). URLs reais na Vercel, confirmadas pelo Selso em 15/12/2026. O Selso confirma o
- * endereco real depois de importar as demos; se mudar, alterar aqui e em `scripts/validar.mjs` (lista `permitidos`).
+ * Links dos modelos (demos). URLs reais na Vercel, confirmadas e no ar em 22/12/2026.
  */
 export const DEMO_URLS: Record<string, string> = {
-  // PREVISTO: as demos ainda nao estao no ar. O Selso confirma o endereco depois de importar na Vercel (22/12/2026).
-  'consultorio-kleinert': 'https://demo-vanessa-kleinert.vercel.app', // previsto, o Selso confirma depois de importar
-  'dr-caetano-lenzi': 'https://demo-caetano-lenzi.vercel.app', // previsto, o Selso confirma depois de importar
+  'consultorio-kleinert': 'https://demo-vanessa-kleinert.vercel.app',
+  'dr-caetano-lenzi': 'https://demo-caetano-lenzi.vercel.app',
 };
 
 export const NAV = [

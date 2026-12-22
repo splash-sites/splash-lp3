@@ -12,8 +12,7 @@
     ],
     "image": "consultorio-kleinert-pagina.webp",
     "imageAlt": "Captura da página inicial do site institucional do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo azul-escuro, destaques em verde e amarelo e uma esfera em 3D no topo.",
-    "waMessage": "Oi, Selso! Vi a demo de clínica médica no site da Splash e quero um site assim.",
-    "veraComentario": "[VERA: revisar] summary, shows[0], shows[2] e imageAlt do Kleinert reescritos pelo Caio em 22/12/2026 para o institucional ampliado (base: 05c-institucional-ampliado.md). A captura do card ainda é a da landing antiga e será refeita quando a demo estiver pronta."
+    "waMessage": "Oi, Selso! Vi a demo de clínica médica no site da Splash e quero um site assim."
   },
   {
     "slug": "dr-caetano-lenzi",
