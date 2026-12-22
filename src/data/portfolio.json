@@ -4,31 +4,29 @@
     "name": "Consultório Kleinert",
     "kind": "Landing Page",
     "specialty": "Clínica médica",
-    "summary": "Uma landing page para uma médica de clínica médica apresentar a primeira consulta. Mostra como uma página única explica para quem é a consulta e leva ao WhatsApp, com uma cena em 3D no topo.",
+    "summary": "Uma landing page-modelo para uma médica clínica apresentar a primeira consulta. Mostra como uma página única explica para quem é a consulta e leva ao WhatsApp, com uma cena em 3D no topo.",
     "shows": [
       "1 página, de cima para baixo: quando procurar um clínico, a primeira consulta passo a passo, a médica, dúvidas e onde fica.",
-      "Texto escrito sem promessa de resultado e sem comparações, como pede a revisão de publicidade médica.",
+      "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado e sem comparações.",
       "Botão de WhatsApp no topo e um botão fixo na tela do celular, sempre à mão."
     ],
     "image": "consultorio-kleinert-pagina.webp",
     "imageAlt": "Captura da página inteira da landing page do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo azul-escuro, destaques em verde e amarelo e uma esfera em 3D no topo.",
-    "waMessage": "Oi, Selso! Vi a demo de clínica médica no site da Splash e quero um site assim.",
-    "veraComentario": "[VERA: revisar] summary, shows e imageAlt escritos pelo Caio em 22/12/2026 a partir da própria página da demo."
+    "waMessage": "Oi, Selso! Vi a demo de clínica médica (projeto conceito) no site da Splash e quero um site assim."
   },
   {
     "slug": "dr-caetano-lenzi",
     "name": "Dr. Caetano Lenzi",
     "kind": "Landing Page",
     "specialty": "Cirurgia plástica",
-    "summary": "Uma landing page para um cirurgião plástico apresentar a consulta e a forma de trabalhar. Mostra como um tema sensível pode ser explicado com calma, sem fotos de resultado, e levar ao WhatsApp.",
+    "summary": "Uma landing page-modelo para um cirurgião plástico apresentar a consulta e a forma de trabalhar. Mostra como um tema sensível pode ser explicado com calma, sem fotos de resultado, e levar ao WhatsApp.",
     "shows": [
       "1 página, de cima para baixo: abordagem, o que é avaliado em consulta, a primeira consulta, o médico, dúvidas e onde fica.",
-      "Texto sem promessa de resultado, sem antes e depois e com os riscos à vista, como pede a revisão de publicidade médica.",
+      "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado, sem antes e depois e com os riscos à vista.",
       "Visual escuro e sóbrio, com uma peça em 3D no topo que acompanha a rolagem."
     ],
     "image": "dr-caetano-lenzi-pagina.webp",
     "imageAlt": "Captura da página inteira da landing page do Dr. Caetano Lenzi, cirurgião plástico de Porto Alegre, com fundo grafite, títulos em letra serifada e uma fita escura em 3D no topo.",
-    "waMessage": "Oi, Selso! Vi a demo de cirurgia plástica no site da Splash e quero um site assim.",
-    "veraComentario": "[VERA: revisar] summary, shows e imageAlt escritos pelo Caio em 22/12/2026 a partir da própria página da demo."
+    "waMessage": "Oi, Selso! Vi a demo de cirurgia plástica (projeto conceito) no site da Splash e quero um site assim."
   }
 ]
