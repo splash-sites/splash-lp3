@@ -34,7 +34,7 @@ Preenchido pelo Davi. Vercel Hobby (exceção da casa, decisão do Selso em 15/1
 **Não mudar texto aprovado pela Vera sem passar por ela de novo.**
 
 ## Mapa de rotas (21 páginas)
-`/`, `/criacao-de-sites`, `/landing-pages`, `/sites-institucionais`, `/sistemas-sob-medida`, `/criacao-de-sites-torres-rs`, `/portfolio`, `/portfolio/dr-rafael-moreira`, `/portfolio/clinica-integra-saude`, `/blog`, `/blog/<5 slugs atuais>`, `/sobre`, `/contato`, `/privacidade`, `/informacoes-ao-consumidor`, `/404` (noindex).
+`/`, `/criacao-de-sites`, `/landing-pages`, `/sites-institucionais`, `/sistemas-sob-medida`, `/criacao-de-sites-torres-rs`, `/portfolio`, `/portfolio/consultorio-kleinert`, `/portfolio/dr-caetano-lenzi`, `/blog`, `/blog/<5 slugs atuais>`, `/sobre`, `/contato`, `/privacidade`, `/informacoes-ao-consumidor`, `/404` (noindex).
 Redirecionamentos (`vercel.json`): `/contato/obrigado` 301 para `/contato`; `/portfolio/bastos-e-ferreira`, `/portfolio/vila-horizonte` e `/portfolio/eclat-estetica` 302 para `/portfolio`.
 `build.format: 'file'` gera `/pagina.html`; o Cloudflare Pages serve como `/pagina` (os canonicals e o sitemap já usam a forma sem `.html` e sem barra final).
 

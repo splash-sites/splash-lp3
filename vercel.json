@@ -27,6 +27,16 @@
       "source": "/portfolio/derma-viva",
       "destination": "/portfolio",
       "statusCode": 301
+    },
+    {
+      "source": "/portfolio/dr-rafael-moreira",
+      "destination": "/portfolio",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/clinica-integra-saude",
+      "destination": "/portfolio",
+      "statusCode": 301
     }
   ],
   "headers": [
