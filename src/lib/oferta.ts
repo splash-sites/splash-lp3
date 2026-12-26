@@ -14,9 +14,9 @@ export function ofertaAtiva(agora: number = Date.now()): boolean {
 }
 
 export const OFERTA = {
-  fim: plans.oferta.fim, // ISO, para priceValidUntil
-  fimTexto: plans.oferta.fimTexto,
-  selo: `${plans.oferta.desconto} até ${plans.oferta.fimTexto}`,
+  // A data de fim nao aparece no site (Selso, 26/12/2026). Ela continua valendo no build, em ofertaAtiva().
+  selo: `Oferta exclusiva: ${plans.oferta.desconto}`,
+  nome: plans.oferta.nome,
 } as const;
 
 export function brl(n: number): string {
@@ -30,11 +30,11 @@ export function preco(plan: PlanId) {
   return { tabela: p.tabela, atual: ativa ? p.promo : p.tabela, ativa };
 }
 
-/** Texto curto para meta description: "a partir de R$ 1.490 (50% off até 31/12/2026)". */
+/** Texto curto para meta description: "a partir de R$ 1.490 (50% off, oferta exclusiva)". */
 export function textoPreco(plan: PlanId): string {
   const x = preco(plan);
   return x.ativa
-    ? `a partir de ${brl(x.atual)} (${OFERTA.selo})`
+    ? `a partir de ${brl(x.atual)} (${plans.oferta.desconto}, oferta exclusiva)`
     : `a partir de ${brl(x.tabela)}`;
 }
 
@@ -43,7 +43,7 @@ export function frasePrecoHero(plan: PlanId): string {
   const x = preco(plan);
   const fim = 'Em até 12x no cartão ou com desconto no Pix.';
   return x.ativa
-    ? `A partir de ${brl(x.tabela)}; até ${OFERTA.fimTexto}, ${plans.oferta.desconto}: ${brl(x.atual)}. ${fim}`
+    ? `A partir de ${brl(x.tabela)}; na ${OFERTA.nome}, ${plans.oferta.desconto}: ${brl(x.atual)}. ${fim}`
     : `A partir de ${brl(x.tabela)}. ${fim}`;
 }
 
@@ -52,6 +52,6 @@ export function fraseCusto(): string {
   const lp = preco('landing');
   const inst = preco('institucional');
   return lp.ativa
-    ? `A Landing Page parte de ${brl(lp.tabela)} e o Institucional de ${brl(inst.tabela)}, em até 12x ou com desconto no Pix. Até ${OFERTA.fimTexto} vale ${plans.oferta.desconto}: a Landing Page parte de ${brl(lp.atual)} e o Institucional de ${brl(inst.atual)}.`
+    ? `A Landing Page parte de ${brl(lp.tabela)} e o Institucional de ${brl(inst.tabela)}, em até 12x ou com desconto no Pix. Na ${OFERTA.nome}, com ${plans.oferta.desconto}, a Landing Page parte de ${brl(lp.atual)} e o Institucional de ${brl(inst.atual)}.`
     : `A Landing Page parte de ${brl(lp.tabela)} e o Institucional de ${brl(inst.tabela)}, em até 12x ou com desconto no Pix.`;
 }

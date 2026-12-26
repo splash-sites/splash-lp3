@@ -79,12 +79,14 @@ for (const f of files) {
         const preco = s.offers?.priceSpecification?.minPrice;
         if (f === 'landing-pages.html' && preco !== esperado.landing) err(f, `Service sem minPrice ${esperado.landing}`);
         if (f === 'sites-institucionais.html' && preco !== esperado.institucional) err(f, `Service sem minPrice ${esperado.institucional}`);
-        if (s.offers && ofertaViva && s.offers.priceValidUntil !== planos.oferta.fim) err(f, 'Offer sem priceValidUntil ' + planos.oferta.fim);
-        if (s.offers && !ofertaViva && (s.offers.priceValidUntil || s.offers.price)) err(f, 'oferta expirada ainda no JSON-LD');
+        if (s.offers?.priceValidUntil) err(f, 'a data da oferta nao aparece no site');
+        if (s.offers && !ofertaViva && s.offers.price) err(f, 'oferta expirada ainda no JSON-LD');
         if (f === 'sistemas-sob-medida.html' && s.offers) err(f, 'Service de sistemas nao pode ter offers');
       }
     } catch (e) { err(f, 'JSON-LD invalido: ' + e.message); }
   }
+
+  if (/31\/12|31 de dezembro/i.test(html)) err(f, 'a data da oferta nao aparece no site');
 
   // Cabecalho
   if (!/<html lang="pt-BR"/.test(html)) err(f, 'sem lang pt-BR');

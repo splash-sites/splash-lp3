@@ -159,7 +159,7 @@ a:hover { color: var(--mare); }
 .plan .was { margin-top: 6px; font-size: 20px; font-weight: 700; color: var(--concreto); line-height: 1.2; }
 .plan .was s { text-decoration-thickness: 2px; }
 .plan.main .was { color: #c4cbd8; }
-.plan .offer-badge { align-self: flex-start; margin-top: 8px; padding: 5px 12px; border-radius: 999px; background: var(--mare-forte); color: #fff; font-size: 14px; font-weight: 700; }
+.plan .offer-badge { align-self: flex-start; margin-top: 8px; padding: 5px 12px; border-radius: 14px; background: var(--mare-forte); color: #fff; font-size: 14px; font-weight: 700; }
 .plan.main .offer-badge { background: var(--respingo); color: var(--tinta); }
 .price { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .plan .pay { margin-top: 6px; font-size: 15px; color: var(--concreto); }

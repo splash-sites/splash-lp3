@@ -91,7 +91,7 @@ export function faqPage(items: { q: string; a: string }[]): Node {
   };
 }
 
-import { OFERTA, ofertaAtiva } from './oferta';
+import { ofertaAtiva } from './oferta';
 
 export function service(opts: { name: string; description: string; path: string; minPrice?: number }): Node {
   const node: Node = {
@@ -108,8 +108,8 @@ export function service(opts: { name: string; description: string; path: string;
     node.offers = {
       '@type': 'Offer',
       priceCurrency: 'BRL',
-      // Oferta ativa: preco da oferta + validade. Depois de 31/12/2026 (build) so o preco de tabela, sem priceValidUntil.
-      ...(ofertaAtiva() ? { price: String(opts.minPrice), priceValidUntil: OFERTA.fim } : {}),
+      // Oferta ativa: preco da oferta, sem data (Selso, 26/12/2026). Depois do fim (build), so o preco de tabela.
+      ...(ofertaAtiva() ? { price: String(opts.minPrice) } : {}),
       priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.minPrice, priceCurrency: 'BRL' },
     };
   }
