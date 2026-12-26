@@ -15,7 +15,7 @@ export function ofertaAtiva(agora: number = Date.now()): boolean {
 
 export const OFERTA = {
   // A data de fim nao aparece no site (Selso, 26/12/2026). Ela continua valendo no build, em ofertaAtiva().
-  selo: `Oferta exclusiva: ${plans.oferta.desconto}`,
+  selo: 'Oferta exclusiva',
   nome: plans.oferta.nome,
 } as const;
 

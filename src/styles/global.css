@@ -149,6 +149,7 @@ a:hover { color: var(--mare); }
 .plan { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--linha-forte); box-shadow: 0 6px 20px rgba(14, 30, 60, .08); border-radius: var(--raio-card); padding: 32px 28px; }
 .plan.main { background: var(--tinta); border-color: var(--tinta); color: #fff; }
 .plan.main h3, .plan.main .price { color: #fff; }
+.plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .plan .tag { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mare-forte); }
 .plan.main .tag { color: var(--respingo); }
 .plan h3 { font-size: 26px; font-weight: 800; margin-top: 6px; }
@@ -159,8 +160,9 @@ a:hover { color: var(--mare); }
 .plan .was { margin-top: 6px; font-size: 20px; font-weight: 700; color: var(--concreto); line-height: 1.2; }
 .plan .was s { text-decoration-thickness: 2px; }
 .plan.main .was { color: #c4cbd8; }
-.plan .offer-badge { align-self: flex-start; margin-top: 8px; padding: 5px 12px; border-radius: 14px; background: var(--mare-forte); color: #fff; font-size: 14px; font-weight: 700; }
+.plan .offer-badge { margin-left: auto; padding: 5px 12px; border-radius: 999px; background: var(--mare-forte); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .plan.main .offer-badge { background: var(--respingo); color: var(--tinta); }
+@media (max-width: 350px) { .plan { padding-inline: 20px; } .plan .tag { letter-spacing: 0; } .plan .offer-badge { padding-inline: 9px; font-size: 12px; } }
 .price { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
 .plan .pay { margin-top: 6px; font-size: 15px; color: var(--concreto); }
 .plan.main .pay { color: #c4cbd8; }
