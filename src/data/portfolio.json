@@ -4,14 +4,14 @@
     "name": "Consultório Kleinert",
     "kind": "Institucional",
     "specialty": "Clínica médica",
-    "summary": "Um site institucional para uma médica clínica, com várias páginas. Mostra como organizar o consultório em assuntos separados, do motivo da consulta ao contato, com uma cena em 3D na página inicial.",
+    "summary": "Um site institucional para uma médica clínica, com várias páginas. Mostra como organizar o consultório em assuntos separados, do motivo da consulta ao contato, com a apresentação da médica logo na abertura.",
     "shows": [
       "9 páginas de conteúdo, mais a política de privacidade: início, quando procurar, a consulta, check-up e prevenção, exames e documentos, a médica, conteúdos, dúvidas e contato.",
       "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado e sem comparações.",
       "Perguntas frequentes organizadas por assunto, a trajetória da médica e artigos curtos de orientação geral."
     ],
     "image": "consultorio-kleinert-pagina.webp",
-    "imageAlt": "Captura da página inicial do site institucional do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo azul-escuro, destaques em verde e amarelo e uma esfera em 3D no topo.",
+    "imageAlt": "Captura da página inicial do site institucional do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo claro, títulos em verde-escuro e o retrato da médica no topo.",
     "waMessage": "Oi, Selso! Vi a demo de clínica médica no site da Splash e quero um site assim."
   },
   {
