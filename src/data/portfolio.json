@@ -1,18 +1,18 @@
 [
   {
-    "slug": "consultorio-kleinert",
-    "name": "Consultório Kleinert",
+    "slug": "clinica-firenze",
+    "name": "Clínica Firenze",
     "kind": "Institucional",
-    "specialty": "Clínica médica",
-    "summary": "Um site institucional para uma médica clínica, com várias páginas. Mostra como organizar o consultório em assuntos separados, do motivo da consulta ao contato, com a apresentação da médica logo na abertura.",
+    "specialty": "Clínica com quatro especialidades",
+    "summary": "Um site institucional para uma clínica com vários médicos. A página inicial é uma visita: conforme a pessoa rola, ela passa da fachada ao consultório, e depois conhece a história, as especialidades e a equipe.",
     "shows": [
-      "9 páginas de conteúdo, mais a política de privacidade: início, quando procurar, a consulta, check-up e prevenção, exames e documentos, a médica, conteúdos, dúvidas e contato.",
-      "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado e sem comparações.",
-      "Perguntas frequentes organizadas por assunto, a trajetória da médica e artigos curtos de orientação geral."
+      "8 páginas de conteúdo, mais a política de privacidade: início, clínica médica, cardiologia, dermatologia, ortopedia, equipe, dúvidas e contato.",
+      "Uma página para cada especialidade, com os exames e procedimentos explicados em palavras simples e o médico que atende.",
+      "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado e sem comparações."
     ],
-    "image": "consultorio-kleinert-pagina.webp",
-    "imageAlt": "Captura da página inicial do site institucional do Consultório Kleinert, de clínica médica em Porto Alegre, com fundo claro, títulos em verde-escuro e o retrato da médica no topo.",
-    "waMessage": "Oi, Selso! Vi a demo de clínica médica no site da Splash e quero um site assim."
+    "image": "clinica-firenze-pagina.webp",
+    "imageAlt": "Captura da página inteira do site da Clínica Firenze, em Porto Alegre: fachada em concreto e madeira no topo, fotos dos ambientes, linha do tempo da clínica, especialidades e os quatro médicos.",
+    "waMessage": "Oi, Selso! Vi a Clínica Firenze no site da Splash e quero um site assim."
   },
   {
     "slug": "dr-caetano-lenzi",

@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/portfolio/consultorio-kleinert",
+      "destination": "/portfolio/clinica-firenze",
+      "statusCode": 301
+    },
+    {
       "source": "/contato/obrigado",
       "destination": "/contato",
       "statusCode": 301

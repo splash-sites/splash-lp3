@@ -57,7 +57,7 @@ export function waLink(message: string): string {
  * Links dos modelos (demos). URLs reais na Vercel, confirmadas e no ar em 22/12/2026.
  */
 export const DEMO_URLS: Record<string, string> = {
-  'consultorio-kleinert': 'https://demo-vanessa-kleinert.vercel.app',
+  'clinica-firenze': 'https://demo-vanessa-kleinert.vercel.app',
   'dr-caetano-lenzi': 'https://demo-caetano-lenzi.vercel.app',
 };
 
