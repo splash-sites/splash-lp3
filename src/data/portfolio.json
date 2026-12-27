@@ -19,14 +19,14 @@
     "name": "Dr. Caetano Lenzi",
     "kind": "Landing Page",
     "specialty": "Cirurgia plástica",
-    "summary": "Uma landing page-modelo para um cirurgião plástico apresentar a consulta e a forma de trabalhar. Mostra como um tema sensível pode ser explicado com calma, sem fotos de resultado, e levar ao WhatsApp.",
+    "summary": "Uma landing page para um cirurgião plástico. A página conta a consulta: conforme a pessoa rola, ela entra na casa, passa pela conversa e pelo exame e chega ao convite para marcar.",
     "shows": [
-      "1 página, de cima para baixo: abordagem, o que é avaliado em consulta, a primeira consulta, o médico, dúvidas e onde fica.",
+      "1 página, de cima para baixo: a visita, o que é avaliado em consulta, as etapas até o último retorno, o médico, dúvidas e onde fica.",
       "Texto pensado para seguir as regras de publicidade médica do CFM: sem promessa de resultado, sem antes e depois e com os riscos à vista.",
-      "Visual escuro e sóbrio, com uma peça em 3D no topo que acompanha a rolagem."
+      "Visual em vinho e branco, com fotos dos ambientes que mudam conforme a pessoa rola."
     ],
     "image": "dr-caetano-lenzi-pagina.webp",
-    "imageAlt": "Captura da página inteira da landing page do Dr. Caetano Lenzi, cirurgião plástico de Porto Alegre, com fundo grafite, títulos em letra serifada e uma fita escura em 3D no topo.",
+    "imageAlt": "Captura da página inteira da landing page do Dr. Caetano Lenzi, cirurgião plástico de Porto Alegre, em vinho e branco: a casa ao entardecer no topo, fotos dos ambientes, etapas da consulta, o médico e o endereço.",
     "waMessage": "Oi, Selso! Vi a demo de cirurgia plástica no site da Splash e quero um site assim."
   }
 ]
