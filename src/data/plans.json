@@ -1,6 +1,6 @@
 {
   "oferta": {
-    "fim": "2026-12-31",
+    "fim": null,
     "nome": "oferta exclusiva",
     "desconto": "50% off"
   },

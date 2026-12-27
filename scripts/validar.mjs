@@ -6,9 +6,9 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 
 const SITE = 'https://splashsistemas.com.br';
-// Oferta de 50% off: mesma regra de src/lib/oferta.ts (vale ate 23:59:59 de Brasilia do dia "oferta.fim").
+// Oferta de 50% off: mesma regra de src/lib/oferta.ts ("oferta.fim" null = sem data de fim).
 const planos = JSON.parse(readFileSync('src/data/plans.json', 'utf8'));
-const ofertaViva = Date.now() <= new Date(`${planos.oferta.fim}T23:59:59-03:00`).getTime();
+const ofertaViva = !planos.oferta.fim || Date.now() <= new Date(`${planos.oferta.fim}T23:59:59-03:00`).getTime();
 const esperado = {
   landing: ofertaViva ? planos.landing.promo : planos.landing.tabela,
   institucional: ofertaViva ? planos.institucional.promo : planos.institucional.tabela,

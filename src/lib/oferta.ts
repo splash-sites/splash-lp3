@@ -1,20 +1,20 @@
-// Oferta de 50% off: UNICO lugar da data de fim e das regras. A data fica em src/data/plans.json ("oferta.fim").
-// A oferta expira sozinha: se a data do BUILD for depois do fim (23:59:59 de Brasilia), o site mostra so o preco de
-// tabela (sem riscado, sem selo). Como o site e estatico, a troca acontece no primeiro build/deploy depois da data;
-// por isso o Davi precisa republicar em 01/01/2027 (ou o Selso prorroga: nova data em MANUAL-SPLASH.md e em plans.json).
+// Oferta de 50% off: UNICO lugar das regras. Desde 27/12/2026 ela NAO tem data de fim (decisao do Selso): em
+// src/data/plans.json, "oferta.fim" e null. Se um dia houver data ("AAAA-MM-DD"), a oferta some no primeiro build
+// feito depois do fim (23:59:59 de Brasilia) e o site mostra so o preco de tabela.
 import plans from '../data/plans.json';
 
 export type PlanId = 'landing' | 'institucional';
 
-const fimDaOferta = new Date(`${plans.oferta.fim}T23:59:59-03:00`).getTime();
+const fim: string | null = plans.oferta.fim;
+const fimDaOferta = fim ? new Date(`${fim}T23:59:59-03:00`).getTime() : Infinity;
 
-/** true enquanto a oferta vale (data de build ate o fim da oferta). */
+/** true enquanto a oferta vale (sempre, se nao houver data de fim). */
 export function ofertaAtiva(agora: number = Date.now()): boolean {
   return agora <= fimDaOferta;
 }
 
 export const OFERTA = {
-  // A data de fim nao aparece no site (Selso, 26/12/2026). Ela continua valendo no build, em ofertaAtiva().
+  // O site nao fala em data nem em prazo (Selso, 26 e 27/12/2026).
   selo: 'Oferta exclusiva',
   nome: plans.oferta.nome,
 } as const;
