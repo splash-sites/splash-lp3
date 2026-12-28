@@ -10,7 +10,7 @@ export const SITE = {
   ogImageAlt: 'Splash Sistemas: sites e software para clínicas e consultórios médicos',
   themeColor: '#0e1420',
   // Preencher na publicacao (Caio/Davi). Texto da Privacidade: "Atualizada em ...".
-  privacyUpdated: '27 de dezembro de 2026',
+  privacyUpdated: '28 de dezembro de 2026',
 } as const;
 
 export const CONTACT = {
